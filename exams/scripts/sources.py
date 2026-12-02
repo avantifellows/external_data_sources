@@ -55,7 +55,7 @@ STAGES = ("registered", "appeared", "qualified")
 GENDERS = ("Female", "Male", "Third gender", "All")
 GENDER_PARTS = ("Female", "Male", "Third gender")
 # Pages of text PDFs whose table is an embedded image: OCR'd for the page check.
-IMAGE_PAGES = {("jee_advanced_2024", 14)}   # 4.2 Summary of candidates
+IMAGE_PAGES = {("jee_advanced_2024", 14), ("jee_advanced_2024", 16)}   # 4.2 summary; 6.1 qualified by relaxation
 
 PCT_BASES = ("", "share_of_stage_total", "share_of_stage_total_lower_bound", "rate_of_appeared_same_gender")
 
@@ -137,4 +137,4 @@ class Table:
 
 
 TABLES = [Table("exams_fact_participation", "exams_fact_participation.parquet",
-                "(release_id, source_table, exam_year, session, paper, stage, gender, category, mode, pct_basis)")]
+                "(release_id, source_table, exam_year, session, paper, stage, merit_list, gender, category, mode, pct_basis)")]

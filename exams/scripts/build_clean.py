@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sources import (CLEAN, COVERAGE_CSV, EXAMS, FIGURES, IMAGE_PAGES, GENDER_PARTS, GENDERS, PCT_BASES, RAW, STAGES, TABLES,
                      manifest, releases)
 
-KEY = ["exam", "exam_year", "session", "paper", "stage", "gender", "category", "mode", "pct_basis"]
+KEY = ["exam", "exam_year", "session", "paper", "stage", "merit_list", "gender", "category", "mode", "pct_basis"]
 
 
 def sha256(path: Path) -> str:
@@ -108,7 +108,7 @@ def load_figures(rels) -> pd.DataFrame:
         df["source_csv"] = f.name
         frames.append(df)
     df = pd.concat(frames, ignore_index=True)
-    for col in ["exam_year", "pct", "pct_basis", "superseded", "sum_exempt"]:   # optional columns
+    for col in ["exam_year", "pct", "pct_basis", "superseded", "sum_exempt", "merit_list"]:   # optional columns
         df[col] = df[col].fillna("") if col in df else ""
     bad = sorted(set(df.release_id) - set(rels))
     if bad:
@@ -153,7 +153,7 @@ def check_pages(df, rels, paths) -> list[str]:
 def check_sums(df) -> tuple[list[str], dict]:
     fails, pwd_role, exempt = [], {}, []
     cnt = df[df.n.notna()]
-    base = ["release_id", "table_label", "exam_year", "session", "paper", "stage"]
+    base = ["release_id", "table_label", "exam_year", "session", "paper", "stage", "merit_list"]
     # gender parts -> All
     for k, g in cnt.groupby(base + ["category", "mode"]):
         tot = g[g.gender == "All"].n
@@ -254,6 +254,8 @@ def check_coverage(df) -> list[str]:
 
 def cut_of(r) -> str:
     dims = [d for d, v in [("gender", r.gender), ("category", r.category), ("mode", r["mode"])] if v != "All"]
+    if r.merit_list:
+        dims.append("merit_list")
     return "_x_".join(dims) if dims else "total"
 
 
@@ -287,6 +289,7 @@ def main() -> None:
         "session": df.session,
         "paper": df.paper,
         "stage": df.stage,
+        "merit_list": df.merit_list.replace("", None),
         "gender": df.gender,
         "category": df.category,
         "mode": df["mode"],
