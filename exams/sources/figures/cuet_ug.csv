@@ -1,0 +1,25 @@
+release_id,exam_year,session,paper,stage,gender,category,mode,n,pct,pct_basis,page,table_label,superseded,sum_exempt,note
+cuet_ug_2026,2026,All,All,registered,Female,All,All,774607,,,3,Gender-wise number of candidates registered and appeared for CUET (UG) - 2026,,,Unique candidates. Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,Male,All,All,794257,,,3,Gender-wise number of candidates registered and appeared for CUET (UG) - 2026,,,Unique candidates. Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,Third gender,All,All,3,,,3,Gender-wise number of candidates registered and appeared for CUET (UG) - 2026,,,Unique candidates. Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,All,All,All,1568867,,,3,Gender-wise number of candidates registered and appeared for CUET (UG) - 2026,,,Unique candidates. Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,Female,All,All,585596,,,3,Gender-wise number of candidates registered and appeared for CUET (UG) - 2026,,,Unique candidates. Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,Male,All,All,578500,,,3,Gender-wise number of candidates registered and appeared for CUET (UG) - 2026,,,Unique candidates. Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,Third gender,All,All,2,,,3,Gender-wise number of candidates registered and appeared for CUET (UG) - 2026,,,Unique candidates. Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,All,All,All,1164098,,,3,Gender-wise number of candidates registered and appeared for CUET (UG) - 2026,,,Unique candidates. Scanned release; read from the page image.
+cuet_ug_2026,2025,All,All,registered,Male,All,All,706760,,,2,Summary of CUET (UG) - 2026 (2025 column),,,Unique candidates; 2025 comparison column of the 2026 release (no 2025 appeared-by-gender). Printed 'Transgender'. Scanned release; read from the page image.
+cuet_ug_2026,2025,All,All,registered,Female,All,All,647934,,,2,Summary of CUET (UG) - 2026 (2025 column),,,Unique candidates; 2025 comparison column of the 2026 release (no 2025 appeared-by-gender). Printed 'Transgender'. Scanned release; read from the page image.
+cuet_ug_2026,2025,All,All,registered,Third gender,All,All,5,,,2,Summary of CUET (UG) - 2026 (2025 column),,,Unique candidates; 2025 comparison column of the 2026 release (no 2025 appeared-by-gender). Printed 'Transgender'. Scanned release; read from the page image.
+cuet_ug_2026,2025,All,All,registered,All,All,All,1354699,,,2,Summary of CUET (UG) - 2026 (2025 column),,,Unique candidates; 2025 comparison column of the 2026 release (no 2025 appeared-by-gender). Printed 'Transgender'. Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,All,GEN-EWS,All,86749,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,All,GEN-EWS,All,67859,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,All,GEN,All,686419,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,All,GEN,All,498652,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,All,OBC-NCL,All,528838,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,All,OBC-NCL,All,401471,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,All,SC,All,171397,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,All,SC,All,128871,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,All,ST,All,95464,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,All,ST,All,67245,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,registered,All,All,All,1568867,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.
+cuet_ug_2026,2026,All,All,appeared,All,All,All,1164098,,,3,Category-wise number of unique candidates registered and appeared for CUET (UG) - 2026,,,Scanned release; read from the page image.

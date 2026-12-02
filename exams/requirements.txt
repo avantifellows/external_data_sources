@@ -1,0 +1,5 @@
+pandas
+pyarrow
+google-cloud-storage
+google-cloud-bigquery
+# system: poppler (pdftotext, pdftoppm), tesseract — for the scanned releases

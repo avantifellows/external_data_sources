@@ -1,0 +1,214 @@
+release_id,exam_year,session,paper,stage,gender,category,mode,n,pct,pct_basis,page,table_label,superseded,sum_exempt,note
+neet_ug_2022,2019,All,All,registered,Male,All,All,680414,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",,,
+neet_ug_2022,2019,All,All,registered,Female,All,All,838955,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",,,
+neet_ug_2022,2019,All,All,registered,Third gender,All,All,6,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",,,
+neet_ug_2022,2019,All,All,registered,All,All,All,1519375,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",,,
+neet_ug_2022,2020,All,All,registered,Male,All,All,716586,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",,,
+neet_ug_2022,2020,All,All,registered,Female,All,All,880843,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",,,
+neet_ug_2022,2020,All,All,registered,Third gender,All,All,6,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",,,
+neet_ug_2022,2020,All,All,registered,All,All,All,1597435,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",,,
+neet_ug_2022,2021,All,All,registered,Male,All,All,710988,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",1,,Disagrees with table 3 of the same release (710979 / 903782 / 16); both sum to 1614777. Table 3 preferred.
+neet_ug_2022,2021,All,All,registered,Female,All,All,903774,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",1,,Disagrees with table 3 of the same release (710979 / 903782 / 16); both sum to 1614777. Table 3 preferred.
+neet_ug_2022,2021,All,All,registered,Third gender,All,All,15,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",1,,Disagrees with table 3 of the same release (710979 / 903782 / 16); both sum to 1614777. Table 3 preferred.
+neet_ug_2022,2021,All,All,registered,All,All,All,1614777,,,2,"Highlights of NEET(UG) during 2019, 2020, 2021 and 2022",1,,Disagrees with table 3 of the same release (710979 / 903782 / 16); both sum to 1614777. Table 3 preferred.
+neet_ug_2022,2021,All,All,registered,Male,All,All,710979,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release.
+neet_ug_2022,2021,All,All,registered,Female,All,All,903782,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release.
+neet_ug_2022,2021,All,All,registered,Third gender,All,All,16,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release.
+neet_ug_2022,2021,All,All,registered,All,All,All,1614777,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release.
+neet_ug_2022,2021,All,All,appeared,Male,All,All,681168,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release.
+neet_ug_2022,2021,All,All,appeared,Female,All,All,863093,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release.
+neet_ug_2022,2021,All,All,appeared,Third gender,All,All,14,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release.
+neet_ug_2022,2021,All,All,appeared,All,All,All,1544275,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release.
+neet_ug_2022,2021,All,All,qualified,Male,All,All,375260,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2022,2021,All,All,qualified,Female,All,All,494806,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2022,2021,All,All,qualified,Third gender,All,All,8,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2022,2021,All,All,qualified,All,All,All,870074,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Appeared total 1544275 here vs 1544273 'present' in the highlights table of the same release. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2022,2022,All,All,registered,Male,All,All,807538,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,Female,All,All,1064794,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,Third gender,All,All,11,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,All,All,All,1872343,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,Male,All,All,763545,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,Female,All,All,1001015,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,Third gender,All,All,11,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,All,All,All,1764571,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,qualified,Male,All,All,429160,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2022,2022,All,All,qualified,Female,All,All,563902,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2022,2022,All,All,qualified,Third gender,All,All,7,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2022,2022,All,All,qualified,All,All,All,993069,,,3,"Gender wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2022,2021,All,All,registered,All,OBC-NCL,All,693879,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,appeared,All,OBC-NCL,All,667389,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,qualified,All,OBC-NCL,All,396772,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,registered,All,SC,All,235696,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,appeared,All,SC,All,223883,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,qualified,All,SC,All,114221,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,registered,All,ST,All,100904,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,appeared,All,ST,All,93789,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,qualified,All,ST,All,40193,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,registered,All,GEN,All,460159,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,appeared,All,GEN,All,438242,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,qualified,All,GEN,All,239789,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,registered,All,GEN-EWS,All,124139,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,appeared,All,GEN-EWS,All,120972,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,qualified,All,GEN-EWS,All,79099,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,registered,All,All,All,1614777,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,appeared,All,All,All,1544275,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,qualified,All,All,All,870074,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2021,All,All,registered,All,PwD,All,6200,,,4,"No. of Candidates Registered, Appeared and Qualified in PwD Category",,,
+neet_ug_2022,2021,All,All,appeared,All,PwD,All,5893,,,4,"No. of Candidates Registered, Appeared and Qualified in PwD Category",,,
+neet_ug_2022,2021,All,All,qualified,All,PwD,All,2683,,,4,"No. of Candidates Registered, Appeared and Qualified in PwD Category",,,
+neet_ug_2022,2022,All,All,registered,All,OBC-NCL,All,791135,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,All,OBC-NCL,All,750871,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,qualified,All,OBC-NCL,All,447753,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,All,SC,All,268750,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,All,SC,All,252054,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,qualified,All,SC,All,131767,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,All,ST,All,113830,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,All,ST,All,103397,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,qualified,All,ST,All,47295,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,All,GEN,All,565964,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,All,GEN,All,529929,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,qualified,All,GEN,All,282184,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,All,GEN-EWS,All,132664,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,All,GEN-EWS,All,128320,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,qualified,All,GEN-EWS,All,84070,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,All,All,All,1872343,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,appeared,All,All,All,1764571,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,qualified,All,All,All,993069,,,4,"Category wise No. of Candidates Registered, Appeared and Qualified during 2021 and 2022",,,
+neet_ug_2022,2022,All,All,registered,All,PwD,All,6485,,,4,"No. of Candidates Registered, Appeared and Qualified in PwD Category",,,
+neet_ug_2022,2022,All,All,appeared,All,PwD,All,6102,,,4,"No. of Candidates Registered, Appeared and Qualified in PwD Category",,,
+neet_ug_2022,2022,All,All,qualified,All,PwD,All,2717,,,4,"No. of Candidates Registered, Appeared and Qualified in PwD Category",,,
+neet_ug_2024,2023,All,All,registered,Male,All,All,902936,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,Female,All,All,1184513,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,Third gender,All,All,13,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,All,All,All,2087462,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,Male,All,All,881967,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,Female,All,All,1156618,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,Third gender,All,All,11,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,All,All,All,2038596,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,qualified,Male,All,All,490374,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2024,2023,All,All,qualified,Female,All,All,655599,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2024,2023,All,All,qualified,Third gender,All,All,3,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2024,2023,All,All,qualified,All,All,All,1145976,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2024,2024,All,All,registered,Male,All,All,1029198,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024.
+neet_ug_2024,2024,All,All,registered,Female,All,All,1376863,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024.
+neet_ug_2024,2024,All,All,registered,Third gender,All,All,18,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024.
+neet_ug_2024,2024,All,All,registered,All,All,All,2406079,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024.
+neet_ug_2024,2024,All,All,appeared,Male,All,All,998205,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024.
+neet_ug_2024,2024,All,All,appeared,Female,All,All,1334940,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024.
+neet_ug_2024,2024,All,All,appeared,Third gender,All,All,17,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024.
+neet_ug_2024,2024,All,All,appeared,All,All,All,2333162,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024.
+neet_ug_2024,2024,All,All,qualified,Male,All,All,546566,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2024,2024,All,All,qualified,Female,All,All,769277,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2024,2024,All,All,qualified,Third gender,All,All,10,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2024,2024,All,All,qualified,All,All,All,1315853,,,3,"Gender-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,Re-revised result of 26 July 2024. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2024,2023,All,All,registered,All,OBC-NCL,All,890150,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,All,OBC-NCL,All,873173,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,qualified,All,OBC-NCL,All,525194,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,All,SC,All,303318,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,All,SC,All,294995,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,qualified,All,SC,All,153674,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,All,ST,All,132490,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,All,ST,All,126121,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,qualified,All,ST,All,56381,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,All,GEN,All,607131,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,All,GEN,All,592110,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,qualified,All,GEN,All,312405,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,All,GEN-EWS,All,154373,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,All,GEN-EWS,All,152197,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,qualified,All,GEN-EWS,All,98322,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,All,All,All,2087462,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,All,All,All,2038596,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,qualified,All,All,All,1145976,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,registered,All,PwD,All,8037,,,3,"The Number of Candidates Registered, Appeared, and Qualified in PwBD Category in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,appeared,All,PwD,All,7819,,,3,"The Number of Candidates Registered, Appeared, and Qualified in PwBD Category in 2023 and 2024",,,
+neet_ug_2024,2023,All,All,qualified,All,PwD,All,3508,,,3,"The Number of Candidates Registered, Appeared, and Qualified in PwBD Category in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,registered,All,OBC-NCL,All,1054277,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,appeared,All,OBC-NCL,All,1026321,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,qualified,All,OBC-NCL,All,618525,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,registered,All,SC,All,356727,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,appeared,All,SC,All,344309,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,qualified,All,SC,All,178741,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,registered,All,ST,All,157115,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,appeared,All,ST,All,150178,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,qualified,All,ST,All,68501,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,registered,All,GEN,All,647260,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,appeared,All,GEN,All,625446,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,qualified,All,GEN,All,333929,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,registered,All,GEN-EWS,All,190700,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,appeared,All,GEN-EWS,All,186908,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,qualified,All,GEN-EWS,All,116157,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,registered,All,All,All,2406079,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,appeared,All,All,All,2333162,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,qualified,All,All,All,1315853,,,3,"Category-wise number of Candidates Registered, Appeared, and Qualified in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,registered,All,PwD,All,9901,,,3,"The Number of Candidates Registered, Appeared, and Qualified in PwBD Category in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,appeared,All,PwD,All,9514,,,3,"The Number of Candidates Registered, Appeared, and Qualified in PwBD Category in 2023 and 2024",,,
+neet_ug_2024,2024,All,All,qualified,All,PwD,All,4120,,,3,"The Number of Candidates Registered, Appeared, and Qualified in PwBD Category in 2023 and 2024",,,
+neet_ug_2025,2024,All,All,registered,Male,All,All,1029198,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image.
+neet_ug_2025,2024,All,All,registered,Female,All,All,1376863,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image.
+neet_ug_2025,2024,All,All,registered,Third gender,All,All,18,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image.
+neet_ug_2025,2024,All,All,registered,All,All,All,2406079,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image.
+neet_ug_2025,2024,All,All,appeared,Male,All,All,998205,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image.
+neet_ug_2025,2024,All,All,appeared,Female,All,All,1334940,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image.
+neet_ug_2025,2024,All,All,appeared,Third gender,All,All,17,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image.
+neet_ug_2025,2024,All,All,appeared,All,All,All,2333162,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image.
+neet_ug_2025,2024,All,All,qualified,Male,All,All,546566,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2025,2024,All,All,qualified,Female,All,All,769277,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2025,2024,All,All,qualified,Third gender,All,All,10,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2025,2024,All,All,qualified,All,All,All,1315853,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2025,2025,All,All,registered,Male,All,All,965996,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'.
+neet_ug_2025,2025,All,All,registered,Female,All,All,1310062,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'.
+neet_ug_2025,2025,All,All,registered,Third gender,All,All,11,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'.
+neet_ug_2025,2025,All,All,registered,All,All,All,2276069,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'.
+neet_ug_2025,2025,All,All,appeared,Male,All,All,937411,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'.
+neet_ug_2025,2025,All,All,appeared,Female,All,All,1271896,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'.
+neet_ug_2025,2025,All,All,appeared,Third gender,All,All,11,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'.
+neet_ug_2025,2025,All,All,appeared,All,All,All,2209318,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'.
+neet_ug_2025,2025,All,All,qualified,Male,All,All,514063,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2025,2025,All,All,qualified,Female,All,All,722462,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2025,2025,All,All,qualified,Third gender,All,All,6,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2025,2025,All,All,qualified,All,All,All,1236531,,,3,"Gender-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,Scanned release; read from the page image. Third gender qualified printed '06'. Qualified = met the NEET (UG) qualifying percentile.
+neet_ug_2025,2024,All,All,registered,All,OBC-NCL,All,1054277,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,appeared,All,OBC-NCL,All,1026321,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,qualified,All,OBC-NCL,All,618525,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,registered,All,SC,All,356727,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,appeared,All,SC,All,344309,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,qualified,All,SC,All,178741,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,registered,All,ST,All,157115,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,appeared,All,ST,All,150178,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,qualified,All,ST,All,68501,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,registered,All,GEN,All,647260,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,appeared,All,GEN,All,625446,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,qualified,All,GEN,All,333929,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,registered,All,GEN-EWS,All,190700,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,appeared,All,GEN-EWS,All,186908,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,qualified,All,GEN-EWS,All,116157,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,registered,All,All,All,2406079,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,appeared,All,All,All,2333162,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,qualified,All,All,All,1315853,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,registered,All,PwD,All,9901,,,3,"The number of candidates registered, appeared and qualified in PwBD category in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,appeared,All,PwD,All,9514,,,3,"The number of candidates registered, appeared and qualified in PwBD category in 2024 and 2025",,,
+neet_ug_2025,2024,All,All,qualified,All,PwD,All,4120,,,3,"The number of candidates registered, appeared and qualified in PwBD category in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,registered,All,OBC-NCL,All,948507,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,appeared,All,OBC-NCL,All,925739,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,qualified,All,OBC-NCL,All,564611,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,registered,All,SC,All,333646,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,appeared,All,SC,All,322538,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,qualified,All,SC,All,168873,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,registered,All,ST,All,150224,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,appeared,All,ST,All,143602,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,qualified,All,ST,All,67234,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,registered,All,GEN,All,689366,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,appeared,All,GEN,All,665853,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,qualified,All,GEN,All,338728,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,registered,All,GEN-EWS,All,154326,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,appeared,All,GEN-EWS,All,151586,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,qualified,All,GEN-EWS,All,97085,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,registered,All,All,All,2276069,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,appeared,All,All,All,2209318,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,qualified,All,All,All,1236531,,,3,"Category-wise number of candidates registered, appeared, and qualified in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,registered,All,PwD,All,9167,,,3,"The number of candidates registered, appeared and qualified in PwBD category in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,appeared,All,PwD,All,8842,,,3,"The number of candidates registered, appeared and qualified in PwBD category in 2024 and 2025",,,
+neet_ug_2025,2025,All,All,qualified,All,PwD,All,3673,,,3,"The number of candidates registered, appeared and qualified in PwBD category in 2024 and 2025",,,
+neet_ug_2026,2026,All,All,qualified,Female,All,All,,58,share_of_stage_total_lower_bound,3,Participation and Qualification of Women Candidates,,,Printed as 'More than 58 per cent of all qualified candidates are women'. No counts by gender in this release.
+neet_ug_2026,2026,All,All,qualified,Female,All,All,,56.8,rate_of_appeared_same_gender,3,Participation and Qualification of Women Candidates,,,'56.8 per cent of women who appeared qualified'.
+neet_ug_2026,2026,All,All,qualified,Male,All,All,,55.1,rate_of_appeared_same_gender,3,Participation and Qualification of Women Candidates,,,'as against 55.1 per cent of men'.

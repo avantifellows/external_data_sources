@@ -1,0 +1,9 @@
+release_id,exam_year,session,paper,stage,gender,category,mode,n,pct,pct_basis,page,table_label,superseded,sum_exempt,note
+mh_nursing_cet_2026,2026,All,All,registered,Male,All,All,12317,,,1,Details of Attendance (Gender Wise),,,
+mh_nursing_cet_2026,2026,All,All,registered,Female,All,All,35404,,,1,Details of Attendance (Gender Wise),,,
+mh_nursing_cet_2026,2026,All,All,registered,Third gender,All,All,1,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mh_nursing_cet_2026,2026,All,All,registered,All,All,All,47722,,,1,Details of Attendance (Gender Wise),,,
+mh_nursing_cet_2026,2026,All,All,appeared,Male,All,All,11028,,,1,Details of Attendance (Gender Wise),,,
+mh_nursing_cet_2026,2026,All,All,appeared,Female,All,All,32255,,,1,Details of Attendance (Gender Wise),,,
+mh_nursing_cet_2026,2026,All,All,appeared,Third gender,All,All,0,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mh_nursing_cet_2026,2026,All,All,appeared,All,All,All,43283,,,1,Details of Attendance (Gender Wise),,,

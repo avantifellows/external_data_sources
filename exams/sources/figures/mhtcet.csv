@@ -1,0 +1,33 @@
+release_id,exam_year,session,paper,stage,gender,category,mode,n,pct,pct_basis,page,table_label,superseded,sum_exempt,note
+mhtcet_2026_pcm1,2026,First attempt,PCM,registered,Male,All,All,289707,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm1,2026,First attempt,PCM,registered,Female,All,All,189604,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm1,2026,First attempt,PCM,registered,Third gender,All,All,21,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mhtcet_2026_pcm1,2026,First attempt,PCM,registered,All,All,All,479332,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm1,2026,First attempt,PCM,appeared,Male,All,All,273135,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm1,2026,First attempt,PCM,appeared,Female,All,All,180916,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm1,2026,First attempt,PCM,appeared,Third gender,All,All,18,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mhtcet_2026_pcm1,2026,First attempt,PCM,appeared,All,All,All,454069,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm2,2026,Second attempt,PCM,registered,Male,All,All,197833,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm2,2026,Second attempt,PCM,registered,Female,All,All,124072,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm2,2026,Second attempt,PCM,registered,Third gender,All,All,13,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mhtcet_2026_pcm2,2026,Second attempt,PCM,registered,All,All,All,321918,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm2,2026,Second attempt,PCM,appeared,Male,All,All,174698,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm2,2026,Second attempt,PCM,appeared,Female,All,All,110413,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcm2,2026,Second attempt,PCM,appeared,Third gender,All,All,10,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mhtcet_2026_pcm2,2026,Second attempt,PCM,appeared,All,All,All,285121,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb1,2026,First attempt,PCB,registered,Male,All,All,113022,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb1,2026,First attempt,PCB,registered,Female,All,All,171033,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb1,2026,First attempt,PCB,registered,Third gender,All,All,8,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mhtcet_2026_pcb1,2026,First attempt,PCB,registered,All,All,All,284063,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb1,2026,First attempt,PCB,appeared,Male,All,All,103360,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb1,2026,First attempt,PCB,appeared,Female,All,All,159848,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb1,2026,First attempt,PCB,appeared,Third gender,All,All,5,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mhtcet_2026_pcb1,2026,First attempt,PCB,appeared,All,All,All,263213,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb2,2026,Second attempt,PCB,registered,Male,All,All,43611,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb2,2026,Second attempt,PCB,registered,Female,All,All,72927,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb2,2026,Second attempt,PCB,registered,Third gender,All,All,2,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mhtcet_2026_pcb2,2026,Second attempt,PCB,registered,All,All,All,116540,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb2,2026,Second attempt,PCB,appeared,Male,All,All,35345,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb2,2026,Second attempt,PCB,appeared,Female,All,All,60285,,,1,Details of Attendance (Gender Wise),,,
+mhtcet_2026_pcb2,2026,Second attempt,PCB,appeared,Third gender,All,All,1,,,1,Details of Attendance (Gender Wise),,,Third gender printed as 'Other'.
+mhtcet_2026_pcb2,2026,Second attempt,PCB,appeared,All,All,All,95631,,,1,Details of Attendance (Gender Wise),,,

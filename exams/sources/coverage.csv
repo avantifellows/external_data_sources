@@ -1,0 +1,123 @@
+release_id,exam_year,stage,status,note
+jee_main_2017,2017,registered,by_gender,Paper 1; also by mode
+jee_main_2017,2017,appeared,by_gender,Paper 1; by mode only (Offline + Online)
+jee_main_2017,2017,qualified,by_gender,Declared eligible for JEE (Advanced)
+jee_main_2018,2018,registered,by_gender,Paper 2 (B.Arch.) only; Paper 1 gender not in any 2018 release on file
+jee_main_2018,2018,appeared,by_gender,Paper 2 (B.Arch.) only
+jee_main_2018,2018,qualified,not_published,
+jee_main_2019,2019,registered,total_only,"Unique registered 12,37,892 printed without gender"
+jee_main_2019,2019,appeared,by_gender,Unique over January + April; gender x category
+jee_main_2019,2019,qualified,not_published,Cut-off scores printed; no counts
+jee_main_2020,2020,registered,by_gender,January session only
+jee_main_2020,2020,appeared,by_gender,January session only
+jee_main_2020,2020,qualified,not_published,Session release; eligibility decided after April
+jee_main_2021,2021,registered,by_gender,February session only
+jee_main_2021,2021,appeared,by_gender,February session only
+jee_main_2021,2021,qualified,not_published,Session release; eligibility decided after the fourth session
+jee_main_2022,2022,registered,by_gender,Unique over both sessions
+jee_main_2022,2022,appeared,by_gender,Unique over both sessions
+jee_main_2022,2022,qualified,not_published,Cut-off scores printed; no counts
+jee_main_2023,2023,registered,by_gender,Unique over both sessions
+jee_main_2023,2023,appeared,by_gender,Unique over both sessions
+jee_main_2023,2023,qualified,total_only,Eligible for JEE (Advanced) printed by category only (UR-ALL 98612 ...)
+jee_main_2024,2024,registered,by_gender,April session only; unique total printed without gender
+jee_main_2024,2024,appeared,by_gender,April session only; unique total printed without gender
+jee_main_2024,2024,qualified,total_only,Eligible for JEE (Advanced) printed by category only
+jee_main_2025,2025,registered,by_gender,Unique and April session
+jee_main_2025,2025,appeared,by_gender,Unique and April session
+jee_main_2025,2025,qualified,total_only,Eligible for JEE (Advanced) printed by category only
+jee_main_2026,2026,registered,by_gender,Unique and April session
+jee_main_2026,2026,appeared,by_gender,Unique and April session
+jee_main_2026,2026,qualified,total_only,Eligible for JEE (Advanced) printed by category only
+neet_ug_2022,2019,registered,by_gender,From the 2022 release's highlights table
+neet_ug_2022,2019,appeared,total_only,
+neet_ug_2022,2019,qualified,not_published,
+neet_ug_2022,2020,registered,by_gender,From the 2022 release's highlights table
+neet_ug_2022,2020,appeared,total_only,
+neet_ug_2022,2020,qualified,not_published,
+neet_ug_2022,2021,registered,by_gender,
+neet_ug_2022,2021,appeared,by_gender,
+neet_ug_2022,2021,qualified,by_gender,At or above the qualifying percentile
+neet_ug_2022,2022,registered,by_gender,
+neet_ug_2022,2022,appeared,by_gender,
+neet_ug_2022,2022,qualified,by_gender,At or above the qualifying percentile
+neet_ug_2024,2023,registered,by_gender,
+neet_ug_2024,2023,appeared,by_gender,
+neet_ug_2024,2023,qualified,by_gender,
+neet_ug_2024,2024,registered,by_gender,
+neet_ug_2024,2024,appeared,by_gender,
+neet_ug_2024,2024,qualified,by_gender,
+neet_ug_2025,2025,registered,by_gender,
+neet_ug_2025,2025,appeared,by_gender,
+neet_ug_2025,2025,qualified,by_gender,
+neet_ug_2026,2026,registered,not_published,Release says registered/appeared/qualified are published separately; that document is not on file
+neet_ug_2026,2026,appeared,total_only,"""Close to 20 lakh"" (rounded)"
+neet_ug_2026,2026,qualified,pct_only,Women's share (>58%) and pass rates by gender; total 11.21 lakh rounded
+cuet_ug_2026,2025,registered,by_gender,2025 column of the 2026 release
+cuet_ug_2026,2025,appeared,total_only,
+cuet_ug_2026,2026,registered,by_gender,
+cuet_ug_2026,2026,appeared,by_gender,
+cuet_ug_2026,2026,qualified,not_applicable,CUET has no pass mark; universities set their own merit lists
+mhtcet_2026_pcm1,2026,registered,by_gender,
+mhtcet_2026_pcm1,2026,appeared,by_gender,
+mhtcet_2026_pcm1,2026,qualified,not_published,Notice gives attendance and 100-percentile toppers only; no qualified count
+mhtcet_2026_pcm2,2026,registered,by_gender,
+mhtcet_2026_pcm2,2026,appeared,by_gender,
+mhtcet_2026_pcm2,2026,qualified,not_published,Notice gives attendance and toppers only
+mhtcet_2026_pcb1,2026,registered,by_gender,
+mhtcet_2026_pcb1,2026,appeared,by_gender,
+mhtcet_2026_pcb1,2026,qualified,not_published,Notice gives attendance and toppers only
+mhtcet_2026_pcb2,2026,registered,by_gender,
+mhtcet_2026_pcb2,2026,appeared,by_gender,
+mhtcet_2026_pcb2,2026,qualified,not_published,Notice gives attendance and toppers only
+mh_nursing_cet_2026,2026,registered,by_gender,
+mh_nursing_cet_2026,2026,appeared,by_gender,
+mh_nursing_cet_2026,2026,qualified,not_published,The exam has a qualifying mark but the result notice prints no count of qualifiers
+neet_ug_2025,2024,registered,by_gender,2024 column of the 2025 release (same values as the 2024 release)
+neet_ug_2025,2024,appeared,by_gender,
+neet_ug_2025,2024,qualified,by_gender,
+jee_advanced_2011,2011,registered,by_gender,
+jee_advanced_2011,2011,appeared,by_gender,
+jee_advanced_2011,2011,qualified,by_gender,In the Common Merit List (qualified for counselling)
+jee_advanced_2012,2012,registered,by_gender,
+jee_advanced_2012,2012,appeared,not_published,No appeared figure by gender in the report
+jee_advanced_2012,2012,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2013,2013,registered,by_gender,
+jee_advanced_2013,2013,appeared,not_published,Table A5 is headed 'appeared' but carries registered counts; no appeared figure by gender
+jee_advanced_2013,2013,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2014,2014,registered,by_gender,
+jee_advanced_2014,2014,appeared,by_gender,
+jee_advanced_2014,2014,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2015,2015,registered,not_published,File on hand is a JoSAA compilation; gender data only for admitted candidates
+jee_advanced_2015,2015,appeared,not_published,File on hand is a JoSAA compilation; gender data only for admitted candidates
+jee_advanced_2015,2015,qualified,not_published,File on hand is a JoSAA compilation; gender data only for admitted candidates
+jee_advanced_2016,2016,registered,by_gender,
+jee_advanced_2016,2016,appeared,by_gender,
+jee_advanced_2016,2016,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2017,2017,registered,by_gender,
+jee_advanced_2017,2017,appeared,by_gender,
+jee_advanced_2017,2017,qualified,by_gender,Includes preparatory-list candidates
+jee_advanced_2018,2018,registered,by_gender,
+jee_advanced_2018,2018,appeared,by_gender,
+jee_advanced_2018,2018,qualified,by_gender,Includes the Extended Merit List
+jee_advanced_2019,2019,registered,by_gender,
+jee_advanced_2019,2019,appeared,by_gender,
+jee_advanced_2019,2019,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2020,2020,registered,by_gender,
+jee_advanced_2020,2020,appeared,by_gender,
+jee_advanced_2020,2020,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2021,2021,registered,by_gender,
+jee_advanced_2021,2021,appeared,by_gender,
+jee_advanced_2021,2021,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2022,2022,registered,by_gender,
+jee_advanced_2022,2022,appeared,by_gender,
+jee_advanced_2022,2022,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2023,2023,registered,by_gender,
+jee_advanced_2023,2023,appeared,by_gender,
+jee_advanced_2023,2023,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2024,2024,registered,by_gender,
+jee_advanced_2024,2024,appeared,by_gender,
+jee_advanced_2024,2024,qualified,by_gender,Placed in a JEE (Advanced) rank list
+jee_advanced_2025,2025,registered,by_gender,
+jee_advanced_2025,2025,appeared,by_gender,
+jee_advanced_2025,2025,qualified,by_gender,Placed in a JEE (Advanced) rank list

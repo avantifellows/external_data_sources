@@ -1,0 +1,170 @@
+release_id,session,paper,stage,gender,category,mode,n,pct,page,table_label,superseded,note
+jee_advanced_2011,All,All,registered,Male,All,All,371400,,59,Table B5 Trend of registered candidates based on gender (2011 row),,IIT-JEE 2011 (pre-JEE Advanced)
+jee_advanced_2011,All,All,registered,Female,All,All,113736,,59,Table B5 Trend of registered candidates based on gender (2011 row),,IIT-JEE 2011 (pre-JEE Advanced)
+jee_advanced_2011,All,All,registered,All,All,All,485136,,59,Table B5 Trend of registered candidates based on gender (2011 row),,IIT-JEE 2011 (pre-JEE Advanced)
+jee_advanced_2011,All,All,appeared,Male,All,All,359627,,42,Table A4 Zone wise distribution of appeared candidates according to gender (Total row),,IIT-JEE 2011; table prints no gender-total column
+jee_advanced_2011,All,All,appeared,Female,All,All,108653,,42,Table A4 Zone wise distribution of appeared candidates according to gender (Total row),,IIT-JEE 2011; table prints no gender-total column
+jee_advanced_2011,All,All,appeared,All,All,All,468280,,27,Text: statistical analysis of JEE 2011 applications,,IIT-JEE 2011; total appeared stated in text on p27
+jee_advanced_2011,All,All,qualified,Male,All,All,11753,,43,Table A5 Zone wise distribution of qualified candidates according to gender (Total row),,IIT-JEE 2011; qualified = in Common Merit List / qualified for counselling
+jee_advanced_2011,All,All,qualified,Female,All,All,1443,,43,Table A5 Zone wise distribution of qualified candidates according to gender (Total row),,IIT-JEE 2011; qualified = in Common Merit List / qualified for counselling
+jee_advanced_2011,All,All,qualified,All,All,All,13196,,43,Table A5 Zone wise distribution of qualified candidates according to gender (Total row),,IIT-JEE 2011; qualified = in Common Merit List / qualified for counselling
+jee_advanced_2012,All,All,registered,Male,GEN,All,188178,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012; category printed as GE
+jee_advanced_2012,All,All,registered,Female,GEN,All,106155,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012; category printed as GE
+jee_advanced_2012,All,All,registered,All,GEN,All,294333,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012; category printed as GE
+jee_advanced_2012,All,All,registered,Male,OBC-NCL,All,99938,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012; category printed as OBC
+jee_advanced_2012,All,All,registered,Female,OBC-NCL,All,43346,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012; category printed as OBC
+jee_advanced_2012,All,All,registered,All,OBC-NCL,All,143284,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012; category printed as OBC
+jee_advanced_2012,All,All,registered,Male,SC,All,35515,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,registered,Female,SC,All,13572,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,registered,All,SC,All,49087,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,registered,Male,ST,All,14285,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,registered,Female,ST,All,5495,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,registered,All,ST,All,19780,,32,Table A10 Registered candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,registered,Male,All,All,337916,,32,Table A10 Registered candidates: Male Female Distribution (unlabelled total row),,IIT-JEE 2012
+jee_advanced_2012,All,All,registered,Female,All,All,168568,,32,Table A10 Registered candidates: Male Female Distribution (unlabelled total row),,IIT-JEE 2012
+jee_advanced_2012,All,All,registered,All,All,All,506484,,32,Table A10 Registered candidates: Male Female Distribution (unlabelled total row),,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,Male,GEN,All,12831,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012; qualified = qualified in IIT-JEE (24112); category printed as GE
+jee_advanced_2012,All,All,qualified,Female,GEN,All,1851,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012; qualified = qualified in IIT-JEE (24112); category printed as GE
+jee_advanced_2012,All,All,qualified,All,GEN,All,14682,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012; qualified = qualified in IIT-JEE (24112); category printed as GE
+jee_advanced_2012,All,All,qualified,Male,OBC-NCL,All,4415,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012; category printed as OBC
+jee_advanced_2012,All,All,qualified,Female,OBC-NCL,All,438,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012; category printed as OBC
+jee_advanced_2012,All,All,qualified,All,OBC-NCL,All,4853,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012; category printed as OBC
+jee_advanced_2012,All,All,qualified,Male,SC,All,3010,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,Female,SC,All,455,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,All,SC,All,3465,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,Male,ST,All,970,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,Female,ST,All,142,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,All,ST,All,1112,,32,Table A10 Qualified candidates: Male Female Distribution,,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,Male,All,All,21226,,32,Table A10 Qualified candidates: Male Female Distribution (unlabelled total row),,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,Female,All,All,2886,,32,Table A10 Qualified candidates: Male Female Distribution (unlabelled total row),,IIT-JEE 2012
+jee_advanced_2012,All,All,qualified,All,All,All,24112,,32,Table A10 Qualified candidates: Male Female Distribution (unlabelled total row),,IIT-JEE 2012
+jee_advanced_2013,All,All,registered,Male,All,All,103660,,59,Table B4 Trend of registered candidates based on gender (2013 row),,
+jee_advanced_2013,All,All,registered,Female,All,All,23089,,59,Table B4 Trend of registered candidates based on gender (2013 row),,
+jee_advanced_2013,All,All,registered,All,All,All,126749,,59,Table B4 Trend of registered candidates based on gender (2013 row),,
+jee_advanced_2013,All,All,registered,Male,All,All,103660,,41,Table A5 Zone wise distribution of appeared candidates according to gender (Total row),,Table is TITLED 'appeared' but its zone totals equal Table A2 Registered (e.g. Bombay 29351 registered vs 26520 appeared) and the p43 chart labels the same figures 'Registered'; recorded as registered
+jee_advanced_2013,All,All,registered,Female,All,All,23089,,41,Table A5 Zone wise distribution of appeared candidates according to gender (Total row),,Table is TITLED 'appeared' but figures are registered (see Table A2 / p43); recorded as registered
+jee_advanced_2013,All,All,registered,All,All,All,126749,,41,Table A5 Zone wise distribution of appeared candidates according to gender (Total row),,Table is TITLED 'appeared' but figures are registered (see Table A2 / p43); recorded as registered
+jee_advanced_2013,All,All,qualified,Male,All,All,18468,,42,Table A6 Zone wise distribution of qualified candidates according to Gender (Total row),,qualified = qualified JEE (Advanced) (20834)
+jee_advanced_2013,All,All,qualified,Female,All,All,2366,,42,Table A6 Zone wise distribution of qualified candidates according to Gender (Total row),,qualified = qualified JEE (Advanced) (20834)
+jee_advanced_2013,All,All,qualified,All,All,All,20834,,42,Table A6 Zone wise distribution of qualified candidates according to Gender (Total row),,qualified = qualified JEE (Advanced) (20834)
+jee_advanced_2014,All,All,registered,Male,All,All,103115,,55,Table T-4 Gender wise trend of Registered Candidates (2014 row),,
+jee_advanced_2014,All,All,registered,Female,All,All,23880,,55,Table T-4 Gender wise trend of Registered Candidates (2014 row),,
+jee_advanced_2014,All,All,registered,All,All,All,126995,,55,Table T-4 Gender wise trend of Registered Candidates (2014 row),,
+jee_advanced_2014,All,All,appeared,Male,All,All,98133,,38,Table S5 Gender and zone wise distribution of Appeared Candidates (Totals row),,
+jee_advanced_2014,All,All,appeared,Female,All,All,21447,,38,Table S5 Gender and zone wise distribution of Appeared Candidates (Totals row),,
+jee_advanced_2014,All,All,appeared,All,All,All,119580,,38,Table S5 Gender and zone wise distribution of Appeared Candidates (Totals row),,
+jee_advanced_2014,All,All,qualified,Male,All,All,24143,,38,Table S6 Zone wise distribution of qualified candidates according to Gender (Total row),,qualified = secured marks above declared cut-off (27152)
+jee_advanced_2014,All,All,qualified,Female,All,All,3009,,38,Table S6 Zone wise distribution of qualified candidates according to Gender (Total row),,qualified = secured marks above declared cut-off (27152)
+jee_advanced_2014,All,All,qualified,All,All,All,27152,,38,Table S6 Zone wise distribution of qualified candidates according to Gender (Total row),,qualified = secured marks above declared cut-off (27152)
+jee_advanced_2016,All,All,registered,Male,All,All,125814,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,
+jee_advanced_2016,All,All,registered,Female,All,All,29983,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,
+jee_advanced_2016,All,All,registered,All,All,All,155797,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,Printed 155797* with footnote: 151 candidates' registration incomplete; total registered considered as 155948
+jee_advanced_2016,All,All,appeared,Male,All,All,119900,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,
+jee_advanced_2016,All,All,appeared,Female,All,All,27778,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,
+jee_advanced_2016,All,All,appeared,All,All,All,147678,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,
+jee_advanced_2016,All,All,qualified,Male,All,All,31996,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,qualified = qualified for admission (in rank lists; 36566)
+jee_advanced_2016,All,All,qualified,Female,All,All,4570,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,qualified = qualified for admission (in rank lists; 36566)
+jee_advanced_2016,All,All,qualified,All,All,All,36566,,12,Summary of Number of Candidates of JEE (Advanced) 2016,,qualified = qualified for admission (in rank lists; 36566)
+jee_advanced_2017,All,All,registered,Male,All,All,138506,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,
+jee_advanced_2017,All,All,registered,Female,All,All,33307,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,
+jee_advanced_2017,All,All,registered,Third gender,All,All,1,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,
+jee_advanced_2017,All,All,registered,All,All,All,171814,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,
+jee_advanced_2017,All,All,appeared,Male,All,All,129668,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,
+jee_advanced_2017,All,All,appeared,Female,All,All,29872,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,
+jee_advanced_2017,All,All,appeared,Third gender,All,All,0,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,
+jee_advanced_2017,All,All,appeared,All,All,All,159540,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,
+jee_advanced_2017,All,All,qualified,Male,All,All,43781,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,"qualified = qualified for admission, incl. preparatory-list candidates (p24 splits 40145 Prep-No + 10895 Prep-Yes)"
+jee_advanced_2017,All,All,qualified,Female,All,All,7259,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,"qualified = qualified for admission, incl. preparatory-list candidates"
+jee_advanced_2017,All,All,qualified,Third gender,All,All,0,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,"qualified = qualified for admission, incl. preparatory-list candidates"
+jee_advanced_2017,All,All,qualified,All,All,All,51040,,10,Summary of Number of Candidates of JEE (Advanced) 2017,,"qualified = qualified for admission, incl. preparatory-list candidates"
+jee_advanced_2018,All,All,registered,Male,All,All,131841,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,
+jee_advanced_2018,All,All,registered,Female,All,All,33811,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,
+jee_advanced_2018,All,All,registered,Third gender,All,All,4,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,printed as Transgender
+jee_advanced_2018,All,All,registered,All,All,All,165656,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,
+jee_advanced_2018,All,All,registered,Male,All,All,131211,,42,Zone wise Male and Female Data of Eligible Registered Candidates (Total row),1,"DISAGREES with p15 summary (131841): this table counts 'eligible registered' Superseded by the summary table (p15): ""eligible registered"" excludes registrations not found eligible."
+jee_advanced_2018,All,All,registered,Female,All,All,33611,,42,Zone wise Male and Female Data of Eligible Registered Candidates (Total row),1,"DISAGREES with p15 summary (33811) and with exec summary p13 (33,811): 'eligible registered' Superseded by the summary table (p15): ""eligible registered"" excludes registrations not found eligible."
+jee_advanced_2018,All,All,registered,Third gender,All,All,0,,42,Zone wise Male and Female Data of Eligible Registered Candidates (Total row),1,"printed as Transgender; DISAGREES with p15 (4) Superseded by the summary table (p15): ""eligible registered"" excludes registrations not found eligible."
+jee_advanced_2018,All,All,registered,All,All,All,164822,,42,Zone wise Male and Female Data of Eligible Registered Candidates (Total row),1,"DISAGREES with p15 summary (165656): 'eligible registered' Superseded by the summary table (p15): ""eligible registered"" excludes registrations not found eligible."
+jee_advanced_2018,All,All,appeared,Male,All,All,124137,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,appeared in both papers
+jee_advanced_2018,All,All,appeared,Female,All,All,31021,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,appeared in both papers
+jee_advanced_2018,All,All,appeared,Third gender,All,All,0,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,printed as Transgender; appeared in both papers
+jee_advanced_2018,All,All,appeared,All,All,All,155158,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,appeared in both papers
+jee_advanced_2018,All,All,qualified,Male,All,All,27809,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,qualified = incl. Extended Merit List (aggregate cut-off lowered so each category had >=2x seats; 18138 under original criteria)
+jee_advanced_2018,All,All,qualified,Female,All,All,4179,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,qualified = incl. Extended Merit List (aggregate cut-off lowered so each category had >=2x seats; 18138 under original criteria)
+jee_advanced_2018,All,All,qualified,Third gender,All,All,0,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,printed as Transgender; qualified = incl. Extended Merit List (aggregate cut-off lowered so each category had >=2x seats; 18138 under original criteria)
+jee_advanced_2018,All,All,qualified,All,All,All,31988,,15,Summary of Number of Candidates of JEE (Advanced) 2018,,qualified = incl. Extended Merit List (aggregate cut-off lowered so each category had >=2x seats; 18138 under original criteria)
+jee_advanced_2019,All,All,registered,Male,All,All,137760,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,
+jee_advanced_2019,All,All,registered,Female,All,All,36669,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,
+jee_advanced_2019,All,All,registered,Third gender,All,All,3,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,printed as Transgender
+jee_advanced_2019,All,All,registered,All,All,All,174432,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,
+jee_advanced_2019,All,All,appeared,Male,All,All,128070,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,appeared in both papers
+jee_advanced_2019,All,All,appeared,Female,All,All,33249,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,appeared in both papers
+jee_advanced_2019,All,All,appeared,Third gender,All,All,0,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,printed as Transgender; appeared in both papers
+jee_advanced_2019,All,All,appeared,All,All,All,161319,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,appeared in both papers
+jee_advanced_2019,All,All,qualified,Male,All,All,33349,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,qualified = under lowered criteria (aggregate cut-off lowered so each category had >=2x seats)
+jee_advanced_2019,All,All,qualified,Female,All,All,5356,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,qualified = under lowered criteria (aggregate cut-off lowered so each category had >=2x seats)
+jee_advanced_2019,All,All,qualified,Third gender,All,All,0,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,printed as Transgender; qualified = under lowered criteria (aggregate cut-off lowered so each category had >=2x seats)
+jee_advanced_2019,All,All,qualified,All,All,All,38705,,12,Summary of Number of Candidates of JEE (Advanced) 2019,,qualified = under lowered criteria (aggregate cut-off lowered so each category had >=2x seats)
+jee_advanced_2020,All,All,registered,Male,All,All,125715,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,
+jee_advanced_2020,All,All,registered,Female,All,All,35121,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,
+jee_advanced_2020,All,All,registered,Third gender,All,All,2,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,printed as Transgender
+jee_advanced_2020,All,All,registered,All,All,All,160838,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,
+jee_advanced_2020,All,All,appeared,Male,All,All,117987,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,appeared in both papers
+jee_advanced_2020,All,All,appeared,Female,All,All,32851,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,appeared in both papers
+jee_advanced_2020,All,All,appeared,Third gender,All,All,0,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,printed as Transgender; appeared in both papers
+jee_advanced_2020,All,All,appeared,All,All,All,150838,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,appeared in both papers
+jee_advanced_2020,All,All,qualified,Male,All,All,36497,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2020,All,All,qualified,Female,All,All,6707,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2020,All,All,qualified,Third gender,All,All,0,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,printed as Transgender; qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2020,All,All,qualified,All,All,All,43204,,14,Summary of Number of Candidates of JEE (Advanced) 2020,,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2021,All,All,registered,Male,All,All,116672,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,
+jee_advanced_2021,All,All,registered,Female,All,All,34520,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,"Exec summary p12 says 34,525 female registered (table and zone table p46 print 34520)"
+jee_advanced_2021,All,All,registered,Third gender,All,All,1,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,printed as Transgender
+jee_advanced_2021,All,All,registered,All,All,All,151193,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,
+jee_advanced_2021,All,All,appeared,Male,All,All,109414,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,appeared in both papers
+jee_advanced_2021,All,All,appeared,Female,All,All,32285,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,appeared in both papers
+jee_advanced_2021,All,All,appeared,Third gender,All,All,0,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,printed as Transgender; appeared in both papers
+jee_advanced_2021,All,All,appeared,All,All,All,141699,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,appeared in both papers
+jee_advanced_2021,All,All,qualified,Male,All,All,35410,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2021,All,All,qualified,Female,All,All,6452,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2021,All,All,qualified,Third gender,All,All,0,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,printed as Transgender; qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2021,All,All,qualified,All,All,All,41862,,14,Summary of Number of Candidates of JEE (Advanced) 2021 (Gender table; total from Category Total row same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2022,All,All,registered,Male,All,All,124914,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,gender column headed 'Registered (Indian)'; 296 foreign registrants listed separately
+jee_advanced_2022,All,All,registered,Female,All,All,35124,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,gender column headed 'Registered (Indian)'
+jee_advanced_2022,All,All,registered,All,All,All,160038,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,category-table total; equals Male+Female (excludes 296 foreign)
+jee_advanced_2022,All,All,appeared,Male,All,All,121930,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,appeared in both papers
+jee_advanced_2022,All,All,appeared,Female,All,All,33608,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,appeared in both papers
+jee_advanced_2022,All,All,appeared,All,All,All,155538,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,appeared in both papers
+jee_advanced_2022,All,All,qualified,Male,All,All,34196,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2022,All,All,qualified,Female,All,All,6516,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2022,All,All,qualified,All,All,All,40712,,14,Summary of Number of Candidates of JEE (Advanced) 2022 (Gender table; total from Category Total row same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2023,All,All,registered,Male,All,All,145891,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,
+jee_advanced_2023,All,All,registered,Female,All,All,43596,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,
+jee_advanced_2023,All,All,registered,Third gender,All,All,0,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,printed as Transgender
+jee_advanced_2023,All,All,registered,All,All,All,189487,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,
+jee_advanced_2023,All,All,appeared,Male,All,All,139727,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,appeared in both papers
+jee_advanced_2023,All,All,appeared,Female,All,All,40645,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,appeared in both papers
+jee_advanced_2023,All,All,appeared,Third gender,All,All,0,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,printed as Transgender; appeared in both papers
+jee_advanced_2023,All,All,appeared,All,All,All,180372,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,appeared in both papers
+jee_advanced_2023,All,All,qualified,Male,All,All,36260,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2023,All,All,qualified,Female,All,All,7509,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2023,All,All,qualified,Third gender,All,All,0,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,printed as Transgender; qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2023,All,All,qualified,All,All,All,43769,,13,Summary of candidates in JEE (Advanced) 2023 (Gender table; total from Category table Total row on same page),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2024,All,All,registered,Male,All,All,143637,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2024,All,All,registered,Female,All,All,42947,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2024,All,All,registered,All,All,All,186584,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2024,All,All,appeared,Male,All,All,139180,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,appeared in both papers; page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2024,All,All,appeared,Female,All,All,41020,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,appeared in both papers; page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2024,All,All,appeared,All,All,All,180200,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,appeared in both papers; page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2024,All,All,qualified,Male,All,All,40284,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats); page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2024,All,All,qualified,Female,All,All,7964,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats); page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2024,All,All,qualified,All,All,All,48248,,14,4.2 Summary of candidates in JEE (Advanced) 2024 (Gender table),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats); page is an image: transcribed by OCR + visual read of 300dpi render
+jee_advanced_2025,All,All,registered,Male,All,All,143810,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,
+jee_advanced_2025,All,All,registered,Female,All,All,43413,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,
+jee_advanced_2025,All,All,registered,All,All,All,187223,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,
+jee_advanced_2025,All,All,appeared,Male,All,All,139085,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,appeared in both papers
+jee_advanced_2025,All,All,appeared,Female,All,All,41337,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,appeared in both papers
+jee_advanced_2025,All,All,appeared,All,All,All,180422,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,appeared in both papers
+jee_advanced_2025,All,All,qualified,Male,All,All,44974,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2025,All,All,qualified,Female,All,All,9404,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)
+jee_advanced_2025,All,All,qualified,All,All,All,54378,,14,Summary of candidates in JEE (Advanced) 2025 (Gender table),,qualified = under lowered criteria (cut-offs lowered so each category had >=2x seats)

@@ -1,0 +1,96 @@
+# exams_fact_participation
+#
+# Source: official result releases of Indian entrance exams (NTA / CBSE press
+# releases, the JEE (Advanced) Joint Implementation Committee report, State
+# CET Cell Maharashtra notices). One archived copy of each release:
+#   raw:   gs://avantifellows-research-sources/exam-releases/<exam>/<year>[_<tag>].<ext>  (+ MANIFEST.csv)
+#   clean: gs://avantifellows-external-data/exams/clean/exams_fact_participation.parquet
+#   BQ:    avantifellows.external_data_sources.exams_fact_participation
+
+description: |
+  How many candidates registered for, sat (appeared) and qualified in India's
+  entrance exams, by gender, with category (GEN / GEN-EWS / OBC-NCL / SC / ST /
+  PwD) where the release splits gender by it. One row is ONE number printed in
+  an official release, with the page it is on.
+
+  WHAT THE EXAMS ARE
+  - JEE (Main): national engineering entrance (NITs, IIITs, state colleges)
+    and the gate to JEE (Advanced). Paper 1 = B.E./B.Tech.; Paper 2 =
+    B.Arch./B.Planning. Run by CBSE until 2018, NTA from 2019. Since 2019 it is
+    held in two (2021: four) sessions; a candidate may sit both, so "unique"
+    counts (session = 'All') are smaller than the sum of sessions.
+  - JEE (Advanced): the IIT entrance, open only to the top ~2.5 lakh of JEE
+    (Main). Its JIC report counts registered, appeared (both papers) and
+    qualified (= placed in a rank list).
+  - NEET (UG): the single entrance for MBBS, BDS, AYUSH and B.Sc. Nursing
+    (some). Qualified = at or above the qualifying percentile (50th for
+    general) — eligibility, not admission.
+  - CUET (UG): central-university entrance (DU, BHU, JNU, …); no
+    pass/fail, so no "qualified" stage.
+  - MHT-CET / MH-Nursing CET: Maharashtra State CET Cell exams for state
+    engineering (PCM group) / pharmacy-agriculture (PCB group) / nursing
+    seats. 2026 ran each group in two attempts.
+
+  STAGES ARE A FUNNEL: registered >= appeared >= qualified, and "qualified"
+  means something different per exam (see note / GOTCHAS). Women's share is
+  n(Female) / n(All) at the same stage, from the SAME source_table.
+
+  GOTCHAS
+  1. NEVER SUM ACROSS cut. Each table is published with its own totals:
+     cut = 'gender' (category All), 'gender_x_category', 'category' (gender
+     All), 'gender_x_mode', 'total'. Filter gender + category + mode
+     explicitly; 'All' is a printed total, not a missing value.
+  2. FILTER is_preferred = TRUE for one number per fact. A release often
+     reprints last year (NEET prints two years; CUET 2026 prints 2025), and a
+     release sometimes prints one figure twice with different values (NEET
+     2022 release: 2021 registrations 710,988 / 903,774 / 15 in its highlights
+     vs 710,979 / 903,782 / 16 in its gender table). All rows are kept for
+     audit; is_preferred picks the release for that year, else the latest.
+  3. session = 'All' means unique candidates over the year's sessions. Some
+     years only print gender for ONE session: JEE (Main) 2020 (January),
+     2021 (February), 2024 (April). Don't compare those with a year's unique
+     count; compare shares, not levels.
+  4. PwD IS USUALLY AN "OF WHICH" COLUMN. pwd_is_subset = TRUE means the
+     release's other categories already sum to the total and PwD candidates
+     sit inside them; FALSE means PwD is its own slice of the total (JEE
+     (Main) 2021 appeared, 2023). Never add a subset PwD row to the others.
+  5. Third gender is often printed as a dash (kept as 0, note says so) or
+     left out of the table (no row). The State CET Cell prints it as 'Other'.
+  6. pct rows (n NULL) carry what a release printed instead of counts; read
+     pct_basis: 'share_of_stage_total' (women's share of all at the stage),
+     '..._lower_bound' ("more than 58 per cent"), 'rate_of_appeared_same_gender'
+     (pass rate). NEET (UG) 2026 publishes only these.
+  7. Printed tables that don't add up are kept as printed and named in note
+     (JEE (Main) 2026 Session 2 appeared, GEN total is 1 more than Male +
+     Female). Suspected label swaps are kept too (JEE (Main) 2024 PwD:
+     Male 849 / Female 2,930 — every other year has ~3x more male PwD).
+
+rows: 940
+grain: (release_id, source_table, exam_year, session, paper, stage, gender, category, mode, pct_basis)
+
+columns:
+  - {name: exam, type: STRING, mode: REQUIRED, description: "Exam code: jee_main, jee_advanced, neet_ug, cuet_ug, mhtcet, mh_nursing_cet."}
+  - {name: exam_name, type: STRING, mode: REQUIRED, description: "Display name, e.g. 'JEE (Main)'."}
+  - {name: exam_year, type: INTEGER, mode: REQUIRED, description: "Year the exam was held (may differ from the release's year — GOTCHA #2)."}
+  - {name: session, type: STRING, mode: REQUIRED, description: "'All' = unique candidates over the year; else the session/attempt printed ('January', 'April (Session 2)', 'First attempt'). GOTCHA #3."}
+  - {name: paper, type: STRING, mode: REQUIRED, description: "'All', or the paper/group: 'Paper 1 (B.E./B.Tech.)', 'Paper 2 (B.Arch.)', 'PCM', 'PCB'."}
+  - {name: stage, type: STRING, mode: REQUIRED, description: "registered | appeared | qualified. What qualified means per exam is in note."}
+  - {name: gender, type: STRING, mode: REQUIRED, description: "Female | Male | Third gender | All (printed total)."}
+  - {name: category, type: STRING, mode: REQUIRED, description: "All | GEN | GEN-EWS | OBC-NCL | SC | ST | PwD (+ any other printed). GOTCHA #4."}
+  - {name: mode, type: STRING, mode: REQUIRED, description: "All | Offline | Online (JEE (Main) 2017-18 pen-and-paper vs computer)."}
+  - {name: cut, type: STRING, mode: REQUIRED, description: "Which dimensions this row breaks out: total, gender, category, mode, gender_x_category, gender_x_mode. GOTCHA #1."}
+  - {name: n, type: INTEGER, mode: NULLABLE, description: "Number of candidates, as printed. NULL on a pct row."}
+  - {name: pct, type: FLOAT, mode: NULLABLE, description: "Percentage as printed, when the release gives no count. GOTCHA #6."}
+  - {name: pct_basis, type: STRING, mode: NULLABLE, description: "What pct is a percentage of. NULL on count rows."}
+  - {name: is_preferred, type: BOOLEAN, mode: REQUIRED, description: "TRUE on the one row to use for each fact. GOTCHA #2."}
+  - {name: pwd_is_subset, type: BOOLEAN, mode: NULLABLE, description: "PwD rows only: TRUE if PwD candidates are inside the other categories (do not add). GOTCHA #4."}
+  - {name: release_id, type: STRING, mode: REQUIRED, description: "<exam>_<year>[_<tag>] of the release read."}
+  - {name: issuing_body, type: STRING, mode: REQUIRED, description: "NTA, CBSE (Joint Admission Board), IIT JIC, State CET Cell Maharashtra."}
+  - {name: release_title, type: STRING, mode: REQUIRED, description: "Release title or subject line."}
+  - {name: release_date, type: DATE, mode: REQUIRED, description: "Date printed on the release."}
+  - {name: source_url, type: STRING, mode: NULLABLE, description: "Official URL where known. NULL for copies taken from Avanti's research library whose URL was not recorded."}
+  - {name: archive_uri, type: STRING, mode: REQUIRED, description: "The archived copy read (gs://avantifellows-research-sources/exam-releases/...)."}
+  - {name: archive_sha256, type: STRING, mode: REQUIRED, description: "sha256 of that file (also in MANIFEST.csv)."}
+  - {name: source_page, type: INTEGER, mode: REQUIRED, description: "1-based PDF page the number is printed on."}
+  - {name: source_table, type: STRING, mode: REQUIRED, description: "Heading of the table or passage it is from."}
+  - {name: note, type: STRING, mode: NULLABLE, description: "Definition of qualified, dashes, misprints, OCR, session caveats."}
