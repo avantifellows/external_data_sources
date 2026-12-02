@@ -25,6 +25,9 @@ Optional columns (blank when not needed):
 - exam_year   when a release prints another year's figures (NEET's two-year tables); defaults to the release's year
 - pct_basis   required on a pct row: share_of_stage_total | share_of_stage_total_lower_bound | rate_of_appeared_same_gender
 - superseded  1 on the weaker of two different values one release prints for the same fact
+- merit_list  blank = the exam overall; else the merit list, relaxation tier or rank band a qualified count is of
+              ('CRL rank list', 'Category rank list', 'PwD rank list', 'Preparatory rank list', 'No relaxation',
+              '10% relaxation', 'Non-preparatory total', 'Relaxation table total', or a band like 'CRL 1-1000')
 - sum_exempt  1 on a cell of a printed table that does not add up (explain the arithmetic in note)
 
 Also record, in ../coverage.csv, for every release x exam year x stage whether gender is printed
