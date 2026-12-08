@@ -26,6 +26,17 @@ RAW_FILES = [
     "MH_bdesign_state_quota_closing_ranks_2025.csv",   # 4 private institutes
 ]
 
+# One row per printed cutoff cell (round, stage, merit number, bracketed
+# figure) — what the closing-rank CSVs above are aggregated from. Staged with
+# them so a closing rank can be traced to the cell that set it without
+# re-parsing. Architecture has none: its allotment rows carry candidate names
+# and are aggregated in memory, never written.
+EXTRACTED_FILES = [
+    "MH_engg_state_quota_all_stages_2025.csv",
+    "MH_pharm_state_quota_all_stages_2025.csv",
+    "MH_bdesign_state_quota_all_stages_2025.csv",
+]
+
 # The official CET Cell PDFs the CSVs above are parsed from — the auditable
 # source of record. 256 files, ~96 MB, under raw/pdfs/<stream>/. Architecture is
 # 234 of them because that portal publishes one PDF per institute per round

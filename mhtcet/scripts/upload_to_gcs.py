@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sources import (
-    GCS_BUCKET, GCS_PREFIX, RAW, RAW_FILES, RAW_PDF_DIR, RAW_PDF_STREAMS, TABLES,
+    EXTRACTED_FILES, GCS_BUCKET, GCS_PREFIX, RAW, RAW_FILES, RAW_PDF_DIR, RAW_PDF_STREAMS, TABLES,
 )
 
 
@@ -28,7 +28,7 @@ def _pdf_items() -> list[tuple[Path, str]]:
 def _items(include_raw: bool, include_clean: bool, include_pdfs: bool) -> list[tuple[Path, str]]:
     items: list[tuple[Path, str]] = []
     if include_raw:
-        for name in RAW_FILES:
+        for name in RAW_FILES + EXTRACTED_FILES:
             path = RAW / name
             if not path.exists():
                 raise SystemExit(f"Missing required raw source: {path}")

@@ -91,7 +91,7 @@ gsutil -m cp -r gs://avantifellows-external-data/mhtcet/raw/pdfs raw/
 .venv/bin/python scripts/build_clean.py --dry-run
 .venv/bin/python scripts/build_clean.py
 
-# 4. Stage to GCS (raw CSVs + clean parquet; --with-pdfs to include the PDFs)
+# 4. Stage to GCS (raw + per-cell CSVs + clean parquet; --with-pdfs to include the PDFs)
 .venv/bin/python scripts/upload_to_gcs.py --dry-run
 .venv/bin/python scripts/upload_to_gcs.py
 
