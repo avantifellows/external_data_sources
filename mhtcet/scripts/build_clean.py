@@ -1,7 +1,8 @@
 """Build and validate the clean MHT-CET 2025 cutoff fact.
 
 The raw per-stream CSVs are parsed from the official CET Cell CAP PDFs by
-``parse_cap_pdfs.py`` (engineering, pharmacy, B.Design) and
+``parse_cap_pdfs.py`` (engineering, pharmacy, B.Design state quota),
+``parse_ai_pdfs.py`` (the same streams' All India seats) and
 ``parse_arch_pdfs.py`` (architecture). This step unions the streams, types
 columns, adds provenance, validates source anchors and the declared grain, and
 writes deterministic Parquet bytes for GCS/BigQuery.
@@ -11,6 +12,7 @@ Raw files in ``mhtcet/raw/`` (one per stream, "all colleges" view):
   MH_pharm_state_quota_closing_ranks_2025.csv
   MH_arch_state_quota_closing_ranks_2025.csv
   MH_bdesign_state_quota_closing_ranks_2025.csv   (4 private institutes)
+  MH_{engg,pharm,bdesign}_all_india_closing_ranks_2025.csv   (All India seats)
 
 Scope note: every college type ships, with ``college_type`` as a column.
 Government scope is a query (``college_type IN ('Govt','Govt-Aided',
@@ -25,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mh_cap import SEAT_CODE_PATTERN
+from mh_cap import ALL_INDIA_RANK_BASIS, OFF_SCALE_BASIS, SEAT_CODE_PATTERN
 from sources import CLEAN, RAW, RAW_FILES
 
 # Architecture is admitted on a DIFFERENT exam and therefore a different rank
@@ -38,6 +40,9 @@ STREAM_OF_FILE = {
     "MH_pharm_state_quota_closing_ranks_2025.csv": "pharmacy",
     "MH_arch_state_quota_closing_ranks_2025.csv": "architecture",
     "MH_bdesign_state_quota_closing_ranks_2025.csv": "bdesign",
+    "MH_engg_all_india_closing_ranks_2025.csv": "engineering",
+    "MH_pharm_all_india_closing_ranks_2025.csv": "pharmacy",
+    "MH_bdesign_all_india_closing_ranks_2025.csv": "bdesign",
 }
 PORTAL_OF_STREAM = {
     "engineering": "https://fe2025.mahacet.org/",
@@ -77,6 +82,17 @@ SCORE_BASIS = {
     "pharmacy": "MHT-CET merit score (percentile)",
     "bdesign": "MAH-B.Design CET / UCEED score",
     "architecture": "B.Arch CAP merit score (NATA/2 + Class XII %, out of 200)",
+}
+# All India seats are ranked on the CET Cell's All India merit list, and each
+# candidate's bracketed figure comes from the exam they were ranked on — so
+# score_basis is set per row there, from this list. Engineering ranks every
+# JEE candidate ahead of every MHT-CET one, pharmacy NEET ahead of MHT-CET.
+ALL_INDIA_QUOTAS = {"All India", "Minority → All India", "Maharashtra State → All India"}
+SCORE_BASIS_ALL_INDIA = {
+    "engineering": {"JEE Main percentile (NTA score)", "MHT-CET merit percentile",
+                    "NEET-UG percentile", OFF_SCALE_BASIS},
+    "pharmacy": {"NEET-UG percentile", "MHT-CET merit percentile"},
+    "bdesign": {"MAH-B.Design CET / UCEED score"},
 }
 # A handful of TFWS cells print "(0.0000000)" — no figure applies — and the
 # parser keeps those as null. Every other bucket must carry its scores.
@@ -173,11 +189,24 @@ def build() -> pd.DataFrame:
             "only valid values are 'All' and 'Girls' — 'Boys' means the "
             "upstream parser has regressed to reading G as male-only."
         )
-    bad_basis = df["score_basis"] != df["stream"].map(SCORE_BASIS)
+    all_india = df["rank_basis"] == ALL_INDIA_RANK_BASIS
+    if not set(df.loc[all_india, "quota"]) <= ALL_INDIA_QUOTAS:
+        raise ValueError("All India merit ranks outside an All India quota")
+    if (all_india & (df["stream"] == "architecture")).any():
+        raise ValueError("architecture All India allotments carry their own merit score")
+    ok_basis = [b in SCORE_BASIS_ALL_INDIA[st] if ai else b == SCORE_BASIS[st]
+                for b, st, ai in zip(df["score_basis"], df["stream"], all_india)]
+    bad_basis = ~pd.Series(ok_basis, index=df.index)
     if bad_basis.any():
         raise ValueError(f"Unexpected score_basis values: {sorted(set(df.loc[bad_basis, 'score_basis']))}")
     for col in SCORE_COLS:
-        unexplained = df[col].isna() & ~df["category_raw"].isin(SCORE_MAY_BE_NULL)
+        unexplained = (df[col].isna() & ~df["category_raw"].isin(SCORE_MAY_BE_NULL)
+                       & (df["score_basis"] != OFF_SCALE_BASIS))
+        # An All India bucket can open on one exam's candidate and close on
+        # another's; parse_ai_pdfs.py then leaves opening_score null rather
+        # than ship it under the closing score's basis.
+        if col == "opening_score":
+            unexplained &= ~all_india
         if unexplained.any():
             raise ValueError(f"{int(unexplained.sum())} rows have no {col}")
     pct = df["stream"].isin(["engineering", "pharmacy"])
@@ -229,12 +258,15 @@ def build() -> pd.DataFrame:
     # Architecture then went 1,032 → 1,055: every allotment line now parses
     # (10,626, up from 8,836 — MI-MH seats, $ / # markers, wrapped rows) and
     # State Level / All India sections are their own quotas.
+    # Then +2,577 All India seat buckets (parse_ai_pdfs.py): engineering 2,036,
+    # pharmacy 539, B.Design 2 — out-of-state candidates had no rows before.
     expected = {
-        "rows": 59_833,
-        "engineering_rows": 47_054,
-        "pharmacy_rows": 11_704,
+        "rows": 62_410,
+        "engineering_rows": 49_090,
+        "pharmacy_rows": 12_243,
         "architecture_rows": 1_055,
-        "bdesign_rows": 20,
+        "bdesign_rows": 22,
+        "all_india_merit_rows": 2_577,
         "engineering_colleges": 372,
     }
     actual = {
@@ -243,6 +275,7 @@ def build() -> pd.DataFrame:
         "pharmacy_rows": int((df["stream"] == "pharmacy").sum()),
         "architecture_rows": int((df["stream"] == "architecture").sum()),
         "bdesign_rows": int((df["stream"] == "bdesign").sum()),
+        "all_india_merit_rows": int(all_india.sum()),
         "engineering_colleges": int(
             df.loc[df["stream"] == "engineering", "college_code"].nunique()
         ),
@@ -270,6 +303,17 @@ def build() -> pd.DataFrame:
     if round(float(row["closing_score"]), 7) != 99.9456266:
         raise ValueError(f"Expected VJTI CSE GOPENS closing percentile 99.9456266; "
                          f"got {row['closing_score']}")
+
+    # COEP Computer Engineering, All India seats: the CAP I-IV All India PDFs
+    # print 216 (99.4517366), 385, 505, 858 (98.7199340), all JEE candidates.
+    coep = df[(df["branch_code"] == "1600624210") & (df["quota"] == "All India")]
+    if len(coep) != 1:
+        raise ValueError(f"Expected exactly 1 COEP CSE All India row, got {len(coep)}")
+    row = coep.iloc[0]
+    if ((row["opening_rank"], row["closing_rank"]) != (216, 858)
+            or round(float(row["closing_score"]), 7) != 98.719934
+            or row["score_basis"] != "JEE Main percentile (NTA score)"):
+        raise ValueError(f"COEP CSE All India anchor changed: {row.to_dict()}")
 
     # Bombay College of Pharmacy runs two funding pools under one college
     # code, as two choice codes. If this collapses to one type, either the
@@ -309,7 +353,7 @@ def main() -> None:
     print("\n  closing_score (the figure printed with the closing rank):")
     for stream, grp in df.groupby("stream"):
         print(f"      {stream:14s} {grp['closing_score'].notna().sum():>6,}/{len(grp):<6,} "
-              f"{SCORE_BASIS[stream]}")
+              f"{SCORE_BASIS[stream]} (state quota)")
 
     if args.dry_run:
         print("\n[dry-run] No file written.")

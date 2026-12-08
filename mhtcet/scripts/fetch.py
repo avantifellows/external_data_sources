@@ -3,7 +3,7 @@
     python scripts/fetch.py               # all four streams
     python scripts/fetch.py engineering   # one stream
 
-The same 256 files are mirrored at gs://avantifellows-external-data/mhtcet/raw/pdfs/,
+The same 257 files are mirrored at gs://avantifellows-external-data/mhtcet/raw/pdfs/,
 which is the quicker way to get them once the 2025-26 portals go offline:
 
     gsutil -m cp -r gs://avantifellows-external-data/mhtcet/raw/pdfs raw/

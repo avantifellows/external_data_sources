@@ -4,10 +4,12 @@
 # BQ table:       avantifellows.external_data_sources.mhtcet_fact_cutoffs
 
 description: |
-  Maharashtra CAP (Centralised Admission Process) state-quota closing ranks —
-  the last rank admitted into every (college, branch, quota pool, reservation
-  category) seat bucket for the 2025-26 cycle, with the percentile / score the
-  CET Cell prints next to it. 59,833 rows across 948 colleges and 4 streams.
+  Maharashtra CAP (Centralised Admission Process) closing ranks — the last
+  rank admitted into every (college, branch, quota pool, reservation category)
+  seat bucket for the 2025-26 cycle, with the percentile / score the CET Cell
+  prints next to it. 62,410 rows across 948 colleges and 4 streams: the
+  state-quota seats (Maharashtra candidates) and, for engineering, pharmacy
+  and B.Design, the All India seats (out-of-state candidates, 2,577 rows).
   One row = one seat bucket, aggregated over every CAP round and stage.
 
   WHAT MHT-CET IS. MHT-CET is Maharashtra's state engineering/pharmacy entrance
@@ -53,8 +55,8 @@ description: |
      NATA or JEE Main Paper 2 (merit = NATA/2 + Class XII %, max 200), not the MHT-CET PCM state merit rank. Filter on
      stream or rank_basis before comparing ranks across streams; the same goes
      for scores (score_basis). B.Design is a third space again (MAH-B.Design
-     CET), so only engineering + pharmacy (58,758 of 59,833 rows) are true
-     MHT-CET.
+     CET), so only engineering + pharmacy state-quota rows (58,758 of 62,410)
+     are true MHT-CET state merit ranks.
   3. category vs category_raw. category is the canonical 5-bucket rollup
      (GEN / EWS / OBC-NCL / SC / ST) plus OTHER. Maharashtra's VJ / NT1-3 /
      SEBC / SBC groups have no clean national equivalent and land in OTHER —
@@ -80,7 +82,7 @@ description: |
      grain as a guard.
   7. ALL COLLEGE TYPES SHIP. Government scope is a query, not a pipeline
      decision: college_type IN ('Govt','Govt-Aided','State-Univ-Dept') gives
-     3,750 rows across 38 colleges. The other ~56k rows are private, minority
+     3,768 rows across 38 colleges. The other ~58k rows are private, minority
      and deemed institutes.
   8. college_code and branch_code ARE STRINGS. VJTI is '03012', not 3012, and
      branch codes can end in letters. Casting to INT silently breaks joins.
@@ -88,8 +90,19 @@ description: |
      'Home University : Mumbai University' on the same line as the funding
      status — that is the CET Cell's own formatting, not contamination. Use
      college_type for logic; status is for provenance.
+  10. ALL INDIA SEATS ARE A SEPARATE MERIT LIST. Rows with rank_basis = 'CET
+     Cell All India Merit No.' (quota 'All India', 'Minority → All India',
+     'Maharashtra State → All India') are the seats out-of-state candidates
+     compete for, ranked on the CET Cell's All India merit list — never compare
+     those ranks with state merit ranks. That list is tiered by exam:
+     engineering ranks every JEE Main candidate (and NEET candidates, for the
+     courses that take them, on one percentile order) ahead of every MHT-CET
+     candidate; pharmacy ranks NEET ahead of MHT-CET. So score_basis varies
+     row by row there, and a bucket closing on an MHT-CET percentile was
+     reachable by any JEE Main candidate. A student from outside Maharashtra
+     is eligible ONLY for these rows (architecture: its own 'All India' pools).
 
-rows: 59833
+rows: 62410
 grain: (stream, college_code, branch_code, quota, category_raw, college_type, year)
 
 columns:
@@ -113,7 +126,7 @@ columns:
     type: STRING
     mode: REQUIRED
     description: >
-      CAP stream: 'engineering' (47,054 rows), 'pharmacy' (11,704),
+      CAP stream: 'engineering' (49,090 rows), 'pharmacy' (12,243),
       'architecture' (1,055), 'bdesign' (20). Each is a separate CAP on its own
       CET Cell portal.
 
@@ -177,7 +190,7 @@ columns:
       'Autonomous Institute' is legitimate (13,336 engineering rows) — it is
       what the CET Cell prints for autonomous colleges, not a parse artifact.
       NULL where the source does not publish the clause: all of bdesign and
-      ~49% of pharmacy print a bare "Status: Un-Aided". 53,924 / 59,833 rows
+      ~49% of pharmacy print a bare "Status: Un-Aided". 56,254 / 62,410 rows
       populated.
 
   - name: branch_code
@@ -201,10 +214,13 @@ columns:
       Domicile pool as a candidate-region → college-region pair: 'State Level',
       'Home → Home', 'Other → Other', 'Home → Other', 'Other → Home'. Ranks are
       not comparable across pools; always filter or group by this.
-      Architecture (allotment lists) adds pools filled off other merit lists:
-      'All India' (All India merit numbers, category_raw 'AI'), 'Minority',
-      'Minority → Non-Minority' (MI-MH), 'Minority → All India' (MI-AI) and
-      'Maharashtra State → All India'.
+      Pools filled off the All India merit list (gotcha 10): 'All India'
+      (category_raw 'AI'), 'Minority → All India' (minority seats left over;
+      'MI', or 'MI-AI' in architecture) and 'Maharashtra State → All India'
+      (state seats left over from CAP IV on; category_raw is the state pool the
+      seat came from, e.g. 'GSCH', but any All India candidate could take it).
+      Architecture (allotment lists) also has 'Minority' and
+      'Minority → Non-Minority' (MI-MH).
 
   - name: category_raw
     type: STRING
@@ -237,22 +253,22 @@ columns:
     description: >
       Horizontal seat flag, empty string for a plain base-category seat:
       'PWD'/'PWDR' (disability), 'DEF'/'DEFR' (defence), 'TFWS' (tuition-fee
-      waiver), 'ORPHAN', 'MIN' (minority), 'AI' (architecture All India seat). Filter
+      waiver), 'ORPHAN', 'MIN' (minority), 'AI' (All India seat). Filter
       sub_pool = '' for clean base
       category aggregates.
 
   - name: opening_rank
     type: INTEGER
     mode: REQUIRED
-    description: MIN state merit rank observed in the bucket across all rounds and stages.
+    description: MIN merit rank observed in the bucket across all rounds and stages (see rank_basis).
 
   - name: closing_rank
     type: INTEGER
     mode: REQUIRED
     description: >
-      MAX state merit rank observed in the bucket — the last rank admitted.
-      For architecture this is a NATA / JEE Main Paper 2 merit number, not an
-      MHT-CET rank.
+      MAX merit rank observed in the bucket — the last rank admitted.
+      For architecture this is a NATA / JEE Main Paper 2 merit number, and for
+      All India seats an All India merit number — not an MHT-CET state rank.
 
   - name: num_rank_observations
     type: INTEGER
@@ -267,7 +283,9 @@ columns:
     mode: NULLABLE
     description: >
       The figure the CET Cell printed with opening_rank (see score_basis).
-      NULL only where the PDF prints "(0.0000000)" — a few TFWS cells.
+      NULL where the PDF prints "(0.0000000)" (a few TFWS cells), and on 364
+      All India buckets whose opening and closing candidates took different
+      exams — score_basis describes the closing score only.
 
   - name: closing_score
     type: FLOAT
@@ -276,19 +294,27 @@ columns:
       The figure the CET Cell printed with closing_rank: the MHT-CET percentile
       of the last candidate admitted (engineering, pharmacy), the MAH-B.Design
       CET / UCEED score (bdesign), or the B.Arch merit score out of 200
-      (architecture). NULL only where the PDF prints "(0.0000000)" — 10 TFWS
-      rows. Not a perfect function of the rank: the CET Cell occasionally
+      (architecture); on All India rows, the percentile of whichever exam that
+      candidate was ranked on (score_basis). NULL on 10 TFWS rows that print
+      "(0.0000000)", and on 7 All India engineering rows closing past the end
+      of the CAP IV percentile list (see score_basis). Not a perfect function of the rank: the CET Cell occasionally
       prints one merit number with two percentiles a fraction apart.
 
   - name: score_basis
     type: STRING
     mode: REQUIRED
     description: >
-      What opening_score / closing_score are, one value per stream:
-      'MHT-CET merit percentile' (engineering), 'MHT-CET merit score
+      What opening_score / closing_score are. State-quota rows, one value per
+      stream: 'MHT-CET merit percentile' (engineering), 'MHT-CET merit score
       (percentile)' (pharmacy), 'MAH-B.Design CET / UCEED score' (bdesign),
       'B.Arch CAP merit score (NATA/2 + Class XII %, out of 200)'
-      (architecture). Never compare scores across values.
+      (architecture). All India rows, per row — the exam the closing candidate
+      was ranked on: 'JEE Main percentile (NTA score)', 'MHT-CET merit
+      percentile', 'NEET-UG percentile' (printed "NEET 2025 Score"; the figures
+      are percentiles) or 'MAH-B.Design CET / UCEED score'; and 'none (printed
+      figure is off the percentile scale)' on 7 engineering rows past the end
+      of the CAP IV list, which print two-decimal figures (74.00 …) the legend
+      does not explain. Never compare scores across values.
 
   - name: last_round_with_max
     type: STRING
@@ -301,14 +327,15 @@ columns:
     type: STRING
     mode: REQUIRED
     description: >
-      What the rank counts, e.g. 'MHT-CET State Merit Rank' or
-      'MH B.Arch CAP Merit No (NATA/2 + XII%, max 200)'. Filter on this before comparing
-      ranks across streams.
+      What the rank counts: 'MHT-CET State Merit Rank', 'MAH-B.Design CET
+      State Merit Rank', 'MH B.Arch CAP Merit No (NATA/2 + XII%, max 200)' or
+      'CET Cell All India Merit No.' (All India seats). Filter on this before
+      comparing ranks across streams or quotas.
 
   - name: source_file
     type: STRING
     mode: REQUIRED
-    description: Parsed per-stream CSV this row came from (scripts/parse_cap_pdfs.py or parse_arch_pdfs.py); each is staged under gs://avantifellows-external-data/mhtcet/raw/.
+    description: Parsed per-stream CSV this row came from (scripts/parse_cap_pdfs.py, parse_ai_pdfs.py or parse_arch_pdfs.py); each is staged under gs://avantifellows-external-data/mhtcet/raw/.
 
   - name: source_url
     type: STRING

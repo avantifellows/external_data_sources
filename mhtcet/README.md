@@ -1,9 +1,10 @@
 # mhtcet/
 
-Maharashtra CAP state-quota admission cutoffs — the closing rank, and the
-percentile / score the CET Cell prints with it, for every (college, course,
-quota pool, category) seat bucket across four streams. 59,833 rows, 948
-colleges, 2025-26 cycle.
+Maharashtra CAP admission cutoffs — the closing rank, and the percentile /
+score the CET Cell prints with it, for every (college, course, quota pool,
+category) seat bucket across four streams: the state-quota seats Maharashtra
+candidates compete for, and the All India seats open to candidates from
+outside the state. 62,410 rows, 948 colleges, 2025-26 cycle.
 
 New here? Read [`schemas/README.md`](schemas/README.md) — "MHT-CET in 60
 seconds" — before querying. The reservation codes are not self-explanatory and
@@ -15,12 +16,15 @@ one of them is easy to get backwards.
 CET Cell portals (fe2025 / ph2025 / bdesigncap2025 .mahacet.org, arch2025.mahacet.org.in)
        │  scripts/fetch.py            download the CAP PDFs
        ▼
-mhtcet/raw/pdfs/<stream>/*.pdf                              (gitignored, 256 official PDFs)
-       │  scripts/parse_cap_pdfs.py   engineering / pharmacy / B.Design cutoff lists
+mhtcet/raw/pdfs/<stream>/*.pdf                              (gitignored, 257 official PDFs)
+       │  scripts/parse_cap_pdfs.py   engineering / pharmacy / B.Design state-quota cutoff lists
+       │  scripts/parse_ai_pdfs.py    the same streams' All India cutoff lists (after parse_cap_pdfs)
        │  scripts/parse_arch_pdfs.py  architecture allotment lists
        ▼
 mhtcet/raw/MH_{engg,pharm,arch,bdesign}_state_quota_closing_ranks_2025.csv   (gitignored)
 mhtcet/raw/MH_{engg,pharm,bdesign}_state_quota_all_stages_2025.csv           (gitignored, one row per printed cell)
+mhtcet/raw/MH_{engg,pharm,bdesign}_all_india_closing_ranks_2025.csv          (gitignored)
+mhtcet/raw/MH_{engg,pharm,bdesign}_all_india_all_rounds_2025.csv             (gitignored, one row per printed line)
        │  scripts/audit_raw.py        report suspicious rows (optional)
        │  scripts/build_clean.py      union streams, type, validate anchors
        ▼
@@ -42,10 +46,10 @@ Four publish per-college cutoffs as parseable PDFs and are covered here:
 
 | stream | portal | rows | source shape | bracketed figure |
 |---|---|---:|---|---|
-| engineering | `fe2025.mahacet.org` | 47,054 | 4 CAP round cutoff PDFs | MHT-CET merit percentile |
-| pharmacy | `ph2025.mahacet.org` | 11,704 | same layout as engineering | "merit score" (the MHT-CET percentile scale) |
+| engineering | `fe2025.mahacet.org` | 47,054 + 2,036 All India | 4 CAP round cutoff PDFs, + 4 All India | MHT-CET merit percentile; All India: JEE Main / MHT-CET / NEET percentile |
+| pharmacy | `ph2025.mahacet.org` | 11,704 + 539 All India | same layout as engineering | "merit score" (the MHT-CET percentile scale); All India: NEET / MHT-CET percentile |
 | architecture | `arch2025.mahacet.org.in` | 1,055 | 234 per-institute × per-round allotment PDFs (SPA portal) | B.Arch merit score, NATA/2 + XII %, out of 200 |
-| bdesign | `bdesigncap2025.mahacet.org` | 20 | 3 cutoff PDFs (no CAP I on the portal) | MAH-B.Design CET / UCEED score |
+| bdesign | `bdesigncap2025.mahacet.org` | 20 + 2 All India | 3 cutoff PDFs (no CAP I on the portal), + 1 All India | MAH-B.Design CET / UCEED score |
 
 Every cutoff cell prints the last merit number admitted with that figure in
 brackets underneath. It ships as `opening_score` / `closing_score`, with
@@ -59,14 +63,14 @@ see "What the port changed" below. Streams not covered: agriculture (MCAER
 publishes no per-college closing ranks), 5-yr LL.B and B.HMCT (no
 batch-downloadable source).
 
-All 256 official PDFs are mirrored to
+All 257 official PDFs are mirrored to
 `gs://avantifellows-external-data/mhtcet/raw/pdfs/<stream>/`, so any number in
 the fact table can be traced back to the page it came from without re-scraping
 the CET Cell. They are gitignored — large binaries belong in GCS, never in git.
 
 > **Scope: every college type ships.** `college_type` is a column, so
 > government scope is a query
-> (`college_type IN ('Govt','Govt-Aided','State-Univ-Dept')` → 3,750 rows,
+> (`college_type IN ('Govt','Govt-Aided','State-Univ-Dept')` → 3,768 rows,
 > 38 colleges). Private/minority/deemed institutes are the remaining ~56k rows.
 
 ## Commands
@@ -84,6 +88,7 @@ gsutil -m cp -r gs://avantifellows-external-data/mhtcet/raw/pdfs raw/
 # 2. Parse → raw CSVs (each fails loudly rather than guess; see the docstrings)
 .venv/bin/python scripts/test_parsers.py
 .venv/bin/python scripts/parse_cap_pdfs.py
+.venv/bin/python scripts/parse_ai_pdfs.py     # reads parse_cap_pdfs.py's output for names / status
 .venv/bin/python scripts/parse_arch_pdfs.py
 .venv/bin/python scripts/audit_raw.py
 
@@ -104,7 +109,7 @@ gsutil -m cp -r gs://avantifellows-external-data/mhtcet/raw/pdfs raw/
 
 | Table | Grain | Rows | Clustering |
 |---|---|---:|---|
-| `mhtcet_fact_cutoffs` | (stream, college_code, branch_code, quota, category_raw, college_type, year) | 59,833 | year, stream, category, college_code |
+| `mhtcet_fact_cutoffs` | (stream, college_code, branch_code, quota, category_raw, college_type, year) | 62,410 | year, stream, category, college_code |
 
 Column docs: [`schemas/mhtcet_fact_cutoffs.yaml`](schemas/mhtcet_fact_cutoffs.yaml).
 
@@ -151,6 +156,22 @@ these:
    55 → 59 institutes; 58 buckets present in both changed closing rank.
    `quota` gains 'All India', 'Minority → Non-Minority', 'Minority → All India'
    and 'Maharashtra State → All India' for architecture.
+8. **All India seats (new).** futures-v2 never parsed the All India cutoff
+   lists, so a student from outside Maharashtra had no cutoffs that applied to
+   them. `parse_ai_pdfs.py` reads all 9 (engineering CAP I-IV, pharmacy CAP
+   I-IV, B.Design CAP II): 2,577 buckets under 'All India', 'Minority → All
+   India' and 'Maharashtra State → All India', ranked on the All India merit
+   list (`rank_basis` 'CET Cell All India Merit No.'). Every printed line is
+   counted; serial numbers must run 1..n; each line must carry exactly one
+   Merit Exam cell. The list is tiered — engineering puts JEE Main candidates
+   (and, for Bio Technology / Food Technology-type courses, NEET candidates on
+   one percentile order) ahead of every MHT-CET candidate, pharmacy NEET ahead
+   of MHT-CET — and the parser fails if tiers overlap or a score rises more
+   than 8 points against merit. So `score_basis` is per row for these.
+   Pharmacy's CAP I All India PDF had never reached the GCS mirror; it was
+   fetched and added (257 PDFs). 7 engineering CAP IV lines past the end of
+   the percentile list print two-decimal figures the legend doesn't explain:
+   their merit numbers ship, their scores don't.
 
 ## Refresh checklist
 

@@ -157,7 +157,7 @@ EXAM_DATASETS = [
      ]},
     {"id": "mhtcet", "category": "admissions", "title": "MHT-CET 2025 admissions (Maharashtra)",
      "source": {"label": "State CET Cell CAP portals, mahacet.org", "url": "https://fe2025.mahacet.org/"},
-     "blurb": "State-quota closing ranks across engineering, pharmacy, architecture and B.Design, each with the percentile or score the CET Cell prints beside it (MHT-CET percentile for engineering and pharmacy), plus every printed cutoff cell and the per-institute cutoff documents zipped by stream.",
+     "blurb": "State-quota closing ranks across engineering, pharmacy, architecture and B.Design, each with the percentile or score the CET Cell prints beside it (MHT-CET percentile for engineering and pharmacy), the All India seats open to out-of-state candidates (with the JEE Main, MHT-CET or NEET percentile of the last candidate admitted), every printed cutoff cell, and the per-institute cutoff documents zipped by stream.",
      "files": [
         ("mhtcet/raw/MH_engg_state_quota_closing_ranks_2025.csv", "Maharashtra — State-quota closing ranks and percentiles, engineering", "extracted", 2025),
         ("mhtcet/raw/MH_pharm_state_quota_closing_ranks_2025.csv", "Maharashtra — State-quota closing ranks and percentiles, pharmacy", "extracted", 2025),
@@ -166,6 +166,11 @@ EXAM_DATASETS = [
         ("mhtcet/raw/MH_engg_state_quota_all_stages_2025.csv", "Maharashtra — Every cutoff cell by round (rank and percentile), engineering", "extracted", 2025),
         ("mhtcet/raw/MH_pharm_state_quota_all_stages_2025.csv", "Maharashtra — Every cutoff cell by round (rank and percentile), pharmacy", "extracted", 2025),
         ("mhtcet/raw/MH_bdesign_state_quota_all_stages_2025.csv", "Maharashtra — Every cutoff cell by round (rank and score), B.Design", "extracted", 2025),
+        ("mhtcet/raw/MH_engg_all_india_closing_ranks_2025.csv", "Maharashtra — All India seats (out-of-state candidates): closing ranks and JEE Main / MHT-CET / NEET percentiles, engineering", "extracted", 2025),
+        ("mhtcet/raw/MH_pharm_all_india_closing_ranks_2025.csv", "Maharashtra — All India seats (out-of-state candidates): closing ranks and NEET / MHT-CET percentiles, pharmacy", "extracted", 2025),
+        ("mhtcet/raw/MH_bdesign_all_india_closing_ranks_2025.csv", "Maharashtra — All India seats (out-of-state candidates): closing ranks and scores, B.Design", "extracted", 2025),
+        ("mhtcet/raw/MH_engg_all_india_all_rounds_2025.csv", "Maharashtra — All India seats, every cutoff line by round, engineering", "extracted", 2025),
+        ("mhtcet/raw/MH_pharm_all_india_all_rounds_2025.csv", "Maharashtra — All India seats, every cutoff line by round, pharmacy", "extracted", 2025),
      ],
      "zips": [
         ("mhtcet/raw/pdfs/engineering/", "mhtcet/raw/MH_engineering_institute_pdfs.zip", "Maharashtra — Institute cutoff documents, engineering (zipped)"),

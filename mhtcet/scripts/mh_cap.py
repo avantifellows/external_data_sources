@@ -79,6 +79,11 @@ def normalise_category(code: str) -> tuple[str, str, str]:
         if body.startswith("R"):
             body, flag = body[1:], flag + "R"
         return (_decode_body(body), "All", flag)
+    # PHC ("physically handicapped candidate") is printed only on Maharashtra
+    # seats converted to All India in the All India cutoff lists (PHCH,
+    # PHCOBCH): the older name for a PWD seat.
+    if c.startswith("PHC"):
+        return (_decode_body(c[3:]), "All", "PWD")
     if c == "EWS":
         return ("EWS", "All", "")
     if c in ("MI", "MINO", "MIH", "MIO", "MIS", "MI-MH", "MI-AI"):
@@ -107,8 +112,19 @@ def normalise_category(code: str) -> tuple[str, str, str]:
 # the seat-type slot, and nothing else would have caught it.
 SEAT_CODE_PATTERN = (
     r"(?:[GL]|DEFR?|PWDR?)(?:OPEN|OBC|SEBC|SBC|SC|ST|VJ|NT[1-3A-D]|EWS)[HOS]?"
+    r"|PHC(?:OPEN|OBC|SEBC|SBC|SC|ST|VJ|NT[1-3A-D])?[HOS]?"
     r"|AI|EWS|ORPHAN|TFWS|MI(?:-MH|-AI)?|MINO|MIH|MIO|MIS|EMOBC[HOS]?|EMSEBC[HOS]?"
 )
+
+
+# ── All India seats (parse_ai_pdfs.py) ──────────────────────────────────────
+# Ranked on the CET Cell's All India merit list, not the state merit list.
+ALL_INDIA_RANK_BASIS = "CET Cell All India Merit No."
+# A handful of lines at the very end of engineering CAP IV's list print a
+# two-decimal figure (74.00, 73.66 …) below merit ~214,500, after the MHT-CET
+# percentiles have run down to 0.01. It is not on the percentile scale and the
+# legend does not say what it is, so the merit number ships without a score.
+OFF_SCALE_BASIS = "none (printed figure is off the percentile scale)"
 
 
 # ── College type, from the "Status:" line printed for every institute ───────

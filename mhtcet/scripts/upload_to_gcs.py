@@ -14,7 +14,7 @@ from sources import (
 def _pdf_items() -> list[tuple[Path, str]]:
     """The official CET Cell PDFs, mirrored under raw/pdfs/<stream>/.
 
-    256 files, ~96 MB. These are the auditable source of record: every number
+    257 files, ~96 MB. These are the auditable source of record: every number
     in the fact table traces back to one of these pages. Gitignored — they ride
     in GCS, never in the repo.
     """
@@ -52,7 +52,7 @@ def main() -> None:
     mode.add_argument("--raw-only", action="store_true")
     mode.add_argument("--clean-only", action="store_true")
     mode.add_argument("--pdfs-only", action="store_true",
-                      help="Upload only the 256 official source PDFs.")
+                      help="Upload only the 257 official source PDFs.")
     parser.add_argument("--with-pdfs", action="store_true",
                         help="Also upload the source PDFs (~96 MB) alongside CSVs/parquet.")
     parser.add_argument("--dry-run", action="store_true")

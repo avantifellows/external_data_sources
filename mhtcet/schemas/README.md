@@ -64,6 +64,23 @@ WHERE sub_pool = ''
 The same bucket closes at very different ranks across these pools, so never
 aggregate over `quota` without meaning to.
 
+**All India seats are a different list.** Out-of-state candidates can take
+only the `All India`, `Minority → All India` and `Maharashtra State → All
+India` pools (`rank_basis = 'CET Cell All India Merit No.'`). Those ranks come
+from the All India merit list, which puts every JEE Main candidate ahead of
+every MHT-CET one (pharmacy: NEET ahead of MHT-CET), so `score_basis` there is
+per row — a JEE Main percentile, an MHT-CET percentile or a NEET percentile.
+
+```sql
+-- Where could an out-of-state 85-percentile JEE Main candidate get in? (engineering)
+SELECT college_name, branch_name, closing_rank, closing_score, score_basis
+FROM `avantifellows.external_data_sources.mhtcet_fact_cutoffs`
+WHERE stream = 'engineering' AND rank_basis = 'CET Cell All India Merit No.'
+  AND (score_basis = 'MHT-CET merit percentile'          -- closed on the tier below JEE
+       OR (score_basis = 'JEE Main percentile (NTA score)' AND closing_score <= 85))
+ORDER BY closing_rank
+```
+
 ## Two more traps
 
 **Architecture is a different rank space.** It admits on NATA / JEE Main Paper 2
