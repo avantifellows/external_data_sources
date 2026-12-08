@@ -68,8 +68,25 @@ aggregate over `quota` without meaning to.
 
 **Architecture is a different rank space.** It admits on NATA / JEE Main Paper 2
 merit, not the MHT-CET PCM state merit rank. Filter on `stream` or `rank_basis`
-before comparing ranks across streams. It is also the only stream with
-`opening_score` / `closing_score` populated.
+before comparing ranks across streams.
+
+**Scores sit next to ranks.** `closing_score` is the figure printed with the
+closing rank — for engineering and pharmacy the MHT-CET percentile, which is
+what students see on their result card weeks before any merit rank exists.
+`score_basis` says what it is per stream; never compare across streams.
+
+```sql
+-- Where could a 97.5-percentile Open candidate get in? (engineering, State Level)
+SELECT college_name, branch_name, closing_rank, closing_score
+FROM external_data_sources.mhtcet_fact_cutoffs
+WHERE stream = 'engineering' AND quota = 'State Level'
+  AND category_raw = 'GOPENS' AND closing_score <= 97.5
+ORDER BY closing_score DESC
+```
+
+**Choice codes carry letters.** `branch_code` can end in F (female-only), U
+(un-aided), K (Konkan) or L (regional language): `'0301682370U'` is a separate
+list from `'0301682310'`, with its own cutoffs.
 
 **A single-observation bucket is not a threshold.** `closing_rank` is
 `MAX(rank)` over all rounds and stages; `num_rank_observations = 1` means a
@@ -84,8 +101,8 @@ INT silently breaks joins.
 
 ## Reproducibility
 
-Every parsed per-stream CSV and the clean Parquet live under
-`gs://avantifellows-external-data/mhtcet/`. The parsers that produced them are
-in [`avantifellows/futures-v2`](https://github.com/avantifellows/futures-v2)
-(`state_cet/scrape/scripts/state_MH.py`, `state_MH_arch.py`), with a regression
-suite (`test_state_MH.py`) and an invariant scanner (`validate_MH.py`).
+The official PDFs, every parsed per-stream CSV and the clean Parquet live
+under `gs://avantifellows-external-data/mhtcet/`. The parsers that produced
+them are in [`../scripts/`](../scripts/) (`parse_cap_pdfs.py`,
+`parse_arch_pdfs.py`), with a regression suite (`test_parsers.py`) and an
+invariant scanner (`audit_raw.py`).

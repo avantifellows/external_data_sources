@@ -1,8 +1,9 @@
 # mhtcet/
 
-Maharashtra CAP state-quota admission cutoffs — closing ranks for every
-(college, branch, quota pool, category) seat bucket across four streams.
-59,380 rows, 943 colleges, 2025-26 cycle.
+Maharashtra CAP state-quota admission cutoffs — the closing rank, and the
+percentile / score the CET Cell prints with it, for every (college, course,
+quota pool, category) seat bucket across four streams. 59,810 rows, 946
+colleges, 2025-26 cycle.
 
 New here? Read [`schemas/README.md`](schemas/README.md) — "MHT-CET in 60
 seconds" — before querying. The reservation codes are not self-explanatory and
@@ -11,86 +12,90 @@ one of them is easy to get backwards.
 ## Pipeline shape
 
 ```
-futures-v2/state_cet/scrape/scripts/download_MH.py        fetch CET Cell PDFs
-                                    download_MH_arch.py
-                                    state_MH.py           parse + aggregate
-                                    state_MH_arch.py
-       │
+CET Cell portals (fe2025 / ph2025 / bdesigncap2025 .mahacet.org, arch2025.mahacet.org.in)
+       │  scripts/fetch.py            download the CAP PDFs
        ▼
-mhtcet/raw/MH_engg_state_quota_closing_ranks_2025.csv       (gitignored)
-mhtcet/raw/MH_pharm_state_quota_closing_ranks_2025.csv      (gitignored)
-mhtcet/raw/MH_arch_state_quota_closing_ranks_2025.csv       (gitignored)
-mhtcet/raw/MH_bdesign_state_quota_closing_ranks_2025.csv    (gitignored, optional)
 mhtcet/raw/pdfs/<stream>/*.pdf                              (gitignored, 256 official PDFs)
-       │  scripts/build_clean.py    union streams, type, validate anchors
+       │  scripts/parse_cap_pdfs.py   engineering / pharmacy / B.Design cutoff lists
+       │  scripts/parse_arch_pdfs.py  architecture allotment lists
+       ▼
+mhtcet/raw/MH_{engg,pharm,arch,bdesign}_state_quota_closing_ranks_2025.csv   (gitignored)
+mhtcet/raw/MH_{engg,pharm,bdesign}_state_quota_all_stages_2025.csv           (gitignored, one row per printed cell)
+       │  scripts/audit_raw.py        report suspicious rows (optional)
+       │  scripts/build_clean.py      union streams, type, validate anchors
        ▼
 mhtcet/clean/mhtcet_fact_cutoffs.parquet                    (gitignored)
-       │  scripts/upload_to_gcs.py  stage raw + clean to GCS
+       │  scripts/upload_to_gcs.py    stage PDFs + raw + clean to GCS
        ▼
-gs://avantifellows-external-data/mhtcet/{raw,clean}/
-       │  scripts/load_bq.py        load_table_from_uri, PARQUET, WRITE_TRUNCATE
+gs://avantifellows-external-data/mhtcet/{raw,raw/pdfs,clean}/
+       │  scripts/load_bq.py          load_table_from_uri, PARQUET, WRITE_TRUNCATE
        ▼
 avantifellows.external_data_sources.mhtcet_fact_cutoffs     (asia-south1)
 ```
 
-**Single source of truth: [`scripts/sources.py`](scripts/sources.py).**
+**Single source of truth for paths: [`scripts/sources.py`](scripts/sources.py).**
 
 ## Upstream / provenance
 
 The State CET Cell runs ~10 parallel CAPs, each on its own portal subdomain.
 Four publish per-college cutoffs as parseable PDFs and are covered here:
 
-| stream | portal | rows | source shape |
-|---|---|---:|---|
-| engineering | `fe2025.mahacet.org` | 46,662 | 4 CAP round PDFs (state quota) + 4 (all-India) |
-| pharmacy | `ph2025.mahacet.org` | 11,716 | same layout as engineering |
-| architecture | `arch2025.mahacet.org.in` | 983 | 234 per-institute × per-round PDFs (SPA portal) |
-| bdesign | `bdesigncap2025.mahacet.org` | 19 | 3 private institutes, no govt seats |
+| stream | portal | rows | source shape | bracketed figure |
+|---|---|---:|---|---|
+| engineering | `fe2025.mahacet.org` | 47,054 | 4 CAP round cutoff PDFs | MHT-CET merit percentile |
+| pharmacy | `ph2025.mahacet.org` | 11,704 | same layout as engineering | "merit score" (the MHT-CET percentile scale) |
+| architecture | `arch2025.mahacet.org.in` | 1,032 | 234 per-institute × per-round allotment PDFs (SPA portal) | B.Arch merit score, NATA/2 + XII %, out of 200 |
+| bdesign | `bdesigncap2025.mahacet.org` | 20 | 3 cutoff PDFs (no CAP I on the portal) | MAH-B.Design CET / UCEED score |
 
-Parsers live in **[`avantifellows/futures-v2`](https://github.com/avantifellows/futures-v2)**
-(`state_cet/scrape/scripts/`) — we reference, not duplicate, them. Streams not
-covered: agriculture (MCAER publishes no per-college closing ranks), 5-yr LL.B
-and B.HMCT (no batch-downloadable source).
+Every cutoff cell prints the last merit number admitted with that figure in
+brackets underneath. It ships as `opening_score` / `closing_score`, with
+`score_basis` naming which of the four it is.
+
+The parsers were ported from the archived
+[`avantifellows/futures-v2`](https://github.com/avantifellows/futures-v2)
+(`state_cet/scrape/scripts/state_MH.py`, `state_MH_arch.py`, `download_MH*.py`,
+`validate_MH.py`, `test_state_MH.py`) in December 2026, and fixed on the way —
+see "What the port changed" below. Streams not covered: agriculture (MCAER
+publishes no per-college closing ranks), 5-yr LL.B and B.HMCT (no
+batch-downloadable source).
 
 All 256 official PDFs are mirrored to
 `gs://avantifellows-external-data/mhtcet/raw/pdfs/<stream>/`, so any number in
 the fact table can be traced back to the page it came from without re-scraping
 the CET Cell. They are gitignored — large binaries belong in GCS, never in git.
-Architecture accounts for 234 of them because that portal publishes one PDF per
-institute per round instead of one consolidated file.
 
-> **Scope: every college type ships.** Unlike the older `state_cet/` product,
-> this table is not pre-filtered to government colleges. `college_type` is a
-> column, so government scope is a query
-> (`college_type IN ('Govt','Govt-Aided','State-Univ-Dept')` → 3,726 rows,
+> **Scope: every college type ships.** `college_type` is a column, so
+> government scope is a query
+> (`college_type IN ('Govt','Govt-Aided','State-Univ-Dept')` → 3,748 rows,
 > 38 colleges). Private/minority/deemed institutes are the remaining ~56k rows.
 
 ## Commands
 
 ```bash
-brew install poppler   # the upstream parsers shell out to `pdftotext -layout`
+brew install poppler   # the parsers shell out to `pdftotext -layout`
 
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
-# 1. Land the parsed per-stream CSVs from futures-v2
-cp /path/to/futures-v2/state_cet/scrape/extracted_data/MH_{engg,pharm,arch,bdesign}_state_quota_closing_ranks_2025.csv raw/
+# 1. Source PDFs: from GCS (quickest, and the only way once the portals go offline) ...
+gsutil -m cp -r gs://avantifellows-external-data/mhtcet/raw/pdfs raw/
+#    ... or from the CET Cell portals
+.venv/bin/python scripts/fetch.py
 
-# 2. Build clean parquet (validates anchors + declared grain)
+# 2. Parse → raw CSVs (each fails loudly rather than guess; see the docstrings)
+.venv/bin/python scripts/test_parsers.py
+.venv/bin/python scripts/parse_cap_pdfs.py
+.venv/bin/python scripts/parse_arch_pdfs.py
+.venv/bin/python scripts/audit_raw.py
+
+# 3. Build clean parquet (validates anchors + declared grain)
 .venv/bin/python scripts/build_clean.py --dry-run
 .venv/bin/python scripts/build_clean.py
 
-# 3. Stage to GCS (parsed CSVs + clean parquet)
+# 4. Stage to GCS (raw CSVs + clean parquet; --with-pdfs to include the PDFs)
 .venv/bin/python scripts/upload_to_gcs.py --dry-run
 .venv/bin/python scripts/upload_to_gcs.py
 
-# 3b. Mirror the official source PDFs (~96 MB, 256 files) for auditability.
-#     cp them into raw/pdfs/<stream>/ from futures-v2's
-#     state_cet/scrape/source/MH/ first (architecture lives under .../pdfs/).
-.venv/bin/python scripts/upload_to_gcs.py --pdfs-only --dry-run
-.venv/bin/python scripts/upload_to_gcs.py --pdfs-only
-# (or `--with-pdfs` to do everything in one pass)
-
-# 4. Load GCS → BQ
+# 5. Load GCS → BQ
 .venv/bin/python scripts/load_bq.py --dry-run
 .venv/bin/python scripts/load_bq.py
 ```
@@ -99,14 +104,46 @@ cp /path/to/futures-v2/state_cet/scrape/extracted_data/MH_{engg,pharm,arch,bdesi
 
 | Table | Grain | Rows | Clustering |
 |---|---|---:|---|
-| `mhtcet_fact_cutoffs` | (stream, college_code, branch_code, quota, category_raw, college_type, year) | 59,380 | year, stream, category, college_code |
+| `mhtcet_fact_cutoffs` | (stream, college_code, branch_code, quota, category_raw, college_type, year) | 59,810 | year, stream, category, college_code |
 
 Column docs: [`schemas/mhtcet_fact_cutoffs.yaml`](schemas/mhtcet_fact_cutoffs.yaml).
 
+## What the port changed (December 2026)
+
+Against the futures-v2 output (59,380 rows) every difference traces to one of
+these:
+
+1. **Percentile / score kept.** futures-v2 blanked out the bracketed figures,
+   so engineering, pharmacy and B.Design had no score although every cell
+   prints one. Each figure is now paired with the merit number printed above it
+   (same left edge, one-for-one, or the parse fails), and the scores are checked
+   to follow the merit numbers.
+2. **Lettered choice codes are their own courses.** F (female-only), U
+   (un-aided), K (Konkan) and L (regional language) courses carry a letter on
+   the choice code (`0301682370U`). futures-v2 matched ten digits only, so their
+   cutoffs were merged into whichever course was printed before them — ~45 lists
+   per round in engineering, 7 in pharmacy — and two female-only architecture
+   institutes were dropped. In engineering that is 640 rows for those courses
+   and 251 merged-in buckets gone from the courses they had been folded into,
+   whose closing ranks are corrected.
+3. **Overflow columns.** A table too wide for the page prints its last columns
+   at the top of the next page with no "Stage" line; futures-v2 read them
+   against the previous page's columns (06273 / 0627337210: DEFRNT2S 11583 was
+   stored as GOPENS).
+4. **Single-digit merit numbers** are kept (ICT Mumbai pharmacy LOPENS closed
+   at 5), and page-header numbers ("2025", "26", "(4 Years)") no longer parse as
+   ranks.
+5. **Architecture status** that wrapped into the "Home University:" label made
+   3472 look Private-Unaided in one round; it now takes the full status printed
+   in the other rounds.
+6. `last_round_with_max` is the latest round in which the closing rank was
+   reached (futures-v2 picked an arbitrary one on ties).
+
 ## Refresh checklist
 
-`build_clean.py` hard-asserts row counts per stream and two named anchors
-(VJTI CSE 103/119; college 03016 retaining both funding pools). Those
+`build_clean.py` hard-asserts row counts per stream and named anchors (VJTI
+CSE 103/119 at 99.9456266; college 03016 retaining both funding pools). Those
 assertions are **meant** to fail on a refresh — when they do, confirm the
-change is real (CET Cell republished, or an upstream parser fix) and update the
-expected values in the same commit, never silently.
+change is real (CET Cell republished, or a parser fix) and update the expected
+values in the same commit, never silently. For a new cycle, `fetch.py` needs the
+new portal host names and MenuIds, and the parsers' file lists the new year.

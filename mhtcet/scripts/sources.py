@@ -1,12 +1,12 @@
 """
 MHT-CET source configuration — single source of truth.
 
-Everything downstream (build_clean.py, upload_to_gcs.py, load_bq.py) reads
-from here.
+Every script in scripts/ reads its paths from here.
 
 Source: Maharashtra State CET Cell CAP cutoff PDFs (2025-26 cycle), one portal
-        per stream. Raw per-stream CSVs are produced by state_MH.py /
-        state_MH_arch.py in the futures-v2 repo (state_cet/scrape/scripts/).
+        per stream. fetch.py downloads them into raw/pdfs/<stream>/;
+        parse_cap_pdfs.py and parse_arch_pdfs.py turn them into the raw
+        per-stream CSVs below.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "raw"      # gitignored — drop per-stream CSVs here before running
+RAW = ROOT / "raw"      # gitignored — PDFs and the parsed per-stream CSVs
 CLEAN = ROOT / "clean"  # gitignored — clean parquet written here
 
 # One CSV per stream, each the "all colleges" closing-rank view (college_type is
@@ -23,11 +23,10 @@ RAW_FILES = [
     "MH_engg_state_quota_closing_ranks_2025.csv",
     "MH_pharm_state_quota_closing_ranks_2025.csv",
     "MH_arch_state_quota_closing_ranks_2025.csv",
+    "MH_bdesign_state_quota_closing_ranks_2025.csv",   # 4 private institutes
 ]
-# bdesign has 3 private institutes and no govt seats; included when present.
-OPTIONAL_RAW_FILES = ["MH_bdesign_state_quota_closing_ranks_2025.csv"]
 
-# The official CET Cell PDFs the CSVs above were parsed from — the auditable
+# The official CET Cell PDFs the CSVs above are parsed from — the auditable
 # source of record. 256 files, ~96 MB, under raw/pdfs/<stream>/. Architecture is
 # 234 of them because that portal publishes one PDF per institute per round
 # rather than one consolidated file. Staged to GCS (never git) so any number in

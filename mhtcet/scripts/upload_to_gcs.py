@@ -7,8 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sources import (
-    GCS_BUCKET, GCS_PREFIX, OPTIONAL_RAW_FILES, RAW, RAW_FILES, RAW_PDF_DIR,
-    RAW_PDF_STREAMS, TABLES,
+    GCS_BUCKET, GCS_PREFIX, RAW, RAW_FILES, RAW_PDF_DIR, RAW_PDF_STREAMS, TABLES,
 )
 
 
@@ -34,17 +33,10 @@ def _items(include_raw: bool, include_clean: bool, include_pdfs: bool) -> list[t
             if not path.exists():
                 raise SystemExit(f"Missing required raw source: {path}")
             items.append((path, f"{GCS_PREFIX}/raw/{name}"))
-        for name in OPTIONAL_RAW_FILES:
-            path = RAW / name
-            if path.exists():
-                items.append((path, f"{GCS_PREFIX}/raw/{name}"))
     if include_pdfs:
         pdfs = _pdf_items()
         if not pdfs:
-            raise SystemExit(
-                f"No PDFs found under {RAW_PDF_DIR}. Fetch them with download_MH.py "
-                "and download_MH_arch.py in futures-v2, then mirror into raw/pdfs/<stream>/."
-            )
+            raise SystemExit(f"No PDFs found under {RAW_PDF_DIR}. Run scripts/fetch.py first.")
         items += pdfs
     if include_clean:
         for table in TABLES:
