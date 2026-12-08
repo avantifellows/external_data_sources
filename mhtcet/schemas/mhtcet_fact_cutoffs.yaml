@@ -6,9 +6,9 @@
 description: |
   Maharashtra CAP (Centralised Admission Process) state-quota closing ranks —
   the last rank admitted into every (college, branch, quota pool, reservation
-  category) seat bucket for the 2025-26 cycle. 59,380 rows across 943 colleges
-  and 4 streams. One row = one seat bucket, aggregated over every CAP round and
-  stage.
+  category) seat bucket for the 2025-26 cycle, with the percentile / score the
+  CET Cell prints next to it. 59,833 rows across 948 colleges and 4 streams.
+  One row = one seat bucket, aggregated over every CAP round and stage.
 
   WHAT MHT-CET IS. MHT-CET is Maharashtra's state engineering/pharmacy entrance
   exam. The State CET Cell runs about ten separate CAPs under one roof, each on
@@ -22,6 +22,15 @@ description: |
   num_rank_observations is how many source rows fed the bucket — a value of 1
   means a single-seat pool, whose closing rank is wherever its one applicant
   happened to sit, so do not read it as a competitive threshold.
+
+  SCORES. Every cutoff cell prints the merit number with a figure in brackets
+  below it; closing_score is the one printed with the closing rank and
+  opening_score the one with the opening rank. score_basis says what it is:
+  the MHT-CET merit percentile (engineering, and pharmacy where the legend
+  calls it "merit score"), the MAH-B.Design CET / UCEED score (bdesign), or
+  the B.Arch merit score out of 200 (architecture). This is what a student
+  knows from their result card before any rank exists — VJTI Computer
+  Engineering GOPENS closed at rank 119 = 99.9456266 percentile.
 
   CATEGORY CODE SYSTEM. category_raw is the CET Cell's own code. Read it as
   three parts, per the legend printed on every cutoff page:
@@ -42,10 +51,10 @@ description: |
      reachable set is gender IN ('All','Girls'), not gender = 'Girls'.
   2. ARCHITECTURE IS A DIFFERENT RANK SPACE. Architecture is admitted on
      NATA or JEE Main Paper 2 (merit = NATA/2 + Class XII %, max 200), not the MHT-CET PCM state merit rank. Filter on
-     stream or rank_basis before comparing ranks across streams. It is also the
-     only stream with opening_score / closing_score populated; those are NULL
-     everywhere else. B.Design is a third space again (MAH-B.Design CET), so
-     only engineering + pharmacy (58,378 of 59,380 rows) are true MHT-CET.
+     stream or rank_basis before comparing ranks across streams; the same goes
+     for scores (score_basis). B.Design is a third space again (MAH-B.Design
+     CET), so only engineering + pharmacy (58,758 of 59,833 rows) are true
+     MHT-CET.
   3. category vs category_raw. category is the canonical 5-bucket rollup
      (GEN / EWS / OBC-NCL / SC / ST) plus OTHER. Maharashtra's VJ / NT1-3 /
      SEBC / SBC groups have no clean national equivalent and land in OTHER —
@@ -63,23 +72,24 @@ description: |
      college's side of that comparison is the home_university column. The same
      seat bucket closes at very different ranks across these pools, so never
      aggregate over quota without meaning to.
-  6. ONE COLLEGE CODE CAN HOST TWO FUNDING POOLS. college_type is part of the
-     grain because a few institutes genuinely run both Government-Aided and
-     Un-Aided seats under one code (03016 Bombay College of Pharmacy: 62 Aided
-     and 52 Un-Aided source rows). Those are two real, separately-funded seat
-     pools, not duplicates.
+  6. branch_code IS THE CHOICE CODE, LETTERS INCLUDED. A letter after the 10
+     digits marks a separate list of the course: F female-only, U un-aided,
+     K Konkan, L regional language. '0301682370U' (Bombay College of Pharmacy,
+     Un-Aided) is its own course next to '0301682310' (Government-Aided), so
+     one college_code can host two funding pools. college_type stays in the
+     grain as a guard.
   7. ALL COLLEGE TYPES SHIP. Government scope is a query, not a pipeline
      decision: college_type IN ('Govt','Govt-Aided','State-Univ-Dept') gives
-     3,726 rows across 38 colleges. The other ~56k rows are private, minority
+     3,750 rows across 38 colleges. The other ~56k rows are private, minority
      and deemed institutes.
-  8. college_code and branch_code ARE ZERO-PADDED STRINGS. VJTI is '03012',
-     not 3012. Casting to INT will silently break joins.
+  8. college_code and branch_code ARE STRINGS. VJTI is '03012', not 3012, and
+     branch codes can end in letters. Casting to INT silently breaks joins.
   9. status IS THE RAW PDF TEXT. It legitimately includes clauses like
      'Home University : Mumbai University' on the same line as the funding
      status — that is the CET Cell's own formatting, not contamination. Use
      college_type for logic; status is for provenance.
 
-rows: 59380
+rows: 59833
 grain: (stream, college_code, branch_code, quota, category_raw, college_type, year)
 
 columns:
@@ -103,8 +113,8 @@ columns:
     type: STRING
     mode: REQUIRED
     description: >
-      CAP stream: 'engineering' (46,662 rows), 'pharmacy' (11,716),
-      'architecture' (983), 'bdesign' (19). Each is a separate CAP on its own
+      CAP stream: 'engineering' (47,054 rows), 'pharmacy' (11,704),
+      'architecture' (1,055), 'bdesign' (20). Each is a separate CAP on its own
       CET Cell portal.
 
   - name: year
@@ -160,22 +170,24 @@ columns:
       line ("Status: Government-Aided ... Home University : Mumbai University").
       This is what the `quota` column is keyed to: a 'Home → Home' seat means
       the candidate's home university matches THIS value. 14 distinct values —
-      pdftotext truncates the clause at the PDF's column width, so the upstream
-      parser collapses each truncated prefix onto its full form (see
-      state_MH.canonical_university_names in futures-v2). Without that a
+      pdftotext truncates the clause at the PDF's column width, so the parser
+      collapses each truncated prefix onto its full form (see
+      mh_cap.canonical_university_names). Without that a
       GROUP BY on this column splits one university across up to four rows;
-      'Autonomous Institute' is legitimate (13,247 engineering rows) — it is
+      'Autonomous Institute' is legitimate (13,336 engineering rows) — it is
       what the CET Cell prints for autonomous colleges, not a parse artifact.
       NULL where the source does not publish the clause: all of bdesign and
-      ~49% of pharmacy print a bare "Status: Un-Aided". 53,478 / 59,380 rows
+      ~49% of pharmacy print a bare "Status: Un-Aided". 53,924 / 59,833 rows
       populated.
 
   - name: branch_code
     type: STRING
     mode: REQUIRED
     description: >
-      CET Cell course code, zero-padded 10 characters. Unique within a college;
-      encodes the college code as its prefix.
+      CET Cell choice code: 10 digits (the college code is the prefix),
+      sometimes followed by letters marking a separate list of the course —
+      F female-only, U un-aided, K Konkan, L regional language
+      ('0301682370U'). Unique within a college.
 
   - name: branch_name
     type: STRING
@@ -189,6 +201,10 @@ columns:
       Domicile pool as a candidate-region → college-region pair: 'State Level',
       'Home → Home', 'Other → Other', 'Home → Other', 'Other → Home'. Ranks are
       not comparable across pools; always filter or group by this.
+      Architecture (allotment lists) adds pools filled off other merit lists:
+      'All India' (All India merit numbers, category_raw 'AI'), 'Minority',
+      'Minority → Non-Minority' (MI-MH), 'Minority → All India' (MI-AI) and
+      'Maharashtra State → All India'.
 
   - name: category_raw
     type: STRING
@@ -221,7 +237,8 @@ columns:
     description: >
       Horizontal seat flag, empty string for a plain base-category seat:
       'PWD'/'PWDR' (disability), 'DEF'/'DEFR' (defence), 'TFWS' (tuition-fee
-      waiver), 'ORPHAN', 'MIN' (minority). Filter sub_pool = '' for clean base
+      waiver), 'ORPHAN', 'MIN' (minority), 'AI' (architecture All India seat). Filter
+      sub_pool = '' for clean base
       category aggregates.
 
   - name: opening_rank
@@ -249,21 +266,36 @@ columns:
     type: FLOAT
     mode: NULLABLE
     description: >
-      Architecture only: MIN NATA / JEE Main Paper 2 merit score. NULL for the
-      MHT-CET streams, which publish no per-seat score.
+      The figure the CET Cell printed with opening_rank (see score_basis).
+      NULL only where the PDF prints "(0.0000000)" — a few TFWS cells.
 
   - name: closing_score
     type: FLOAT
     mode: NULLABLE
     description: >
-      Architecture only: MAX NATA / JEE Main Paper 2 merit score. NULL elsewhere.
+      The figure the CET Cell printed with closing_rank: the MHT-CET percentile
+      of the last candidate admitted (engineering, pharmacy), the MAH-B.Design
+      CET / UCEED score (bdesign), or the B.Arch merit score out of 200
+      (architecture). NULL only where the PDF prints "(0.0000000)" — 10 TFWS
+      rows. Not a perfect function of the rank: the CET Cell occasionally
+      prints one merit number with two percentiles a fraction apart.
+
+  - name: score_basis
+    type: STRING
+    mode: REQUIRED
+    description: >
+      What opening_score / closing_score are, one value per stream:
+      'MHT-CET merit percentile' (engineering), 'MHT-CET merit score
+      (percentile)' (pharmacy), 'MAH-B.Design CET / UCEED score' (bdesign),
+      'B.Arch CAP merit score (NATA/2 + Class XII %, out of 200)'
+      (architecture). Never compare scores across values.
 
   - name: last_round_with_max
     type: STRING
     mode: REQUIRED
     description: >
-      CAP round that produced closing_rank ('R1'…'R4'). Useful for judging
-      staleness: a bucket last touched in R1 filled early.
+      Latest CAP round in which closing_rank was reached ('R1'…'R4'). Useful
+      for judging staleness: a bucket last touched in R1 filled early.
 
   - name: rank_basis
     type: STRING
@@ -276,7 +308,7 @@ columns:
   - name: source_file
     type: STRING
     mode: REQUIRED
-    description: Parsed per-stream CSV this row came from; each is staged under gs://avantifellows-external-data/mhtcet/raw/.
+    description: Parsed per-stream CSV this row came from (scripts/parse_cap_pdfs.py or parse_arch_pdfs.py); each is staged under gs://avantifellows-external-data/mhtcet/raw/.
 
   - name: source_url
     type: STRING

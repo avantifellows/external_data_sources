@@ -1,16 +1,16 @@
 """Build and validate the clean MHT-CET 2025 cutoff fact.
 
-The authoritative raw per-stream CSVs are produced from the official CET Cell
-CAP PDFs by ``state_MH.py`` / ``state_MH_arch.py`` in
-``avantifellows/futures-v2`` (``state_cet/scrape/scripts/``). This step unions
-the streams, types columns, adds provenance, validates source anchors and the
-declared grain, and writes deterministic Parquet bytes for GCS/BigQuery.
+The raw per-stream CSVs are parsed from the official CET Cell CAP PDFs by
+``parse_cap_pdfs.py`` (engineering, pharmacy, B.Design) and
+``parse_arch_pdfs.py`` (architecture). This step unions the streams, types
+columns, adds provenance, validates source anchors and the declared grain, and
+writes deterministic Parquet bytes for GCS/BigQuery.
 
 Raw files in ``mhtcet/raw/`` (one per stream, "all colleges" view):
-  MH_engg_state_quota_closing_ranks_2025.csv      required
-  MH_pharm_state_quota_closing_ranks_2025.csv     required
-  MH_arch_state_quota_closing_ranks_2025.csv      required
-  MH_bdesign_state_quota_closing_ranks_2025.csv   optional (3 private institutes)
+  MH_engg_state_quota_closing_ranks_2025.csv
+  MH_pharm_state_quota_closing_ranks_2025.csv
+  MH_arch_state_quota_closing_ranks_2025.csv
+  MH_bdesign_state_quota_closing_ranks_2025.csv   (4 private institutes)
 
 Scope note: every college type ships, with ``college_type`` as a column.
 Government scope is a query (``college_type IN ('Govt','Govt-Aided',
@@ -25,7 +25,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from sources import CLEAN, OPTIONAL_RAW_FILES, RAW, RAW_FILES
+from mh_cap import SEAT_CODE_PATTERN
+from sources import CLEAN, RAW, RAW_FILES
 
 # Architecture is admitted on a DIFFERENT exam and therefore a different rank
 # space (NATA or JEE Main Paper 2 (merit = NATA/2 + Class XII %, max 200), not the MHT-CET PCM state merit rank). It
@@ -45,25 +46,14 @@ PORTAL_OF_STREAM = {
     "bdesign": "https://bdesigncap2025.mahacet.org/",
 }
 
-# The architecture parser names two columns differently (its raw reservation
-# code is the PDF's "SeatType" column, and it counts allotments rather than
-# rank observations). Harmonise on the engineering names — same meaning, and
-# renaming here keeps one warehouse schema instead of two.
-RENAME_PER_STREAM = {
-    "architecture": {
-        "seat_type": "category_raw",
-        "allotted_count": "num_rank_observations",
-    },
-}
-
 RAW_REQUIRED = [
     "state", "cet_name", "stream", "year", "round",
     "college_code", "college_name", "college_type", "status",
     "home_university",
     "branch_code", "branch_name",
     "quota", "category_raw", "category", "gender", "sub_pool",
-    "opening_rank", "closing_rank", "num_rank_observations",
-    "last_round_with_max", "rank_basis",
+    "opening_rank", "closing_rank", "opening_score", "closing_score", "score_basis",
+    "num_rank_observations", "last_round_with_max", "rank_basis",
 ]
 OUTPUT_COLS = [
     "state", "cet_name", "stream", "year", "round",
@@ -72,18 +62,31 @@ OUTPUT_COLS = [
     "branch_code", "branch_name",
     "quota", "category_raw", "category", "gender", "sub_pool",
     "opening_rank", "closing_rank", "num_rank_observations",
-    # Architecture only: B.Arch CAP merit is NATA/2 + Class XII % (max 200),
-    # so the CET Cell publishes that SCORE alongside the merit number. NULL for
-    # the MHT-CET streams, which publish no per-seat score.
-    "opening_score", "closing_score",
+    # The figure the CET Cell prints with each merit number, at the opening
+    # and closing rank. What it is differs by stream and is named in
+    # score_basis: the MHT-CET percentile (engineering; pharmacy's "merit
+    # score" is the same scale), the MAH-B.Design CET / UCEED score, or the
+    # B.Arch merit score (NATA/2 + Class XII %, out of 200). Never compare
+    # scores across streams.
+    "opening_score", "closing_score", "score_basis",
     "last_round_with_max", "rank_basis", "source_file", "source_url",
 ]
 SCORE_COLS = ["opening_score", "closing_score"]
+SCORE_BASIS = {
+    "engineering": "MHT-CET merit percentile",
+    "pharmacy": "MHT-CET merit score (percentile)",
+    "bdesign": "MAH-B.Design CET / UCEED score",
+    "architecture": "B.Arch CAP merit score (NATA/2 + Class XII %, out of 200)",
+}
+# A handful of TFWS cells print "(0.0000000)" — no figure applies — and the
+# parser keeps those as null. Every other bucket must carry its scores.
+SCORE_MAY_BE_NULL = {"TFWS"}
 # category_raw (not category) is part of the grain: the canonical `category`
 # collapses many raw CET codes into 5 buckets + OTHER, so it is deliberately
-# non-unique. `college_type` is in the grain because a handful of institutes
-# genuinely run two funding pools under one college_code (03016 Bombay College
-# of Pharmacy runs both Government-Aided and Un-Aided seats).
+# non-unique. `college_type` is in the grain because one college_code can run
+# two funding pools (03016 Bombay College of Pharmacy: Government-Aided
+# 0301682310 and Un-Aided 0301682370U); with lettered choice codes kept, each
+# course has one type, so it no longer splits a course — it stays as a guard.
 GRAIN = [
     "stream", "college_code", "branch_code", "quota", "category_raw",
     "college_type", "year",
@@ -97,18 +100,15 @@ COLLEGE_TYPES = {
 }
 
 
-def _read(name: str, *, required: bool) -> pd.DataFrame | None:
+def _read(name: str) -> pd.DataFrame:
     path = RAW / name
     if not path.exists():
-        if required:
-            raise SystemExit(f"Missing required raw source: {path}")
-        print(f"Optional source absent, skipping: {name}")
-        return None
+        raise SystemExit(
+            f"Missing raw source: {path} — run scripts/parse_cap_pdfs.py and "
+            "scripts/parse_arch_pdfs.py first"
+        )
     print(f"Reading: {name}")
     df = pd.read_csv(path, dtype={"college_code": "string", "branch_code": "string"})
-    stream = STREAM_OF_FILE[name]
-    if stream in RENAME_PER_STREAM:
-        df = df.rename(columns=RENAME_PER_STREAM[stream])
     missing = sorted(set(RAW_REQUIRED) - set(df.columns))
     if missing:
         raise ValueError(f"{name} is missing columns: {missing}")
@@ -117,9 +117,7 @@ def _read(name: str, *, required: bool) -> pd.DataFrame | None:
 
 
 def build() -> pd.DataFrame:
-    frames = [_read(n, required=True) for n in RAW_FILES]
-    frames += [_read(n, required=False) for n in OPTIONAL_RAW_FILES]
-    df = pd.concat([f for f in frames if f is not None], ignore_index=True)
+    df = pd.concat([_read(n) for n in RAW_FILES], ignore_index=True)
 
     # ── types ────────────────────────────────────────────────────────────────
     for col in ("opening_rank", "closing_rank", "num_rank_observations", "year"):
@@ -137,8 +135,6 @@ def build() -> pd.DataFrame:
                    .str.strip())
 
     for col in SCORE_COLS:
-        if col not in df.columns:
-            df[col] = pd.NA
         df[col] = pd.to_numeric(df[col], errors="coerce").astype("Float64")
 
     df["sub_pool"] = df["sub_pool"].fillna("").astype("string")
@@ -177,6 +173,33 @@ def build() -> pd.DataFrame:
             "only valid values are 'All' and 'Girls' — 'Boys' means the "
             "upstream parser has regressed to reading G as male-only."
         )
+    bad_basis = df["score_basis"] != df["stream"].map(SCORE_BASIS)
+    if bad_basis.any():
+        raise ValueError(f"Unexpected score_basis values: {sorted(set(df.loc[bad_basis, 'score_basis']))}")
+    for col in SCORE_COLS:
+        unexplained = df[col].isna() & ~df["category_raw"].isin(SCORE_MAY_BE_NULL)
+        if unexplained.any():
+            raise ValueError(f"{int(unexplained.sum())} rows have no {col}")
+    pct = df["stream"].isin(["engineering", "pharmacy"])
+    out_of_range = pct & ((df["closing_score"] < 0) | (df["closing_score"] > 100))
+    if out_of_range.any():
+        raise ValueError(f"{int(out_of_range.sum())} percentiles outside 0-100")
+
+    bad_code = ~df["branch_code"].str.fullmatch(r"\d{10}[A-Z]{0,2}")
+    if bad_code.any():
+        raise ValueError(f"Malformed branch_code values: {sorted(set(df.loc[bad_code, 'branch_code']))[:10]}")
+
+    # Only real reservation codes. A parse slip that puts other text here —
+    # once a wrapped allotment row's surname — must stop the build: it is
+    # both wrong and, in the architecture lists, personal data.
+    bad_seat = ~df["category_raw"].str.fullmatch(SEAT_CODE_PATTERN)
+    if bad_seat.any():
+        raise ValueError(f"{int(bad_seat.sum())} category_raw values are not CET Cell "
+                         "reservation codes (values withheld: may be candidate text)")
+    if (df["sub_pool"] == "UNKNOWN").any():
+        raise ValueError(f"Undecoded reservation codes: "
+                         f"{sorted(set(df.loc[df['sub_pool'] == 'UNKNOWN', 'category_raw']))}")
+
     bad_type = set(df["college_type"]) - COLLEGE_TYPES
     if bad_type:
         raise ValueError(f"Unexpected college_type values: {sorted(bad_type)}")
@@ -200,12 +223,18 @@ def build() -> pd.DataFrame:
     # These pin the upstream parser. They are expected to change ONLY when the
     # CET Cell republishes or a parser bug is fixed — in which case update them
     # in the same commit as the parser change, never silently.
+    # 2026-12: the in-repo parsers keep lettered choice codes (F / U / K / L
+    # courses) as their own rows, read overflow columns and single-digit merit
+    # numbers, and drop page-header numbers — up from 59,380 under futures-v2.
+    # Architecture then went 1,032 → 1,055: every allotment line now parses
+    # (10,626, up from 8,836 — MI-MH seats, $ / # markers, wrapped rows) and
+    # State Level / All India sections are their own quotas.
     expected = {
-        "rows": 59_380,
-        "engineering_rows": 46_662,
-        "pharmacy_rows": 11_716,
-        "architecture_rows": 983,
-        "bdesign_rows": 19,
+        "rows": 59_833,
+        "engineering_rows": 47_054,
+        "pharmacy_rows": 11_704,
+        "architecture_rows": 1_055,
+        "bdesign_rows": 20,
         "engineering_colleges": 372,
     }
     actual = {
@@ -222,7 +251,8 @@ def build() -> pd.DataFrame:
         raise ValueError(f"MHT-CET source anchors changed: expected {expected}, got {actual}")
 
     # VJTI Computer Engineering, State Level, GOPENS — independently verified
-    # against published 2025 cutoffs: CAP1 closed at 103, CAP2 at 119.
+    # against published 2025 cutoffs: CAP1 closed at 103, CAP2 at 119; the
+    # CAP II PDF prints 119 (99.9456266).
     vjti = df[
         (df["college_code"] == "03012")
         & (df["branch_code"] == "0301224510")
@@ -237,9 +267,13 @@ def build() -> pd.DataFrame:
             "Expected VJTI Computer Engineering GOPENS State Level "
             f"opening 103 / closing 119; got {row['opening_rank']} / {row['closing_rank']}"
         )
+    if round(float(row["closing_score"]), 7) != 99.9456266:
+        raise ValueError(f"Expected VJTI CSE GOPENS closing percentile 99.9456266; "
+                         f"got {row['closing_score']}")
 
-    # Bombay College of Pharmacy genuinely runs two funding pools under one
-    # code. If this collapses to one type, the group key has regressed.
+    # Bombay College of Pharmacy runs two funding pools under one college
+    # code, as two choice codes. If this collapses to one type, either the
+    # group key or the lettered-choice-code parsing has regressed.
     bcp_types = set(df.loc[df["college_code"] == "03016", "college_type"])
     if bcp_types != {"Govt-Aided", "Private-Unaided"}:
         raise ValueError(
@@ -271,6 +305,11 @@ def main() -> None:
     print("    per stream:")
     for stream, grp in df.groupby("stream"):
         print(f"      {stream:14s} {grp['home_university'].notna().sum():>6,}/{len(grp):<6,}")
+
+    print("\n  closing_score (the figure printed with the closing rank):")
+    for stream, grp in df.groupby("stream"):
+        print(f"      {stream:14s} {grp['closing_score'].notna().sum():>6,}/{len(grp):<6,} "
+              f"{SCORE_BASIS[stream]}")
 
     if args.dry_run:
         print("\n[dry-run] No file written.")
