@@ -12,7 +12,7 @@ and the staging form of AFDB's `branch` dimension.
   verbatim: ~103 parent branches (`is_parent`, `primary_branch_id` NULL)
   plus alias rows carrying raw spellings seen in sources. `vertical`
   groups parents (Engineering / Medical / …).
-- **`external_data_sources.exam_branch_mapping`** (2,472 rows) — one row
+- **`external_data_sources.exam_branch_mapping`** (2,473 rows) — one row
   per (exam, raw branch string): the string as printed, its cleaned form,
   and the PARENT `branch_id` it resolves to, with row/college counts as
   weight. 100% coverage — the build asserts it. `mapped_via` says whether
