@@ -17,6 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import mh_cap
+import pandas as pd
+import parse_ai_pdfs as ai
 import parse_arch_pdfs as arch
 import parse_cap_pdfs as cap
 
@@ -425,6 +427,119 @@ class TestArchAllotmentRows(unittest.TestCase):
             self.assertTrue(re.fullmatch(mh_cap.SEAT_CODE_PATTERN, ok), ok)
         for bad in ("BIYA", "GANESH", "SURNAME", "MOHAN"):
             self.assertFalse(re.fullmatch(mh_cap.SEAT_CODE_PATTERN, bad), bad)
+
+
+# ── All India seats (parse_ai_pdfs.py) ──────────────────────────────────────
+def ai_line(sr: str, merit: str, choice: str, typ: str = "AI to AI      AI",
+            inst: str = "01101 - Shri Sant Gajanan Maharaj College of Engineering,Shegaon",
+            course: str = "Computer Science and") -> str:
+    lead = f" {sr:<7}  {merit:<24}" if merit else f" {sr:<7}  {'':<24}"
+    return f"{lead}{choice:<14}{inst:<75}{course:<40}{typ}"
+
+
+EXAM_BELOW = " " * 150 + "{}"
+
+
+class TestAllIndiaLines(unittest.TestCase):
+    """One line per course per round; the Merit Exam cell may wrap below it."""
+
+    def test_line_with_exam_on_the_next_line(self):
+        text = "\n".join([ai_line("1", "15312 (86.6844102)", "0110124210"),
+                          EXAM_BELOW.format("JEE"), " " * 120 + "Engineering"])
+        [row] = ai.parse_ai_text(text, "R1")
+        self.assertEqual((row["rank"], row["score"], row["merit_exam"], row["quota"],
+                          row["category_raw"], row["college_code"]),
+                         (15312, 86.6844102, "JEE", "All India", "AI", "01101"))
+
+    def test_serials_with_thousands_commas(self):
+        # 999 of 1,927 CAP I lines were missed by a digits-only serial pattern.
+        text = "\n".join([ai_line("1", "100 (99.1)", "0110124210"), EXAM_BELOW.format("JEE")]
+                         + [x for n in range(2, 1001)
+                            for x in (ai_line(f"{n:,}", f"{100 + n} (90.0)", "0110124210"),
+                                      EXAM_BELOW.format("MHT-CET"))])
+        self.assertEqual(len(ai.parse_ai_text(text, "R1")), 1000)
+
+    def test_converted_seats_get_their_own_quota_and_keep_the_seat_type(self):
+        text = "\n".join([
+            ai_line("1", "83256 (30.5397513)", "0100552410", "MH to AI     LSTH"),
+            EXAM_BELOW.format("JEE"),
+            ai_line("2", "16097 (4.2135646)", "0261482310", "MI to AI      MI"),
+            EXAM_BELOW.format("NEET"),
+        ])
+        a, b = ai.parse_ai_text(text, "R4")
+        self.assertEqual((a["quota"], a["category_raw"]), ("Maharashtra State → All India", "LSTH"))
+        self.assertEqual((b["quota"], b["category_raw"]), ("Minority → All India", "MI"))
+
+    def test_exam_cell_spellings_are_one_exam(self):
+        for cell, exam in [("JEE(Main)-2025", "JEE"), ("NEET-2025", "NEET"),
+                           ("MHT-CET-PCB 2025", "MHT-CET"), ("MHT-CET", "MHT-CET")]:
+            text = "\n".join([ai_line("1", "500 (90.1)", "0110124210"), EXAM_BELOW.format(cell)])
+            self.assertEqual(ai.parse_ai_text(text, "R1")[0]["merit_exam"], exam, cell)
+
+    def test_the_page_legend_is_not_an_exam_cell(self):
+        legend = ("   Cut Off Indicates All India Merit No.; Figures in bracket Indicates "
+                  "JEE(Main) Score/NEET 2025 Score/MHT-CET Percentile.")
+        text = "\n".join([ai_line("1", "500 (90.1)", "0110124210"),
+                          EXAM_BELOW.format("JEE"), legend])
+        self.assertEqual(ai.parse_ai_text(text, "R1")[0]["merit_exam"], "JEE")
+
+    def test_a_line_with_no_merit_number_is_counted_not_kept(self):
+        text = "\n".join([ai_line("1", "140796 (69.8941051)", "0321219110"),
+                          EXAM_BELOW.format("MHT-CET"),
+                          ai_line("2", "", "0321219110", "MI to AI      MI"),
+                          EXAM_BELOW.format("MHT-CET")])
+        self.assertEqual(len(ai.parse_ai_text(text, "R2")), 1)
+
+    def test_missing_or_double_exam_cell_fails(self):
+        with self.assertRaises(ValueError):
+            ai.parse_ai_text(ai_line("1", "500 (90.1)", "0110124210"), "R1")
+        text = "\n".join([ai_line("1", "500 (90.1)", "0110124210"),
+                          EXAM_BELOW.format("JEE"), EXAM_BELOW.format("NEET")])
+        with self.assertRaises(ValueError):
+            ai.parse_ai_text(text, "R1")
+
+    def test_an_unmatched_bracket_fails(self):
+        text = "\n".join([ai_line("1", "500 (90.1)", "0110124210"), EXAM_BELOW.format("JEE"),
+                          "  stray 612 (88.2) line that is not a row"])
+        with self.assertRaises(ValueError):
+            ai.parse_ai_text(text, "R1")
+
+
+class TestAllIndiaMeritTiers(unittest.TestCase):
+    """JEE/NEET first, then MHT-CET; scores fall with merit inside a tier."""
+
+    TIERS = [{"JEE", "NEET"}, {"MHT-CET"}]
+
+    def frame(self, rows):
+        return pd.DataFrame(rows, columns=["round", "rank", "score", "merit_exam"])
+
+    def test_a_clean_list_passes(self):
+        df = self.frame([("R1", 100, 99.0, "JEE"), ("R1", 150, 98.9, "NEET"),
+                         ("R1", 200, 98.0, "JEE"), ("R1", 300, 91.0, "MHT-CET"),
+                         ("R1", 400, 80.0, "MHT-CET")])
+        self.assertFalse(ai.check_merit_tiers(df, "t", self.TIERS).any())
+
+    def test_a_misread_score_fails(self):
+        df = self.frame([("R1", 100, 99.0, "JEE"), ("R1", 200, 60.0, "JEE"),
+                         ("R1", 300, 95.0, "JEE"), ("R1", 400, 91.0, "MHT-CET")])
+        with self.assertRaises(ValueError):
+            ai.check_merit_tiers(df, "t", self.TIERS)
+
+    def test_tiers_out_of_order_fail(self):
+        df = self.frame([("R1", 100, 99.0, "JEE"), ("R1", 300, 91.0, "MHT-CET"),
+                         ("R1", 400, 50.0, "JEE")])
+        with self.assertRaises(ValueError):
+            ai.check_merit_tiers(df, "t", self.TIERS)
+
+    def test_the_off_scale_tail_is_flagged(self):
+        df = self.frame([("R4", 300, 5.0, "MHT-CET"), ("R4", 400, 0.36, "MHT-CET"),
+                         ("R4", 500, 74.0, "MHT-CET"), ("R4", 600, 60.0, "MHT-CET")])
+        self.assertEqual(ai.check_merit_tiers(df, "t", self.TIERS).tolist(),
+                         [False, False, True, True])
+
+    def test_phc_seats_decode_as_pwd(self):
+        self.assertEqual(mh_cap.normalise_category("PHCOBCH"), ("OBC-NCL", "All", "PWD"))
+        self.assertRegex("PHCH", f"^(?:{mh_cap.SEAT_CODE_PATTERN})$")
 
 
 if __name__ == "__main__":

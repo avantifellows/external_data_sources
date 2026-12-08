@@ -57,8 +57,14 @@ Three rules that have each already caused a real bug:
    category: a `PWDROBC` seat is an OBC seat with a disability flag. Any
    base-category aggregate must filter `sub_pool = ''`.
 3. **`quota` is a domicile pair**, not a category — `Home → Other` etc. The same
-   bucket closes at very different ranks across pools. Architecture adds
-   'All India' and minority pools, filled off other merit lists.
+   bucket closes at very different ranks across pools. The All India pools
+   ('All India', 'Minority → All India', 'Maharashtra State → All India') are
+   filled off the All India merit list (`rank_basis` 'CET Cell All India Merit
+   No.', parse_ai_pdfs.py for engineering / pharmacy / B.Design; the
+   architecture allotment lists for architecture) — the only seats an
+   out-of-state candidate can take. That list is tiered by exam (JEE / NEET
+   before MHT-CET), so its `score_basis` is per row; parse_ai_pdfs.py checks
+   the tiers and fails if they overlap or a score rises against merit.
 4. **Architecture allotment lists carry candidate names.** `parse_arch_pdfs.py`
    must account for every candidate row (it fails on a row it cannot parse or
    a section heading it does not know) and keeps only seat, merit number and

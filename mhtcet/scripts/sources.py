@@ -24,6 +24,11 @@ RAW_FILES = [
     "MH_pharm_state_quota_closing_ranks_2025.csv",
     "MH_arch_state_quota_closing_ranks_2025.csv",
     "MH_bdesign_state_quota_closing_ranks_2025.csv",   # 4 private institutes
+    # All India seats (parse_ai_pdfs.py): out-of-state candidates, ranked on a
+    # separate All India merit list — rank_basis tells the two apart.
+    "MH_engg_all_india_closing_ranks_2025.csv",
+    "MH_pharm_all_india_closing_ranks_2025.csv",
+    "MH_bdesign_all_india_closing_ranks_2025.csv",
 ]
 
 # One row per printed cutoff cell (round, stage, merit number, bracketed
@@ -35,10 +40,13 @@ EXTRACTED_FILES = [
     "MH_engg_state_quota_all_stages_2025.csv",
     "MH_pharm_state_quota_all_stages_2025.csv",
     "MH_bdesign_state_quota_all_stages_2025.csv",
+    "MH_engg_all_india_all_rounds_2025.csv",
+    "MH_pharm_all_india_all_rounds_2025.csv",
+    "MH_bdesign_all_india_all_rounds_2025.csv",
 ]
 
 # The official CET Cell PDFs the CSVs above are parsed from — the auditable
-# source of record. 256 files, ~96 MB, under raw/pdfs/<stream>/. Architecture is
+# source of record. 257 files, ~96 MB, under raw/pdfs/<stream>/. Architecture is
 # 234 of them because that portal publishes one PDF per institute per round
 # rather than one consolidated file. Staged to GCS (never git) so any number in
 # the fact table can be traced back to the page it came from.
