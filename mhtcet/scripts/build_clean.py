@@ -25,6 +25,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mh_cap import SEAT_CODE_PATTERN
 from sources import CLEAN, RAW, RAW_FILES
 
 # Architecture is admitted on a DIFFERENT exam and therefore a different rank
@@ -188,6 +189,17 @@ def build() -> pd.DataFrame:
     if bad_code.any():
         raise ValueError(f"Malformed branch_code values: {sorted(set(df.loc[bad_code, 'branch_code']))[:10]}")
 
+    # Only real reservation codes. A parse slip that puts other text here —
+    # once a wrapped allotment row's surname — must stop the build: it is
+    # both wrong and, in the architecture lists, personal data.
+    bad_seat = ~df["category_raw"].str.fullmatch(SEAT_CODE_PATTERN)
+    if bad_seat.any():
+        raise ValueError(f"{int(bad_seat.sum())} category_raw values are not CET Cell "
+                         "reservation codes (values withheld: may be candidate text)")
+    if (df["sub_pool"] == "UNKNOWN").any():
+        raise ValueError(f"Undecoded reservation codes: "
+                         f"{sorted(set(df.loc[df['sub_pool'] == 'UNKNOWN', 'category_raw']))}")
+
     bad_type = set(df["college_type"]) - COLLEGE_TYPES
     if bad_type:
         raise ValueError(f"Unexpected college_type values: {sorted(bad_type)}")
@@ -214,11 +226,14 @@ def build() -> pd.DataFrame:
     # 2026-12: the in-repo parsers keep lettered choice codes (F / U / K / L
     # courses) as their own rows, read overflow columns and single-digit merit
     # numbers, and drop page-header numbers — up from 59,380 under futures-v2.
+    # Architecture then went 1,032 → 1,055: every allotment line now parses
+    # (10,626, up from 8,836 — MI-MH seats, $ / # markers, wrapped rows) and
+    # State Level / All India sections are their own quotas.
     expected = {
-        "rows": 59_810,
+        "rows": 59_833,
         "engineering_rows": 47_054,
         "pharmacy_rows": 11_704,
-        "architecture_rows": 1_032,
+        "architecture_rows": 1_055,
         "bdesign_rows": 20,
         "engineering_colleges": 372,
     }

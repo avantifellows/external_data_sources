@@ -57,7 +57,15 @@ Three rules that have each already caused a real bug:
    category: a `PWDROBC` seat is an OBC seat with a disability flag. Any
    base-category aggregate must filter `sub_pool = ''`.
 3. **`quota` is a domicile pair**, not a category — `Home → Other` etc. The same
-   bucket closes at very different ranks across pools.
+   bucket closes at very different ranks across pools. Architecture adds
+   'All India' and minority pools, filled off other merit lists.
+4. **Architecture allotment lists carry candidate names.** `parse_arch_pdfs.py`
+   must account for every candidate row (it fails on a row it cannot parse or
+   a section heading it does not know) and keeps only seat, merit number and
+   score. Seat types must match `SEAT_CODE_PATTERN` (mh_cap.py), and
+   build_clean.py re-checks every `category_raw`: a loose pattern once read a
+   wrapped row's surname as the seat type. Never loosen either check, and
+   never print unparsed rows unmasked.
 
 ## Scores — what the bracket means
 

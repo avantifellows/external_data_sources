@@ -34,8 +34,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mh_cap import (QUOTA_SECTIONS, STATE, YEAR, classify_college_type, fix_truncated_universities,
-                    normalise_category, one_value_per_key, pdftotext)
+from mh_cap import (QUOTA_SECTIONS, SEAT_CODE_PATTERN, STATE, YEAR, classify_college_type,
+                    fix_truncated_universities, normalise_category, one_value_per_key, pdftotext)
 from sources import RAW, RAW_PDF_DIR
 
 # B.Arch does not admit on MHT-CET or MAH-AAC-CET (that one is Fine Art).
@@ -44,14 +44,35 @@ RANK_BASIS = "MH B.Arch CAP Merit No (NATA/2 + XII%, max 200)"
 SCORE_BASIS = "B.Arch CAP merit score (NATA/2 + Class XII %, out of 200)"
 ROUNDS = ["R1", "R2", "R3", "R4"]
 
-# The allotment lists use a few headings the cutoff lists don't.
+# The allotment lists' own section headings. Each list is grouped by seat
+# pool, and a candidate row belongs to the last heading above it. An umbrella
+# heading ("Home University Seats") is followed by its "... Allotted to ..."
+# sub-headings; the others ("State Level Seats", "All India Seats") head
+# their rows directly. A heading missing from this map fails the parse (see
+# parse_arch_text): futures-v2 silently filed those rows under the previous
+# section, so All India and State Level allotments read as Home/Other ones.
 ARCH_QUOTA_SECTIONS = {
     **QUOTA_SECTIONS,
-    "Home University Seats": "Home → (group)",   # umbrella heading
+    "State Level Seats": "State Level",
+    "State Level Seats Allotted to State Level Candidates": "State Level",
+    # EWS and orphan seats are state-level pools, as in the cutoff lists
+    # (every engineering / pharmacy EWS and ORPHAN cutoff is State Level).
+    "Economically Weaker Section Seats": "State Level",
+    "ORPHAN Seats": "State Level",
+    "Home University Seats": "Home → (group)",          # umbrella
+    "Other Than Home University Seats": "Other → (group)",  # umbrella
+    "All India Seats": "All India",
+    "All India Seats Allotted to All India Candidature Candidates": "All India",
     "All India Seats Allotted to All India Candidates": "All India",
+    "Maharashtra State Seats": "Maharashtra State → (group)",  # umbrella
+    "Maharashtra State Seats Allotted to All India Candidature Candidates":
+        "Maharashtra State → All India",
     "Minority Seats Allotted to Minority Candidates": "Minority",
+    "Minority Seats Allotted to Non Minority Candidates": "Minority → Non-Minority",
+    "Minority Seats Allotted to All India Candidates": "Minority → All India",
     "Institute Seats": "Institute",
 }
+UMBRELLA_SECTIONS = {k for k, v in ARCH_QUOTA_SECTIONS.items() if v.endswith("(group)")}
 
 SKIP_PREFIXES = (
     "Government of Maharashtra", "State Common Entrance", "Provisional Allotment List",
@@ -59,18 +80,27 @@ SKIP_PREFIXES = (
     "Merit No", "* Green", "@ Blue", "~ Red", "^ Gray", "& Black", "Page ",
 )
 
-#   1   25   156.60   AR25101615  VATSALYA SARVESH PATHAK   F   OPEN   ^ LOPENH
+#   1   25   156.60   AR25101615  <candidate name>   F   OPEN   ^ LOPENH
 ALLOT_PATTERN = re.compile(
     r"^\s*(\d{1,5})\s+"                   # SrNo
     r"(\d{1,7})\s+"                       # MeritNo
     r"([\d.]+)\s+"                        # MeritScore
     r"(?:AR\d+|[A-Z]{1,4}\d+)\s+"         # Application ID   (not kept)
     r".+?\s+"                             # Name             (not kept)
-    r"[MF]\s+"                            # Gender           (not kept)
-    r"([A-Z][A-Z/$#0-9-]*)\s+"            # candidate's declared category
-    r"[*@~^&]?\s*"                        # colour marker — optional: Round 1 has none
-    r"([A-Z0-9]{2,12})\s*$"               # SeatType — {2,} admits AI / SC / ST / EWS
+    r"(?:[MF]\s+)?"                       # Gender (not kept; a long name can overprint it)
+    r"([A-Z][A-Z/$#@0-9-]*)\s+"           # candidate's declared category ("OBC$", "OPEN/EWS@")
+    # Optional marker before the seat type: a colour mark (* @ ~ ^ &, none in
+    # Round 1) and/or the unexplained $ / # flags, sometimes with "/DEF".
+    r"(?:[*@~^&$#]{1,3}(?:/[A-Z]+)?\s*)?"
+    # SeatType: only real CET Cell codes (SEAT_CODE_PATTERN), so a wrapped
+    # row's last name word can never pass as one. Includes the minority pools
+    # MI-MH / MI-AI, whose hyphen futures-v2 rejected (767 allotments dropped).
+    rf"({SEAT_CODE_PATTERN})\s*$"
 )
+# A candidate row's start. Every line that starts like this must parse —
+# alone, or joined to the next line when gender / category / seat type
+# wrapped under a long name (see parse_arch_text).
+ROW_START = re.compile(r"^\s*\d{1,5}\s+\d{1,7}\s+\d+(?:\.\d+)?\s+(?:AR\d+|[A-Z]{1,4}\d{5,})\s")
 
 
 def parse_arch_pdf(pdf_path: Path, round_label: str) -> list[dict]:
@@ -81,8 +111,12 @@ def parse_arch_text(text: str, round_label: str) -> list[dict]:
     rows: list[dict] = []
     college_code = college_name = branch_code = branch_name = None
     status = home_university = quota_section = None
+    lines = text.splitlines()
+    consumed: set[int] = set()   # continuation lines already joined to a row
 
-    for raw in text.splitlines():
+    for i, raw in enumerate(lines):
+        if i in consumed:
+            continue
         ln = raw.rstrip()
         stripped = ln.strip()
         if not stripped or stripped.startswith(SKIP_PREFIXES):
@@ -111,24 +145,52 @@ def parse_arch_text(text: str, round_label: str) -> list[dict]:
         if stripped in ARCH_QUOTA_SECTIONS:
             quota_section = ARCH_QUOTA_SECTIONS[stripped]
             continue
+        if (stripped.endswith(" Seats") or " Seats Allotted to " in stripped) and not \
+                stripped.startswith(("Sanction Intake", "[", "CAP Seats")):
+            raise ValueError(f"{round_label}: unknown section heading {stripped!r} "
+                             "— add it to ARCH_QUOTA_SECTIONS")
 
+        if not ROW_START.match(ln):
+            continue
         am = ALLOT_PATTERN.match(ln)
-        if am and college_code and branch_code and quota_section:
-            _sr, merit_no, merit_score, declared, seat_type = am.groups()
-            rows.append({
-                "round": round_label,
-                "merit_no": int(merit_no),
-                "merit_score": float(merit_score),
-                "category_raw_input": declared,
-                "category_raw": seat_type,
-                "college_code": college_code,
-                "college_name": college_name,
-                "branch_code": branch_code,
-                "branch_name": branch_name,
-                "status": status,
-                "home_university": home_university,
-                "quota_section": quota_section,
-            })
+        if am is None:
+            # A long name pushes gender / category / seat type onto the next
+            # line or two. Join up to three following lines (stopping at the
+            # next candidate row or a heading) and take the first that parses.
+            joined, used, j = ln, [], i + 1
+            while am is None and j < len(lines) and len(used) < 3:
+                nxt = lines[j].strip()
+                if nxt:
+                    if ROW_START.match(lines[j]) or nxt in ARCH_QUOTA_SECTIONS or \
+                            nxt.startswith(SKIP_PREFIXES):
+                        break
+                    joined, used = f"{joined} {nxt}", used + [j]
+                    am = ALLOT_PATTERN.match(joined)
+                j += 1
+            if am:
+                consumed.update(used)
+        if am is None:
+            raise ValueError(f"{round_label} {college_code}: candidate row did not parse "
+                             f"(merit no {ln.split()[1]})")
+        if not (college_code and branch_code and quota_section) or quota_section in (
+                ARCH_QUOTA_SECTIONS[u] for u in UMBRELLA_SECTIONS):
+            raise ValueError(f"{round_label} {college_code}: candidate row before its "
+                             f"section heading (merit no {ln.split()[1]})")
+        _sr, merit_no, merit_score, declared, seat_type = am.groups()
+        rows.append({
+            "round": round_label,
+            "merit_no": int(merit_no),
+            "merit_score": float(merit_score),
+            "category_raw_input": declared,
+            "category_raw": seat_type,
+            "college_code": college_code,
+            "college_name": college_name,
+            "branch_code": branch_code,
+            "branch_name": branch_name,
+            "status": status,
+            "home_university": home_university,
+            "quota_section": quota_section,
+        })
     return rows
 
 

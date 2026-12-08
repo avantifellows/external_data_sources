@@ -2,7 +2,7 @@
 
 Maharashtra CAP state-quota admission cutoffs — the closing rank, and the
 percentile / score the CET Cell prints with it, for every (college, course,
-quota pool, category) seat bucket across four streams. 59,810 rows, 946
+quota pool, category) seat bucket across four streams. 59,833 rows, 948
 colleges, 2025-26 cycle.
 
 New here? Read [`schemas/README.md`](schemas/README.md) — "MHT-CET in 60
@@ -44,7 +44,7 @@ Four publish per-college cutoffs as parseable PDFs and are covered here:
 |---|---|---:|---|---|
 | engineering | `fe2025.mahacet.org` | 47,054 | 4 CAP round cutoff PDFs | MHT-CET merit percentile |
 | pharmacy | `ph2025.mahacet.org` | 11,704 | same layout as engineering | "merit score" (the MHT-CET percentile scale) |
-| architecture | `arch2025.mahacet.org.in` | 1,032 | 234 per-institute × per-round allotment PDFs (SPA portal) | B.Arch merit score, NATA/2 + XII %, out of 200 |
+| architecture | `arch2025.mahacet.org.in` | 1,055 | 234 per-institute × per-round allotment PDFs (SPA portal) | B.Arch merit score, NATA/2 + XII %, out of 200 |
 | bdesign | `bdesigncap2025.mahacet.org` | 20 | 3 cutoff PDFs (no CAP I on the portal) | MAH-B.Design CET / UCEED score |
 
 Every cutoff cell prints the last merit number admitted with that figure in
@@ -66,7 +66,7 @@ the CET Cell. They are gitignored — large binaries belong in GCS, never in git
 
 > **Scope: every college type ships.** `college_type` is a column, so
 > government scope is a query
-> (`college_type IN ('Govt','Govt-Aided','State-Univ-Dept')` → 3,748 rows,
+> (`college_type IN ('Govt','Govt-Aided','State-Univ-Dept')` → 3,750 rows,
 > 38 colleges). Private/minority/deemed institutes are the remaining ~56k rows.
 
 ## Commands
@@ -104,7 +104,7 @@ gsutil -m cp -r gs://avantifellows-external-data/mhtcet/raw/pdfs raw/
 
 | Table | Grain | Rows | Clustering |
 |---|---|---:|---|
-| `mhtcet_fact_cutoffs` | (stream, college_code, branch_code, quota, category_raw, college_type, year) | 59,810 | year, stream, category, college_code |
+| `mhtcet_fact_cutoffs` | (stream, college_code, branch_code, quota, category_raw, college_type, year) | 59,833 | year, stream, category, college_code |
 
 Column docs: [`schemas/mhtcet_fact_cutoffs.yaml`](schemas/mhtcet_fact_cutoffs.yaml).
 
@@ -138,6 +138,19 @@ these:
    in the other rounds.
 6. `last_round_with_max` is the latest round in which the closing rank was
    reached (futures-v2 picked an arbitrary one on ties).
+7. **Architecture: every allotment row, under its own section.** futures-v2
+   read 8,836 of the 10,626 allotment rows: minority seats coded `MI-MH` /
+   `MI-AI` (767), rows carrying the `$` / `#` / `/DEF` flags, and rows whose
+   gender, category and seat type wrapped under a long name were all skipped.
+   It also knew none of the "State Level Seats", "All India Seats", EWS,
+   orphan or minority-to-other headings, so those rows were filed under the
+   previous section — 171 State Level / All India buckets read as Home/Other
+   ones — or, before any known heading, dropped (institute 2113 lost all of
+   Round 1). The parser now counts: every candidate row must parse and every
+   heading must be known, or the run fails. Architecture: 983 → 1,055 buckets,
+   55 → 59 institutes; 58 buckets present in both changed closing rank.
+   `quota` gains 'All India', 'Minority → Non-Minority', 'Minority → All India'
+   and 'Maharashtra State → All India' for architecture.
 
 ## Refresh checklist
 

@@ -338,6 +338,79 @@ class TestArchAllotmentRows(unittest.TestCase):
                          (4, 163.0, "GOPENH"))
         self.assertFalse({"candidate_name", "application_id", "gender"} & set(row))
 
+    HEAD = ["3245 Placeholder College of Architecture, Mumbai",
+            "0324524510 - Architecture",
+            "Status: Un-Aided"]
+
+    def parse(self, *lines, round_label="R2"):
+        return arch.parse_arch_text("\n".join([*self.HEAD, *lines]), round_label)
+
+    def test_minority_seat_with_hyphen(self):
+        """MI-MH / MI-AI seat types: futures-v2's [A-Z0-9] class dropped 767."""
+        (row,) = self.parse("Minority Seats Allotted to Non Minority Candidates",
+                            self.ROW.replace("GOPENH", "MI-MH").format(m=" & "))
+        self.assertEqual((row["category_raw"], row["quota_section"]),
+                         ("MI-MH", "Minority → Non-Minority"))
+
+    def test_dollar_hash_and_def_markers(self):
+        for marker in (" $ ", " $# ", " $/DEF ", " # "):
+            (row,) = self.parse("State Level Seats", self.ROW.format(m=marker))
+            self.assertEqual(row["category_raw"], "GOPENH", marker)
+
+    def test_declared_category_with_flags(self):
+        row = self.ROW.replace("OPEN ", "OPEN/EWS@").format(m=" ^ ")
+        self.assertEqual(arch.ALLOT_PATTERN.match(row).group(5), "GOPENH")
+
+    def test_state_level_and_all_india_headings(self):
+        rows = self.parse("State Level Seats", "State Level Seats",
+                          self.ROW.replace("GOPENH", "EWS").format(m=" "),
+                          "All India Seats",
+                          "All India Seats Allotted to All India Candidature Candidates",
+                          self.ROW.replace("GOPENH", "AI").format(m=" "))
+        self.assertEqual([(r["category_raw"], r["quota_section"]) for r in rows],
+                         [("EWS", "State Level"), ("AI", "All India")])
+
+    def test_unknown_heading_fails(self):
+        with self.assertRaisesRegex(ValueError, "unknown section heading"):
+            self.parse("Some New Kind Of Seats", self.ROW.format(m=" "))
+
+    def test_row_before_any_heading_fails(self):
+        with self.assertRaisesRegex(ValueError, "before its section heading"):
+            self.parse(self.ROW.format(m=" "))
+
+    def test_wrapped_row_over_two_lines(self):
+        """A long name pushes gender, category and seat type down a line or
+        two; the name's last word must never be read as the seat type."""
+        rows = self.parse(
+            "State Level Seats",
+            "         9      2449        94.89      AR25100009      "
+            "PLACEHOLDER LONGFAMILYNAME GIVEN NAME OTHERNAME",
+            "                                                       F       SURNAME",
+            "                                                                SC          GOPENO",
+            "",
+            "        10      2507        93.83      AR25100010      "
+            "SHORT NAME                F           OPEN         GOPENO")
+        self.assertEqual([(r["merit_no"], r["category_raw"]) for r in rows],
+                         [(2449, "GOPENO"), (2507, "GOPENO")])
+
+    def test_name_overprinting_gender(self):
+        (row,) = self.parse("State Level Seats",
+                            "        63      2593        92.33      AR25100063      "
+                            "A VERY LONG PLACEHOLDER CANDIDATE NAMEWORD          OPEN            MI")
+        self.assertEqual(row["category_raw"], "MI")
+
+    def test_name_only_line_never_becomes_a_seat(self):
+        with self.assertRaisesRegex(ValueError, "did not parse"):
+            self.parse("State Level Seats",
+                       "        39      3378        84.50      AR25100039      PLACEHOLDER NAME WORDS")
+
+    def test_seat_code_vocabulary(self):
+        import re
+        for ok in ("GOPENH", "LNTBO", "DEFRSEBC", "PWDROBC", "AI", "MI-MH", "TFWS", "ORPHAN", "EWS"):
+            self.assertTrue(re.fullmatch(mh_cap.SEAT_CODE_PATTERN, ok), ok)
+        for bad in ("BIYA", "GANESH", "SURNAME", "MOHAN"):
+            self.assertFalse(re.fullmatch(mh_cap.SEAT_CODE_PATTERN, bad), bad)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

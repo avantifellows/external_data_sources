@@ -7,7 +7,7 @@ description: |
   Maharashtra CAP (Centralised Admission Process) state-quota closing ranks —
   the last rank admitted into every (college, branch, quota pool, reservation
   category) seat bucket for the 2025-26 cycle, with the percentile / score the
-  CET Cell prints next to it. 59,810 rows across 946 colleges and 4 streams.
+  CET Cell prints next to it. 59,833 rows across 948 colleges and 4 streams.
   One row = one seat bucket, aggregated over every CAP round and stage.
 
   WHAT MHT-CET IS. MHT-CET is Maharashtra's state engineering/pharmacy entrance
@@ -53,7 +53,7 @@ description: |
      NATA or JEE Main Paper 2 (merit = NATA/2 + Class XII %, max 200), not the MHT-CET PCM state merit rank. Filter on
      stream or rank_basis before comparing ranks across streams; the same goes
      for scores (score_basis). B.Design is a third space again (MAH-B.Design
-     CET), so only engineering + pharmacy (58,758 of 59,810 rows) are true
+     CET), so only engineering + pharmacy (58,758 of 59,833 rows) are true
      MHT-CET.
   3. category vs category_raw. category is the canonical 5-bucket rollup
      (GEN / EWS / OBC-NCL / SC / ST) plus OTHER. Maharashtra's VJ / NT1-3 /
@@ -80,7 +80,7 @@ description: |
      grain as a guard.
   7. ALL COLLEGE TYPES SHIP. Government scope is a query, not a pipeline
      decision: college_type IN ('Govt','Govt-Aided','State-Univ-Dept') gives
-     3,748 rows across 38 colleges. The other ~56k rows are private, minority
+     3,750 rows across 38 colleges. The other ~56k rows are private, minority
      and deemed institutes.
   8. college_code and branch_code ARE STRINGS. VJTI is '03012', not 3012, and
      branch codes can end in letters. Casting to INT silently breaks joins.
@@ -89,7 +89,7 @@ description: |
      status — that is the CET Cell's own formatting, not contamination. Use
      college_type for logic; status is for provenance.
 
-rows: 59810
+rows: 59833
 grain: (stream, college_code, branch_code, quota, category_raw, college_type, year)
 
 columns:
@@ -114,7 +114,7 @@ columns:
     mode: REQUIRED
     description: >
       CAP stream: 'engineering' (47,054 rows), 'pharmacy' (11,704),
-      'architecture' (1,032), 'bdesign' (20). Each is a separate CAP on its own
+      'architecture' (1,055), 'bdesign' (20). Each is a separate CAP on its own
       CET Cell portal.
 
   - name: year
@@ -177,7 +177,7 @@ columns:
       'Autonomous Institute' is legitimate (13,336 engineering rows) — it is
       what the CET Cell prints for autonomous colleges, not a parse artifact.
       NULL where the source does not publish the clause: all of bdesign and
-      ~49% of pharmacy print a bare "Status: Un-Aided". 53,909 / 59,810 rows
+      ~49% of pharmacy print a bare "Status: Un-Aided". 53,924 / 59,833 rows
       populated.
 
   - name: branch_code
@@ -201,6 +201,10 @@ columns:
       Domicile pool as a candidate-region → college-region pair: 'State Level',
       'Home → Home', 'Other → Other', 'Home → Other', 'Other → Home'. Ranks are
       not comparable across pools; always filter or group by this.
+      Architecture (allotment lists) adds pools filled off other merit lists:
+      'All India' (All India merit numbers, category_raw 'AI'), 'Minority',
+      'Minority → Non-Minority' (MI-MH), 'Minority → All India' (MI-AI) and
+      'Maharashtra State → All India'.
 
   - name: category_raw
     type: STRING
@@ -233,7 +237,8 @@ columns:
     description: >
       Horizontal seat flag, empty string for a plain base-category seat:
       'PWD'/'PWDR' (disability), 'DEF'/'DEFR' (defence), 'TFWS' (tuition-fee
-      waiver), 'ORPHAN', 'MIN' (minority). Filter sub_pool = '' for clean base
+      waiver), 'ORPHAN', 'MIN' (minority), 'AI' (architecture All India seat). Filter
+      sub_pool = '' for clean base
       category aggregates.
 
   - name: opening_rank

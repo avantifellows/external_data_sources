@@ -64,7 +64,7 @@ def normalise_category(code: str) -> tuple[str, str, str]:
     category  the 5-bucket rollup GEN / EWS / OBC-NCL / SC / ST, else OTHER
     gender    'All' or 'Girls' — never 'Boys' (see below)
     sub_pool  horizontal flag carried by the seat: PWD / PWDR / DEF / DEFR /
-              TFWS / ORPHAN / MIN / EMOBC / EMSEBC, '' for a plain seat
+              TFWS / ORPHAN / MIN / AI / EMOBC / EMSEBC, '' for a plain seat
     """
     c = code.upper()
     if c == "TFWS":
@@ -81,8 +81,12 @@ def normalise_category(code: str) -> tuple[str, str, str]:
         return (_decode_body(body), "All", flag)
     if c == "EWS":
         return ("EWS", "All", "")
-    if c in ("MI", "MINO", "MIH", "MIO", "MIS"):
+    if c in ("MI", "MINO", "MIH", "MIO", "MIS", "MI-MH", "MI-AI"):
         return ("OTHER", "All", "MIN")
+    # All India seats (architecture allotment lists): a quota open to any
+    # category, filled off the All India merit list.
+    if c == "AI":
+        return ("OTHER", "All", "AI")
     if c.startswith("EMOBC"):
         return ("OBC-NCL", "All", "EMOBC")
     if c.startswith("EMSEBC"):
@@ -95,6 +99,16 @@ def normalise_category(code: str) -> tuple[str, str, str]:
         # from female candidates in anything built on this column.
         return (_decode_body(c[1:]), "All" if c[0] == "G" else "Girls", "")
     return ("OTHER", "All", "UNKNOWN")
+
+
+# Every reservation code the CET Cell prints, as one pattern. The parsers
+# accept a seat type only if it matches, and build_clean.py asserts every
+# category_raw does: a wrapped allotment row once put a candidate's surname in
+# the seat-type slot, and nothing else would have caught it.
+SEAT_CODE_PATTERN = (
+    r"(?:[GL]|DEFR?|PWDR?)(?:OPEN|OBC|SEBC|SBC|SC|ST|VJ|NT[1-3A-D]|EWS)[HOS]?"
+    r"|AI|EWS|ORPHAN|TFWS|MI(?:-MH|-AI)?|MINO|MIH|MIO|MIS|EMOBC[HOS]?|EMSEBC[HOS]?"
+)
 
 
 # ── College type, from the "Status:" line printed for every institute ───────
