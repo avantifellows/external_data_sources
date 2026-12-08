@@ -404,6 +404,21 @@ class TestArchAllotmentRows(unittest.TestCase):
             self.parse("State Level Seats",
                        "        39      3378        84.50      AR25100039      PLACEHOLDER NAME WORDS")
 
+    def test_wrapped_status_is_repaired_per_institute(self):
+        import pandas as pd
+        df = pd.DataFrame({
+            "college_code": ["3245", "3245", "3472", "3472"],
+            "status": ["Un-Aided-Autonomous-Linguistic Minority - Malyalam",
+                       "Un-Aided-Autonomous-Linguistic Home",
+                       "Un-Aided-Autonomous-Linguistic Minority - Hindi",
+                       "Un-Aided-Autonomous-Linguistic Home"]})
+        out = arch.repair_wrapped_status(df)
+        self.assertEqual(out["status"].tolist(), [
+            "Un-Aided-Autonomous-Linguistic Minority - Malyalam",
+            "Un-Aided-Autonomous-Linguistic Minority - Malyalam",
+            "Un-Aided-Autonomous-Linguistic Minority - Hindi",
+            "Un-Aided-Autonomous-Linguistic Minority - Hindi"])
+
     def test_seat_code_vocabulary(self):
         import re
         for ok in ("GOPENH", "LNTBO", "DEFRSEBC", "PWDROBC", "AI", "MI-MH", "TFWS", "ORPHAN", "EWS"):

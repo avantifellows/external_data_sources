@@ -206,17 +206,18 @@ def repair_wrapped_status(df: pd.DataFrame) -> pd.DataFrame:
     which made the same institute look Private-Unaided in one round and
     Private-Minority in the others (3472, Thakur School of Architecture). When
     the same institute prints the full status in another round, use that.
+
+    The repair is per institute: two institutes can wrap to the same
+    "...Linguistic Home" while being different minorities (3245 Malyalam,
+    3472 Hindi), so a fix found for one must never be applied to the other.
     """
-    fixes = {}
-    for _, statuses in df.groupby("college_code")["status"]:
+    for code, statuses in df.groupby("college_code")["status"]:
         full = set(statuses.dropna())
         for st in full:
             if st.endswith(" Home"):
                 longer = [f for f in full if f != st and f.startswith(st[:-len(" Home")])]
                 if len(longer) == 1:
-                    fixes[st] = longer[0]
-    if fixes:
-        df["status"] = df["status"].replace(fixes)
+                    df.loc[(df["college_code"] == code) & (df["status"] == st), "status"] = longer[0]
     return df
 
 
@@ -287,7 +288,8 @@ def main() -> None:
     agg["rank_basis"] = RANK_BASIS
     agg["score_basis"] = SCORE_BASIS
 
-    out = agg[OUT_COLS].sort_values(["college_code", "branch_code", "quota", "category_raw"])
+    out = agg[OUT_COLS].sort_values(
+        ["college_code", "branch_code", "quota", "category_raw", "college_type"], kind="stable")
     RAW.mkdir(parents=True, exist_ok=True)
     path = RAW / f"MH_arch_state_quota_closing_ranks_{YEAR}.csv"
     out.to_csv(path, index=False)
