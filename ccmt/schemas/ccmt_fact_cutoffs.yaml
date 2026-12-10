@@ -1,0 +1,34 @@
+# ccmt_fact_cutoffs
+#
+# Source: CCMT (Centralized Counselling for M.Tech/M.Arch/M.Plan) "Maximum and
+# Minimum GATE Score" per round, from NIC's OR-CR API (2021-2026, one JSON per
+# year) plus the three 2021 special-round PDFs (the 2021 API stops at Round 3).
+# Every input is listed with its official URL and sha256 in scripts/sources.py.
+#   raw:   gs://avantifellows-external-data/ccmt/raw/<year>/<file>
+#   clean: gs://avantifellows-external-data/ccmt/clean/ccmt_fact_cutoffs.parquet
+#   BQ:    avantifellows.external_data_sources.ccmt_fact_cutoffs
+
+description: >
+  Max and min GATE score allotted per year x round x institute x PG programme x
+  eligibility group x category x PwD, CCMT 2021-2026 (NITs, IIITs, IIEST Shibpur
+  and other centrally funded institutes). Only cells with at least one allotment.
+rows: 57752
+grain: (year, round, institute_name, program_name, group_no, category, pwd)
+
+columns:
+  - {name: year, type: INTEGER, description: "Counselling year, 2021-2026."}
+  - {name: round, type: STRING, description: "'Round 1'-'Round 3', 'Special Round 1', 'Special Round 2', 'National Spot Round'; 2021's last round is 'Special Round 3 cum National Spot Round'."}
+  - {name: round_order, type: INTEGER, description: "1-6 in counselling order (2021's 'Special Round 3 cum NSR' = 6)."}
+  - {name: institute_code, type: STRING, description: "CCMT institute code ('228999' = NIT Warangal) from the 2026 seat matrix and the 2021 PDFs. 2xx = NITs (232999 = IIEST), 3xx = IIITs, 4xx = other. NULL only for UIET Panjab University (2023)."}
+  - {name: institute_name, type: STRING, description: "Cleaned name: whitespace collapsed, then the latest year's spelling for that code (NIFFT 2021 reads as its new name NIAMT Ranchi)."}
+  - {name: institute_name_raw, type: STRING, description: "As printed (JSON verbatim incl. \\r\\n; PDF cell text, clipped in 2021 Special Round 2)."}
+  - {name: institute_type, type: STRING, description: "NIT / IIIT / IIEST / other, from the name; build asserts it agrees with the code series. The two state IIITs (Bhubaneswar, Naya Raipur) are 'other'."}
+  - {name: program_name, type: STRING, description: "PG programme as printed, whitespace collapsed. No programme code in the source."}
+  - {name: group_no, type: INTEGER, description: "Eligibility group 1-6 (which GATE papers / degrees may apply; brochure 'Seat and Eligibility Matrix')."}
+  - {name: group_raw, type: STRING, description: "As printed: 'G1' or 'Group 1' (varies by year and round)."}
+  - {name: category, type: STRING, description: "OPEN, EWS, OBC-NCL, SC, ST (2021's 'OBC' -> OBC-NCL)."}
+  - {name: category_raw, type: STRING, description: "As printed ('OPEN-PwD', 'OBC', 'Open(Pwd)' …)."}
+  - {name: pwd, type: BOOLEAN, description: "PwD seat (the source folds PwD into the category code)."}
+  - {name: max_gate_score, type: INTEGER, description: "Highest GATE score (0-1000) allotted in the cell. Source field 'OpeningRank'."}
+  - {name: min_gate_score, type: INTEGER, description: "Lowest GATE score allotted = the closing score. Source field 'ClosingRank'."}
+  - {name: source_url, type: STRING, description: "Official URL of the JSON / PDF the row came from."}

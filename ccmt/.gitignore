@@ -1,0 +1,5 @@
+# Raw official files (JSON, PDFs, HTML) and the clean parquet — staged to GCS, not git.
+raw/
+clean/
+.venv/
+__pycache__/

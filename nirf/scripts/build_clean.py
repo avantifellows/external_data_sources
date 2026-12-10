@@ -153,14 +153,20 @@ def _splice_official_rankings(dataful: pd.DataFrame) -> pd.DataFrame:
         ["ranking_year", "ranking_category", "institute_id"]).any(), \
         "official ranked rows repeat on (year, category, institute_id)"
 
-    kept = dataful[~dataful.ranking_category.isin(FIRST_PARTY_CATEGORIES)].copy()
+    # Replace Dataful per (category, year) that NIRF's own pages cover; a
+    # first-party category keeps Dataful for any year whose page is missing
+    # or was skipped (the 2016 URLs serve 2017's lists — see parse_dcs.py).
+    covered = set(zip(official.ranking_category, official.ranking_year))
+    is_covered = [(c, y) in covered for c, y in
+                  zip(dataful.ranking_category, dataful.ranking_year)]
+    kept = dataful[~pd.Series(is_covered, index=dataful.index)].copy()
     kept["rank_raw"] = None
     kept["rank_band"] = None
     kept["record_source"] = "dataful"
     replaced = len(dataful) - len(kept)
     print(f"    spliced first-party rankings: {len(official):,} official rows "
           f"({official.rank_band.notna().sum():,} band) replace {replaced:,} "
-          f"Dataful rows for {list(FIRST_PARTY_CATEGORIES)}")
+          f"Dataful rows (category-years covered first-party)")
     return pd.concat([official, kept[official.columns]], ignore_index=True)
 
 

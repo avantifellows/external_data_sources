@@ -1,0 +1,6 @@
+# Official source files (PDF/HTML) — staged to GCS, not git.
+raw/
+clean/*.parquet
+clean/*.csv
+.venv/
+__pycache__/
