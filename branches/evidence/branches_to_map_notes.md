@@ -25,3 +25,23 @@ Notes:
   which are seat types, not branches.
 - Sources: JoSAA (2016-25), KCET, MHT-CET, TG-EAPCET, AP-EAPCET, GUJCET,
   TNEA, WBJEE (2021-26), KEAM, OJEE, CLAT, NEET programs, college-fees sheet.
+
+## PG / IIM sources (Dec 2026)
+
+| exam label | table | column | colleges counted by |
+|---|---|---|---|
+| CCMT | ccmt_fact_cutoffs | program_name | institute_name |
+| COAP | coap_fact_cutoffs | program_name | institute_name |
+| IPM | ipm_fact_cutoffs (IPMAT Indore, IPMAT Rohtak, JIPMAT) | programme ('IPM', 'BMS') | institute_name |
+| CAT | cat_fact_cutoffs | programme ('MBA', 'MBA-ABM', 'MBA-SM') | institute_name |
+
+COAP's `department` (null on a quarter of rows) and `specialisation` (null
+on 97%) only helped decide code-only names ('AE', 'MI1', 'CA1Y').
+`scripts/refresh_inventory.py` regenerates these rows; the strings no
+taxonomy row covered are mapped in `branches_pg_curated_2026_12.csv`:
+M.Tech specialisations onto the discipline's existing parent (VLSI ->
+ELEC, Structural -> CIVILENG, Thermal -> MECHENG, Data Science / AI ->
+AIML), names that start with a discipline keep it ("Mechanical
+Engineering (Robotics)" -> MECHENG, as other exams already map it),
+M.Arch -> ARCH, M.Plan -> PLAN, IPM / BMS / the IIM MBAs -> MBA
+(MBA-ABM -> AGRIBUSMGT). No new parents were needed.

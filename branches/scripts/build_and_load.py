@@ -15,11 +15,12 @@ by TITLE, the gids rotate when he edits:
                    as evidence/branches_to_map_filled.csv and read from there.
 
 exam_branch_mapping is the JOIN PRODUCT: every distinct branch/programme
-string in our 13 cutoff sources (JoSAA, KCET, MHT-CET, TG/AP-EAPCET,
-GUJCET, TNEA, WBJEE, KEAM, OJEE, CLAT, NEET, college-fees, JAC Chandigarh, AIIMS B.Sc. Nursing, ICAR-UG),
-resolved to a
-PARENT branch id — via the taxonomy's alias rows where they existed, via
-the curated mapping otherwise. The per-exam evidence lives in
+string in our cutoff sources (JoSAA, the state CETs, CUET universities,
+BITSAT, college-fees …, and since Dec 2026 the PG/IIM tables CCMT, COAP,
+IPM and CAT), resolved to a PARENT branch id — via the taxonomy's alias
+rows where they existed, via the curated mappings otherwise
+(evidence/branches_to_map_filled.csv, Sep 2026;
+evidence/branches_pg_curated_2026_12.csv, Dec 2026). The per-exam evidence lives in
 evidence/branches_from_cutoff_tables.csv (regenerate with the snippet in
 the README if sources change).
 
@@ -50,6 +51,11 @@ SHEET_ID = "1PAMMolYuj5ThYVoRiJeMv_ByqwTk-cf_NDFN8kiIrL0"
 SHEETS_KEY = Path.home() / "may2022/avanti_code/etl-data-flow/flows/sessionCreator/google_secret.json"
 GCP_KEY = ROOT.parent / "avantifellows-61d1fc435ca2.json"
 EVIDENCE = ROOT / "evidence/branches_from_cutoff_tables.csv"
+# Dec 2026: the PG / IIM sources (CCMT, COAP, IPM, CAT). Strings the
+# taxonomy didn't already cover were mapped by hand to existing parents;
+# keyed by (exam, branch_raw), with a `doubt` note on the uncertain ones.
+# scripts/refresh_inventory.py refreshes these exams' inventory rows.
+PG_CURATED = ROOT / "evidence/branches_pg_curated_2026_12.csv"
 
 # Branch-sheet ids that no longer exist, and where their rows now belong.
 # The evidence files and the curated mapping still name them; resolving
@@ -157,6 +163,8 @@ def main() -> None:
         return parent_of.get(bid, (None, None))
 
     new_map = dict(to_map[["branch_clean", "maps_to_branch_id"]].dropna().values)
+    pg = pd.read_csv(PG_CURATED, dtype=str, keep_default_na=False)
+    pg_map = {(r.exam, r.branch_raw): r.maps_to_branch_id for r in pg.itertuples()}
     ev = pd.read_csv(EVIDENCE)
     rows = []
     for _, r in ev.iterrows():
@@ -169,6 +177,10 @@ def main() -> None:
             # gets a branch for it
             pid, pnm = resolve(r.existing_branch_id)
             via = r.status
+        elif r.status == "curated mapping (Dec 2026)":
+            # CCMT / COAP / IPM / CAT programmes (Dec 2026)
+            pid, pnm = resolve(pg_map.get((r.exam, r.branch_raw)))
+            via = "curated mapping (Dec 2026)"
         elif r.status == "same string mapped for another exam":
             # a later source (JAC Chandigarh, AIIMS nursing; Sep 2026) whose cleaned strings
             # all match ones already mapped for other exams
