@@ -24,9 +24,14 @@ archive.org copy, and how it was obtained. raw/ mirrors the intake folder
     gs://avantifellows-external-data/ipm/raw/<same relative path>
     gs://avantifellows-external-data/ipm/clean/ipm_fact_cutoffs.parquet
 
-Not loaded (see README "Gaps"): Indore 2022 + 2024 RTI sheets (removed, never
-archived), Rohtak 2022 (not found), IIM Jammu JIPMAT (publishes no cut-offs),
-the other IIMs that admit on IPMAT scores.
+- IIM Ranchi (2024) and IIM Sirmaur (BMS, 2026) admit on the IPMAT Indore
+  score and publish an interview-shortlist cut-off on their OWN weighted sum
+  of raw section marks (score_type 'weighted_raw_marks').
+
+Not loaded (see README "Gaps" and the note under DOCS): Indore 2022 + 2024
+RTI sheets (removed, never archived), Rohtak 2022 (not found), Sirmaur's
+undated PDF, Ranchi 2025-26, and IIM Jammu / Shillong / Amritsar (publish no
+numbers).
 """
 from __future__ import annotations
 
@@ -56,6 +61,7 @@ class Doc:
     source_url: str            # official URL
     source_kind: str           # 'official' | 'wayback'
     archive_url: str | None = None
+    programme: str = "IPM"     # 'BMS' for IIM Sirmaur (4-year, not an IPM)
 
 
 DOCS = [
@@ -83,7 +89,26 @@ DOCS = [
         "https://iimbg.ac.in/wp-content/uploads/2026/04/IPM_2025_Result-Summary_First_Anouncement.pdf", "official"),
     Doc("IIM Bodh Gaya", "JIPMAT", 2026, "2026-31", "iim-bodhgaya/IPM_2026_Result-Summary_First_Anouncement_Updated.pdf",
         "https://iimbg.ac.in/wp-content/uploads/2026/07/IPM_2026_Result-Summary_First_Anouncement_Updated.pdf", "official"),
+    # Institutes that admit on the IPMAT Indore score and publish a shortlist
+    # cut-off on their own weighted sum of raw section marks.
+    Doc("IIM Ranchi", "IPMAT Indore", 2024, "2024-29",
+        "iim-ranchi/wayback/announcement_2024-06-10401_IPM-24-29-PI-shortlisting.html",
+        "https://iimranchi.ac.in/announcement/2024/06/10401/", "wayback",
+        "https://web.archive.org/web/20240716185200/https://iimranchi.ac.in/announcement/2024/06/10401/"),
+    Doc("IIM Sirmaur", "IPMAT Indore", 2026, "2026-30",
+        "iim-sirmaur/bms-admissions-policy-2026_2026-12-10.html",
+        "https://admissions.iimsirmaur.ac.in/bms-admissions-policy-2026", "official", programme="BMS"),
 ]
+
+# Published by nobody / not loaded, with the reason (README "Gaps"):
+#  - IIM Sirmaur iim-sirmaur/ATS_Score_Cut_Off.pdf ("IPMAT ATS Cut Off for Phase
+#    One Shortlisting": Gen 55, EWS 25, OBC 20, SC 17, ST 17, PwD 16) prints no
+#    year, and no page we hold links to it. Only the PDF metadata (created
+#    10 Jul 2025) hints at the 2025 cycle; that is not the document's content,
+#    so the year is not pinned and the file is left out.
+#  - IIM Ranchi 2025, 2026: announcements not archived (JS loader only).
+#  - IIM Shillong: policy says no cut-off will be announced. IIM Amritsar:
+#    no cut-off published. IIM Jammu (JIPMAT): only ex-ante percentile floors.
 
 # Test maxima used for `out_of`. Rohtak: 120 MCQ x 4 = 480, from the 2026
 # admission page (iim-rohtak/ipm-admission_2026-12-10.html); earlier years'
@@ -122,7 +147,7 @@ class Table:
 
 TABLES = [
     Table("ipm_fact_cutoffs", "ipm_fact_cutoffs.parquet",
-          ("exam", "year", "stage", "category_raw", "pool", "section")),
+          ("institute_name", "exam", "year", "stage", "category_raw", "pool", "section")),
 ]
 
 

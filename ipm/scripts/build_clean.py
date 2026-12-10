@@ -12,6 +12,9 @@ Stages:
   ATS in that pool (section 'aptitude_score', scaled 0-100, min-max
   normalised within each year: NOT comparable across years).
 - IPMAT Rohtak 'pi_shortlist': one overall raw-mark minimum (of 480).
+- IIM Ranchi (2024) / IIM Sirmaur BMS (2026) 'pi_shortlist': one cut-off on
+  the institute's own weighted sum of IPMAT Indore raw section marks
+  (score_type 'weighted_raw_marks', formula in `notes`), from HTML tables.
 - JIPMAT (IIM Bodh Gaya) 'type_iii_pool' (cleared the sectional cut-offs;
   2025 adds an overall percentile, 2026 a total-score cut-off),
   'type_ii_waitlist' (waitlist EoI), 'type_i_offer' (provisional admission
@@ -66,7 +69,7 @@ def categorise(raw: str) -> tuple[str, str | None]:
     s = raw.replace("*", "").strip()
     if s.upper() == "INTERNATIONAL":
         return "International", None
-    if s == "PwD":
+    if s.upper() in ("PWD", "DAP (PWD)"):
         return "PwD", None
     if m := re.match(r"^(?:DAP|PwD)\s*-\s*(.+)$", s):
         return "PwD", BASE[m.group(1).upper().replace(" ", "")]
@@ -105,13 +108,14 @@ def row(d: Doc, stage: str, category_raw: str, section: str, value: str | None, 
             d.exam == "JIPMAT" and stage != "type_iii_pool" and value == "0"):
         num = float(value)
     n_female, n_male, n_total = n or (None, None, None)
-    return {"institute_name": d.institute_name, "exam": d.exam, "year": d.year, "batch": d.batch,
+    return {"institute_name": d.institute_name, "exam": d.exam, "programme": d.programme,
+            "year": d.year, "batch": d.batch,
             "stage": stage, "category": cat, "pwd_base_category": base, "category_raw": category_raw,
             "pool": pool, "section": section, "min_marks": num, "pool_max_marks": pool_max,
             "out_of": out_of, "score_type": score_type, "value_raw": value, "column_raw": column_raw,
             "n_female": n_female, "n_male": n_male, "n_candidates": n_total, "notes": notes,
             "source_url": d.source_url, "archive_url": d.archive_url, "source_kind": d.source_kind,
-            "source_file": d.file, "source_page": 1}
+            "source_file": d.file, "source_page": 1 if d.file.endswith(".pdf") else None}
 
 
 # ---------------------------------------------------------------- IPMAT Indore
@@ -336,6 +340,39 @@ def parse_bg_2026(d: Doc) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- IPMAT-score users
+# Their cut-offs are on the institute's OWN weighted sum of IPMAT Indore raw
+# section marks - not IIM Indore's normalised ATS, and not comparable to it.
+WEIGHTED = {
+    "IIM Ranchi": (
+        ["General", "EWS", "NC-OBC", "SC", "ST", "DAP (PwD)"], ("Category", "Final Score"),
+        "PI shortlist cut-off on IIM Ranchi's final score = 50% of (Quant MCQ + Quant SA raw marks) + 50% of "
+        "Verbal Ability raw marks, from the IPMAT Indore test. Announcement of 25 Jun 2024 (archive.org copy; "
+        "the live URL now redirects to the home page)."),
+    "IIM Sirmaur": (
+        ["EWS", "GENERAL", "NC-OBC", "SC", "ST", "PWD"], ("Category", "IPMAT ATS"),
+        "BMS (4-year, not IPM) Phase 1 interview shortlist cut-off on IIM Sirmaur's 'IPMAT ATS' = 25% of Quant MCQ "
+        "+ 25% of Quant SA + 50% of Verbal Ability raw marks from the IPMAT Indore test - its own weighted raw "
+        "sum, NOT IIM Indore's normalised ATS. Table embedded in the BMS Admission Policy 2026-30 page."),
+}
+
+
+def parse_weighted(d: Doc) -> list[dict]:
+    from bs4 import BeautifulSoup
+    cats, header, note = WEIGHTED[d.institute_name]
+    s = BeautifulSoup((RAW / d.file).read_text(encoding="utf-8"), "html.parser")
+    for t in s.find_all("table"):
+        rows = [[c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])] for tr in t.find_all("tr")]
+        if tuple(header) in [tuple(r) for r in rows]:
+            body = rows[[tuple(r) for r in rows].index(tuple(header)) + 1:]
+            break
+    else:
+        raise SystemExit(f"{d.file}: no table headed {header}")
+    assert [r[0] for r in body] == cats, body
+    return [row(d, "pi_shortlist", cat, "overall", val, score_type="weighted_raw_marks",
+                column_raw=header[1], notes=note) for cat, val in body]
+
+
 PARSERS = {"IPMAT Indore": parse_indore, "IPMAT Rohtak": parse_rohtak}
 BG = {2023: parse_bg_2023, 2024: parse_bg_2024, 2025: parse_bg_2025, 2026: parse_bg_2026}
 
@@ -343,7 +380,10 @@ BG = {2023: parse_bg_2023, 2024: parse_bg_2024, 2025: parse_bg_2025, 2026: parse
 def build() -> pd.DataFrame:
     rows = []
     for d in DOCS:
-        rows += (BG[d.year] if d.exam == "JIPMAT" else PARSERS[d.exam])(d)
+        if d.institute_name in WEIGHTED:
+            rows += parse_weighted(d)
+        else:
+            rows += (BG[d.year] if d.exam == "JIPMAT" else PARSERS[d.exam])(d)
     out = pd.DataFrame(rows)
     for c in ("n_female", "n_male", "n_candidates", "year", "source_page"):
         out[c] = pd.to_numeric(out[c]).astype("Int64")
@@ -359,7 +399,7 @@ def check_transcription(out: pd.DataFrame) -> int:
     measure = {"quant_sa": "section_min_QA_SA", "quant_mcq": "section_min_QA_MCQ", "verbal": "section_min_VA",
                "overall": "overall_min"}
     got = {}
-    for r in out[out.exam != "JIPMAT"].itertuples():
+    for r in out[out.institute_name.isin(["IIM Indore", "IIM Rohtak"])].itertuples():
         key = (r.exam, r.year, norm(r.category_raw))
         if r.section == "aptitude_score":
             got[key + ("ATS_min",)] = (r.min_marks, None, None, r.n_candidates)
@@ -386,7 +426,7 @@ def check(out: pd.DataFrame) -> None:
     dup = out[out.duplicated(grain, keep=False)]
     if len(dup):
         raise SystemExit(f"duplicate grain rows:\n{dup[grain]}")
-    assert out.score_type.isin({"raw_marks", "scaled_score", "percentile"}).all()
+    assert out.score_type.isin({"raw_marks", "scaled_score", "percentile", "weighted_raw_marks"}).all()
     assert out.pool.isin({"all", "gender_neutral", "supernumerary_girls"}).all()
     ok = out.out_of.isna() | out.min_marks.isna() | (out.min_marks <= out.out_of)
     assert ok.all(), out[~ok]
@@ -402,7 +442,7 @@ def main() -> None:
     check(out)
     n = check_transcription(out)
     print(f"ipm_fact_cutoffs: {len(out):,} rows; {n} Indore/Rohtak values match the hand transcription")
-    print(out.groupby(["exam", "year"]).size().unstack(0).fillna(0).astype(int).to_string())
+    print(out.groupby(["institute_name", "year"]).size().unstack(0).fillna(0).astype(int).to_string())
     if args.dry_run:
         return
     t = TABLES[0]

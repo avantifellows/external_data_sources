@@ -22,6 +22,8 @@ Python 3.12 with `requirements.txt`. Add a year = one `Doc(...)` in
 | IPMAT Indore | IIM Indore | RTI summary per batch: category x section minimum raw marks for the PI eligible pool + min / max ATS in that pool | 2023 (24, wayback), 2025 (24, wayback), 2026 (24) |
 | IPMAT Rohtak | IIM Rohtak | "Summary of IPM Aptitude Test": overall raw-mark minimum per category for the PI shortlist (of 480) | 2023 (9), 2024 (9), 2025 (10), 2026 (10) |
 | JIPMAT | IIM Bodh Gaya | JIPMAT result summary: sectional cut-offs (QA / DI / VA) + total-score cut-offs for Type I offer, Type II waitlist, (2026) Type III pool; gender-neutral vs supernumerary-girls seats from 2025 | 2023 (30), 2024 (53), 2025 (70), 2026 (54) |
+| IPMAT Indore score | IIM Ranchi | PI-shortlisting announcement (25 Jun 2024; archive.org copy, live URL now redirects): cut-off on 50% x (Quant MCQ + Quant SA) + 50% x Verbal raw marks | 2024 (6, wayback) |
+| IPMAT Indore score | IIM Sirmaur (BMS, 4-year) | BMS Admission Policy 2026-30 page: Phase 1 interview-shortlist cut-off on its "IPMAT ATS" = 25% Quant MCQ + 25% Quant SA + 50% Verbal raw marks | 2026 (6) |
 
 **Indore 2023 and 2025**: the official RTI files were removed from
 iimidr.ac.in; the bytes are archive.org raw captures of the official URLs
@@ -48,7 +50,9 @@ identical parquet.
   `min_marks` is not comparable across exams or `score_type`.
 - **Units**: `score_type` is `raw_marks`, `scaled_score` (Indore ATS: 0-100,
   min-max normalised within each year's pool, so not comparable across years)
-  or `percentile` (Bodh Gaya 2025 only — its sectional and overall cut-offs are
+  `weighted_raw_marks` (Ranchi, Sirmaur: their own weighted sums of IPMAT
+  Indore raw section marks, formula in `notes`; Sirmaur's "IPMAT ATS" is NOT
+  Indore's normalised ATS) or `percentile` (Bodh Gaya 2025 only — its sectional and overall cut-offs are
   JIPMAT percentiles; 2023, 2024 and 2026 sectional cut-offs are raw section
   scores). Bodh Gaya total-score cut-offs print no unit; they exceed 100, so
   they are read as raw JIPMAT totals of 400.
@@ -56,6 +60,9 @@ identical parquet.
   years assumed). JIPMAT 132 / 132 / 136, total 400 (2026 NTA bulletin; the
   2023-24 score distributions top out at exactly 132 and 136). Indore never
   states section maxima, so NULL.
+- **Filter `institute_name`, not `exam`**: `exam` is the test, so Ranchi and
+  Sirmaur rows also say 'IPMAT Indore'. `programme` is 'IPM' except Sirmaur's
+  'BMS'.
 - **PwD**: `category = 'PwD'` on every PwD / DAP row (so `category = 'SC'` is
   SC without disability); `pwd_base_category` holds the vertical category
   where the source splits PwD. Bodh Gaya 2024-25 print one merged cell for all
@@ -72,8 +79,15 @@ identical parquet.
 - **IIM Jammu (JIPMAT)**: publishes no closing cut-offs, only ex-ante
   percentile floors; results are per-candidate logins. NTA publishes no
   JIPMAT cut-offs.
-- **Other IIMs using IPMAT scores** (Ranchi 2024 PI shortlist only; Shillong
-  publishes none; Amritsar, Sirmaur's BMS) — documents are in raw/ but not
-  transcribed. See `raw/GAPS.md`.
+- **IIM Sirmaur's undated `ATS_Score_Cut_Off.pdf`** ("IPMAT ATS Cut Off for
+  Phase One Shortlisting": Gen 55, EWS 25, OBC 20, SC 17, ST 17, PwD 16):
+  the document prints no year and no page we hold links to it. Only its PDF
+  metadata (created 10 Jul 2025) suggests the 2025 cycle; that is not the
+  document's content, so it is left out rather than given a guessed year.
+- **IIM Ranchi 2025, 2026**: announcement URLs exist but Wayback holds only a
+  JavaScript loader; the live site redirects to the home page.
+- **Publish no numbers**: IIM Shillong (its policy says no cut-off will be
+  announced), IIM Amritsar (policy and brochure only), IIM Jammu (above).
+  See `raw/GAPS.md`.
 - Bodh Gaya 2024 "Summary of Counts" (Type I/II/III offers by gender) — the
   text layer loses blank cells; not loaded.
