@@ -61,9 +61,7 @@ BANDS = {
     "Law": {},
     # Management's band pages change meaning by edition (…Ranking150.html is
     # 51-75 in 2017, 76-100 in 2019, 101-125 in 2025), so its band is read
-    # from the page's own "Rank-band: …" line instead of the file name. NIRF
-    # also serves the 2017 band pages at the 2016 URLs: a page whose
-    # "India Rankings <year>" isn't the file's year is skipped.
+    # from the page's own "Rank-band: …" line instead of the file name.
     "Management": "from_page",
 }
 BAND_RE = re.compile(r"Rank-band:\s*(\d+\s*-\s*\d+)")
@@ -109,11 +107,15 @@ def parse_pages() -> None:
             year, suffix = int(m.group(1)), m.group(2)
             text = f.read_text(errors="ignore")
             soup = BeautifulSoup(text, "lxml")
+            # NIRF serves the 2017 band and ALL pages at the 2016 URLs (2016
+            # published no bands): a page naming another edition is skipped.
+            yr = YEAR_RE.search(text)
+            if yr and int(yr.group(1)) != year:
+                continue
             page_band = None
             if BANDS.get(disc) == "from_page" and suffix not in ("", "ALL"):
-                yr = YEAR_RE.search(text)
                 bm = BAND_RE.search(text)
-                if not bm or (yr and int(yr.group(1)) != year):
+                if not bm:
                     continue
                 page_band = re.sub(r"\s+", "", bm.group(1))
             tbl = next((t for t in soup.find_all("table")

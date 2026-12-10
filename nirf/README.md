@@ -43,7 +43,7 @@ objects and the BQ tables are byte-identical.
 
 | Table | Rows | Grain | Built from |
 |---|---:|---|---|
-| `nirf_fact_rankings`  | 10,981  | (institute, year, category); band rows key on (name, city) | Dataful for most categories; **first-party pages for Engineering, Medical, University, College, Law, Management** (adds `rank_raw`, `rank_band`, `record_source`) |
+| `nirf_fact_rankings`  | 10,781  | (institute, year, category); band rows key on (name, city) | Dataful for most categories; **first-party pages for Engineering, Medical, University, College, Law, Management** (adds `rank_raw`, `rank_band`, `record_source`) |
 | `nirf_fact_master`    | 90,707  | (institute, year, category, type, academic_year, metric) | `raw/nirf_master.parquet`, deduped |
 | `nirf_fact_strength`  | 186,012 | (institute, year, category, programme, metric) | `raw/nirf_strength.parquet`, deduped |
 | `nirf_fact_aggregate` | 31,717  | (institute, year, category, academic_year, type) | **derived** — pivot of clean master + ranked rankings rows |
@@ -51,7 +51,7 @@ objects and the BQ tables are byte-identical.
 | `nirf_fact_dcs_intake`      | 32,391 | (edition, discipline, institute, program level, AY) | DCS PDFs (sanctioned intake), `superseded` flag |
 | `nirf_fact_dcs_strength`    | 9,960  | (edition, discipline, institute, program level) | DCS PDFs (actual strength + demographics) |
 | `nirf_fact_dcs_institution` | 4,225  | (edition, discipline, institute) | DCS PDFs (PhD pursuing, faculty count) |
-| `nirf_dim_participants`     | 39,638 | (year, discipline, name, city) | "ALL participants" pages (Engineering, Medical, College, Law, Management) — names only, NIRF publishes no ids for them |
+| `nirf_dim_participants`     | 38,089 | (year, discipline, name, city) | "ALL participants" pages (Engineering, Medical, College, Law, Management) — names only, NIRF publishes no ids for them |
 
 Every table's grain is unique — `build_clean.py` enforces it and fails if not.
 Schemas: [`schemas/*.yaml`](schemas/).
@@ -147,9 +147,13 @@ B-schools). Each list is one entry in
   bands 51–75 + 76–100 (2017–18), 76–100 (2019–21), 101–125 (2022–25;
   NIRF's 2022 page says "102-125" and we keep it verbatim). Band pages carry their band in the page
   text ("Rank-band: 76-100"), so `BANDS["Management"] = "from_page"` reads it
-  there instead of from the URL suffix. **NIRF serves the 2017 band pages at
-  the 2016 URLs**; `parse_pages` skips any page whose "India Rankings YYYY"
-  differs from its filename year. 1,050 ranking rows replace 776 Dataful
+  there instead of from the URL suffix.
+- **NIRF serves the 2017 band and ALL pages at the 2016 URLs** (Engineering,
+  University, Management; the 2016 edition published no bands).
+  `parse_pages` skips any page whose "India Rankings YYYY" differs from its
+  filename year. Until 2026-12-10 this leaked into BQ as 100 Engineering +
+  100 University 2016 band rows and a 2016 Engineering participants list
+  (1,007 names) that were exact copies of 2017. 1,050 ranking rows replace 776 Dataful
   rows; 626 PDFs from 126 institutes give 1,944 placement rows (PG-2Y MBA/PGDM
   1,878, PG-Integrated 66 — e.g. IIM Ahmedabad PG-2Y median ₹31 lakh).
 - **Re-parsing PDFs loses website rows if the website copies are not all
