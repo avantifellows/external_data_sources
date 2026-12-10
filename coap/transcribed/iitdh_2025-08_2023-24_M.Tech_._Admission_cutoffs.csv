@@ -1,0 +1,14 @@
+source_file,source_page,year,department,program_name,program_code,specialisation,applicant_pool,gate_paper,stage,round,category_raw,min_score,max_score,score_type,value_label,note
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Electrical Engineering,,,,,application,,GEN/ EWS,350,,gate_score,Cut off score for application,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Electrical Engineering,,,,,application,,OBC,315,,gate_score,Cut off score for application,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Electrical Engineering,,,,,application,,SC/ST/PwD,233,,gate_score,Cut off score for application,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Electrical Engineering,,,,,offer,,Gen,380,,gate_score,Admission cut-off,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Electrical Engineering,,,,,offer,,EWS,471,,gate_score,Admission cut-off,EWS admission cut-off printed higher than GEN
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Electrical Engineering,,,,,offer,,OBC - NCL,325,,gate_score,Admission cut-off,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Electrical Engineering,,,,,offer,,SC,293,,gate_score,Admission cut-off,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Mechanical Engineering,,,,,application,,GEN/ EWS,350,,gate_score,Cut off score for application,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Mechanical Engineering,,,,,application,,OBC,315,,gate_score,Cut off score for application,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Mechanical Engineering,,,,,application,,SC/ST/PwD,233,,gate_score,Cut off score for application,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Mechanical Engineering,,,,,offer,,Gen,366,,gate_score,Admission cut-off,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Mechanical Engineering,,,,,offer,,OBC - NCL,330,,gate_score,Admission cut-off,
+iitdh_2025-08_2023-24_M.Tech_._Admission_cutoffs.pdf,1,2023,,M.Tech in Mechanical Engineering,,,,,offer,,SC,338,,gate_score,Admission cut-off,

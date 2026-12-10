@@ -1,0 +1,5 @@
+# Raw cut-off documents (PDF/HTML/XLSM) — staged to GCS, never git.
+raw/
+clean/
+.venv/
+__pycache__/
