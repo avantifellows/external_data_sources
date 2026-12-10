@@ -116,7 +116,7 @@ B-schools). Each list is one entry in
 `DISCIPLINES`. What the build established:
 
 - **Rankings**: `Rankings/<year>/<Category>Ranking.html` parsed for Engineering
-  2016–2025 and Medical 2018–2025, plus the rank-band pages (101–150/151–200
+  2017–2025 (2016: see below) and Medical 2018–2025, plus the rank-band pages (101–150/151–200
   from 2020, 201–300 from 2024; Medical 51–100). Scores agree with Dataful on
   1,645/1,645 joined rows; the only rank diffs are 2018's official `21A`/`26A`
   insertions, which Dataful silently renumbered (we keep NIRF's notation in
