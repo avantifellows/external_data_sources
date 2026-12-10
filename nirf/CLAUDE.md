@@ -14,11 +14,11 @@ across 9 disciplines, 2016 → 2025. Upstream publishes annually at
 
 Two provenances coexist here (see README → Data provenance):
 
-- **First-party (Engineering, Medical, University, College, Law)**: `fetch_dcs.py` downloads NIRF's own
+- **First-party (Engineering, Medical, University, College, Law, Management)**: `fetch_dcs.py` downloads NIRF's own
   ranking/band pages and per-institute DCS PDFs (2019–2025 editions);
   `parse_dcs.py` turns them into `extracted/*.csv`. These feed the five
   `nirf_*dcs*`/`nirf_dim_participants` tables AND replace the Dataful rows
-  inside `nirf_fact_rankings` for those five categories
+  inside `nirf_fact_rankings` for those six categories
   (`record_source = 'nirfindia.org'`).
 - **Dataful vintage (everything else)**: `raw/*.parquet` is Dataful.in's
   scrape of NIRF's PDFs, further transformed by a `build_data.py` that no

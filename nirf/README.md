@@ -6,7 +6,7 @@ Rankings, admissions/placements, and student-strength data for ~7,500
 institutes across 9 disciplines, 2016–2025 — plus a **first-party pipeline**
 (Aug–Sep 2026) that fetches NIRF's own ranking pages and per-institute
 "Data Submitted by Institution" (DCS) PDFs for **Engineering, Medical,
-University, College and Law**, 2019–2025 editions. For those five lists the
+University, College, Law and Management**, 2019–2025 editions. For those six lists the
 rankings rows and the `nirf_fact_dcs_*` tables come straight from
 nirfindia.org; every other category still carries the Dataful vintage.
 
@@ -43,15 +43,15 @@ objects and the BQ tables are byte-identical.
 
 | Table | Rows | Grain | Built from |
 |---|---:|---|---|
-| `nirf_fact_rankings`  | 10,707  | (institute, year, category); band rows key on (name, city) | Dataful for most categories; **first-party pages for Engineering, Medical, University, College, Law** (adds `rank_raw`, `rank_band`, `record_source`) |
+| `nirf_fact_rankings`  | 10,981  | (institute, year, category); band rows key on (name, city) | Dataful for most categories; **first-party pages for Engineering, Medical, University, College, Law, Management** (adds `rank_raw`, `rank_band`, `record_source`) |
 | `nirf_fact_master`    | 90,707  | (institute, year, category, type, academic_year, metric) | `raw/nirf_master.parquet`, deduped |
 | `nirf_fact_strength`  | 186,012 | (institute, year, category, programme, metric) | `raw/nirf_strength.parquet`, deduped |
 | `nirf_fact_aggregate` | 31,717  | (institute, year, category, academic_year, type) | **derived** — pivot of clean master + ranked rankings rows |
-| `nirf_fact_dcs_placements`  | 29,505 | (edition, discipline, institute, program level, graduating AY) | DCS PDFs; `superseded` marks older-edition restatements |
-| `nirf_fact_dcs_intake`      | 31,029 | (edition, discipline, institute, program level, AY) | DCS PDFs (sanctioned intake), `superseded` flag |
-| `nirf_fact_dcs_strength`    | 9,334  | (edition, discipline, institute, program level) | DCS PDFs (actual strength + demographics) |
-| `nirf_fact_dcs_institution` | 3,599  | (edition, discipline, institute) | DCS PDFs (PhD pursuing, faculty count) |
-| `nirf_dim_participants`     | 32,811 | (year, discipline, name, city) | "ALL participants" pages (Engineering, Medical, College) — names only, NIRF publishes no ids for them |
+| `nirf_fact_dcs_placements`  | 31,449 | (edition, discipline, institute, program level, graduating AY) | DCS PDFs; `superseded` marks older-edition restatements |
+| `nirf_fact_dcs_intake`      | 32,391 | (edition, discipline, institute, program level, AY) | DCS PDFs (sanctioned intake), `superseded` flag |
+| `nirf_fact_dcs_strength`    | 9,960  | (edition, discipline, institute, program level) | DCS PDFs (actual strength + demographics) |
+| `nirf_fact_dcs_institution` | 4,225  | (edition, discipline, institute) | DCS PDFs (PhD pursuing, faculty count) |
+| `nirf_dim_participants`     | 39,638 | (year, discipline, name, city) | "ALL participants" pages (Engineering, Medical, College, Law, Management) — names only, NIRF publishes no ids for them |
 
 Every table's grain is unique — `build_clean.py` enforces it and fails if not.
 Schemas: [`schemas/*.yaml`](schemas/).
@@ -106,12 +106,13 @@ and identity, not correctness.
 Duplicate rows — which inflated every measure in `nirf_fact_aggregate` — **are
 fixed** by `build_clean.py`; see below.
 
-### The escape hatch — BUILT for Engineering, Medical, University, College, Law
+### The escape hatch — BUILT for Engineering, Medical, University, College, Law, Management
 
 `fetch_dcs.py` + `parse_dcs.py` implement the first-party pipeline for
 Engineering + Medical (Aug 2026), then University (Aug 2026) and College
 (Sep 2026, for DU and other degree colleges), then Law (Sep 2026, so the
-NLU cards get placements). Each list is one entry in
+NLU cards get placements), then Management (Dec 2026, for IIMs and
+B-schools). Each list is one entry in
 `DISCIPLINES`. What the build established:
 
 - **Rankings**: `Rankings/<year>/<Category>Ranking.html` parsed for Engineering
@@ -125,7 +126,8 @@ NLU cards get placements). Each list is one entry in
   rank-band and formerly-ranked institutes have live-but-unlinked PDFs (PEC,
   NIT Uttarakhand, NIT Sikkim 404 on every page yet serve 2025 PDFs). Discovery
   is probe-by-candidate-id: 4-byte range GETs (the CDN 404s on HEAD).
-  1,385 Engineering + 320 Medical + 714 University + 700 College + 205 Law PDFs, all
+  1,385 Engineering + 320 Medical + 714 University + 700 College + 205 Law
+  + 626 Management PDFs, all
   parsed with zero warnings.
 - **The CDN rate-limits**: hammer it and every URL starts 404ing for a few
   minutes — indistinguishable from "not on CDN". `fetch_dcs.py` probes a
@@ -141,6 +143,21 @@ NLU cards get placements). Each list is one entry in
   edition — an AISHE-code sweep over band and participant colleges found
   none, so band colleges have ranks but no DCS rows. Placements are mostly
   `UG-3Y` (BA/BSc/BCom).
+- **Management list** (ids `IR-M-…`; Dec 2026): pages 2016–2025; rank
+  bands 51–75 + 76–100 (2017–18), 76–100 (2019–21), 101–125 (2022–25;
+  NIRF's 2022 page says "102-125" and we keep it verbatim). Band pages carry their band in the page
+  text ("Rank-band: 76-100"), so `BANDS["Management"] = "from_page"` reads it
+  there instead of from the URL suffix. **NIRF serves the 2017 band pages at
+  the 2016 URLs**; `parse_pages` skips any page whose "India Rankings YYYY"
+  differs from its filename year. 1,050 ranking rows replace 776 Dataful
+  rows; 626 PDFs from 126 institutes give 1,944 placement rows (PG-2Y MBA/PGDM
+  1,878, PG-Integrated 66 — e.g. IIM Ahmedabad PG-2Y median ₹31 lakh).
+- **Re-parsing PDFs loses website rows if the website copies are not all
+  local.** `parse_dcs.py pdfs` rebuilds `extracted/*.csv` from whatever PDFs
+  are on disk; GCS `dcs_website_pdfs.zip` holds more than a fresh checkout's
+  `raw/website_pdfs`. Download and unzip it first, and never run
+  `upload_to_gcs.py --dcs-raw` with a partial local set — it overwrites the
+  zip.
 - **Tables split across a page break** lost their continuation until
   2026-09-24: the rows on the next page carry no header, and the parser
   dropped them as an unknown table. `parse_dcs.py` now joins them to the

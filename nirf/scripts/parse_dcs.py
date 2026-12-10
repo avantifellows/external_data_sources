@@ -59,7 +59,15 @@ BANDS = {
     "University": {"150": "101-150", "200": "151-200", "300": "201-300"},
     "College": {"150": "101-150", "200": "151-200", "300": "201-300"},
     "Law": {},
+    # Management's band pages change meaning by edition (…Ranking150.html is
+    # 51-75 in 2017, 76-100 in 2019, 101-125 in 2025), so its band is read
+    # from the page's own "Rank-band: …" line instead of the file name. NIRF
+    # also serves the 2017 band pages at the 2016 URLs: a page whose
+    # "India Rankings <year>" isn't the file's year is skipped.
+    "Management": "from_page",
 }
+BAND_RE = re.compile(r"Rank-band:\s*(\d+\s*-\s*\d+)")
+YEAR_RE = re.compile(r"India Rankings? (\d{4})")
 
 PROGRAM_RE = re.compile(r"(UG|PG)\s*\[\s*(\d+(?:\.\d+)?)\s*Years?\s*Program")
 
@@ -99,7 +107,15 @@ def parse_pages() -> None:
         for f in sorted(disc_dir.glob("*.html")):
             m = re.match(r"(\d{4})_[A-Za-z]+Ranking(\w*)\.html", f.name)
             year, suffix = int(m.group(1)), m.group(2)
-            soup = BeautifulSoup(f.read_text(errors="ignore"), "lxml")
+            text = f.read_text(errors="ignore")
+            soup = BeautifulSoup(text, "lxml")
+            page_band = None
+            if BANDS.get(disc) == "from_page" and suffix not in ("", "ALL"):
+                yr = YEAR_RE.search(text)
+                bm = BAND_RE.search(text)
+                if not bm or (yr and int(yr.group(1)) != year):
+                    continue
+                page_band = re.sub(r"\s+", "", bm.group(1))
             tbl = next((t for t in soup.find_all("table")
                         if not t.find_parent("table")), None)
             if tbl is None:
@@ -123,7 +139,8 @@ def parse_pages() -> None:
                                          clean_name(cells[1]), cells[2],
                                          cells[3], cells[4], cells[5], None])
                 else:
-                    band = BANDS.get(disc, {}).get(suffix)
+                    band = (page_band if BANDS.get(disc) == "from_page"
+                            else BANDS.get(disc, {}).get(suffix))
                     if band and len(cells) >= 3 and cells[-3]:
                         rankings.append([year, disc, None,
                                          clean_name(cells[-3]), cells[-2],
