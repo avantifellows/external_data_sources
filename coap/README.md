@@ -99,3 +99,5 @@ SM1 2021; IIT Madras CA1Y/CA1N 2024 (not in the 2026 brochure).
 
 ## PII
 No candidate-level data is stored. IIT Bhubaneswar's named 2025 lists were not downloaded.
+Open data (`open_data/publish.py`) carries only the 42 documents that were transcribed (zipped)
+and the clean table; index pages, brochures and the IIT Bhubaneswar list page stay private.
