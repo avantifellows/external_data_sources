@@ -1,0 +1,42 @@
+# gate_fact_qualifying_marks
+#
+# Source: each GATE year's organising institute — IIT Bombay 2021 ("Result
+# Summary", Google Drive file linked from the official homepage), IIT Kanpur
+# 2023 (Statistical Report; archive.org copy of the official URL), IISc 2024,
+# IIT Roorkee 2025, IIT Guwahati 2026 (Statistical and Performance Report +
+# HTML cut-off page). 2022 (IIT Kharagpur): no official per-paper document.
+#   raw:   gs://avantifellows-external-data/gate/raw/gate-qualifying/<year>/...
+#   clean: gs://avantifellows-external-data/gate/clean/gate_fact_qualifying_marks.parquet
+#   BQ:    avantifellows.external_data_sources.gate_fact_qualifying_marks
+#   Query docs: data-assistant docs/schemas/external/gate_fact_qualifying_marks.yaml
+
+description: GATE qualifying marks (of 100) per year x paper x category group, with the paper's registered / appeared / qualified, mean, SD, Mt and qualifying GATE scores; formula check per row.
+rows: 528
+grain: (year, paper_code, category)
+
+columns:
+  - {name: year, type: INTEGER, description: "GATE year (2021, 2023-2026)."}
+  - {name: organising_institute, type: STRING, description: "'IIT Bombay' (2021), 'IIT Kanpur' (2023), 'IISc Bangalore' (2024), 'IIT Roorkee' (2025), 'IIT Guwahati' (2026)."}
+  - {name: paper_code, type: STRING, description: "Canonical paper / sub-paper code ('CS', 'GG-1', 'XH-C5'). GOTCHA #5."}
+  - {name: parent_paper_code, type: STRING, description: "'GG' / 'XH' for their sub-papers, else = paper_code."}
+  - {name: paper_code_raw, type: STRING, description: "As printed ('CS*', 'GG (Geology)', 'GG-G1', 'GG1')."}
+  - {name: paper_name, type: STRING, description: "Canonical name ('Geology and Geophysics (Geology)')."}
+  - {name: category, type: STRING, description: "'GEN', 'OBC-NCL/EWS', 'SC/ST/PwD' - GATE's three qualifying groups."}
+  - {name: category_raw, type: STRING, description: "Column header as printed ('General', 'OBC-(NCL)/EWS', 'OBC/EWS', 'ST/SC/PwD')."}
+  - {name: qualifying_marks, type: FLOAT, description: "Pass mark out of 100 for this category group. GOTCHA #4."}
+  - {name: qualifying_score, type: INTEGER, description: "GATE score (of 1000) at the qualifying mark; NULL in 2021. GOTCHA #7."}
+  - {name: marks_type, type: STRING, description: "'actual' or 'normalised'. GOTCHA #6."}
+  - {name: registered, type: INTEGER, description: "Paper total (GOTCHA #1); NULL in 2021."}
+  - {name: appeared, type: INTEGER, description: "Paper total (GOTCHA #1)."}
+  - {name: qualified, type: INTEGER, description: "Paper total, all categories (GOTCHA #1); NULL in 2021."}
+  - {name: pct_qualified, type: FLOAT, description: "% of appeared who qualified. Printed in 2021, computed for 2023-2026 (GOTCHA #3)."}
+  - {name: mean_marks, type: FLOAT, description: "Paper mean marks (mu in the formula)."}
+  - {name: sd_marks, type: FLOAT, description: "Paper standard deviation (sigma)."}
+  - {name: mean_marks_top, type: FLOAT, description: "Mt: mean marks of the top 0.1% or top 10 candidates (used in the GATE score formula); NULL in 2021."}
+  - {name: rule_expected_marks, type: FLOAT, description: "The formula value for this row (GOTCHA #4)."}
+  - {name: rule_violation, type: STRING, description: "NULL, or why the printed mark is more than 0.1 off the formula."}
+  - {name: data_note, type: STRING, description: "NULL, or a source correction (GOTCHA #8)."}
+  - {name: source_url, type: STRING, description: "Official URL of the document read (report PDF; 2021 the Drive file)."}
+  - {name: cutoff_page_url, type: STRING, description: "Official HTML cut-off page, 2024-2026 (agrees with the PDF)."}
+  - {name: archive_url, type: STRING, description: "GOTCHA #9."}
+  - {name: source_kind, type: STRING, description: "'official', 'wayback', 'official_off_domain'. GOTCHA #9."}

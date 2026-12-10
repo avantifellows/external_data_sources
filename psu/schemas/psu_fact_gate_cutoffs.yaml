@@ -1,0 +1,46 @@
+# psu_fact_gate_cutoffs
+#
+# Source: official recruitment notices of Indian public-sector undertakings (PSUs) that hire
+# engineers / officers on GATE marks or score: POWERGRID, NHPC, ONGC, BHEL. One PDF notice per
+# post or drive, read from the company's own website (powergrid.in, nhpcindia.com, ongcindia.com,
+# careers.bhel.in). Hand-transcribed (scripts/transcribe_notices.py), then re-checked by
+# build_clean.py against pdftotext of every page.
+#   raw:         gs://avantifellows-external-data/psu/raw/<notice>.pdf   (private: some list names / IDs)
+#   transcribed: gs://avantifellows-external-data/psu/transcribed/psu_gate_cutoffs.csv
+#   clean:       gs://avantifellows-external-data/psu/clean/psu_fact_gate_cutoffs.parquet
+#   BQ:          avantifellows.external_data_sources.psu_fact_gate_cutoffs
+
+description: >-
+  PSU recruitment-through-GATE cut-offs: the GATE mark (or score) of the last candidate called for
+  group discussion / interview, or of the last provisionally selected candidate, per company x
+  recruitment drive x post x category. These are recruitment thresholds set by each PSU, not GATE
+  qualifying marks.
+rows: 379
+grain: (company, advt_no, recruitment_year, gate_year, post, round, stage, cutoff_type, category_raw)
+
+columns:
+  - {name: company, type: STRING, mode: REQUIRED, description: "'POWERGRID', 'NHPC', 'ONGC', 'BHEL'."}
+  - {name: company_name, type: STRING, mode: REQUIRED, description: Full company name.}
+  - {name: advt_no, type: STRING, mode: NULLABLE, description: "Advertisement number as printed ('CC/07/2024', 'NH/Rectt/02/2022', '3/2021(R&P)'). NULL when the notice does not print one."}
+  - {name: notice_ref, type: STRING, mode: NULLABLE, description: Notice reference number as printed.}
+  - {name: notice_date, type: DATE, mode: NULLABLE, description: Date printed on the notice.}
+  - {name: recruitment_year, type: INTEGER, mode: REQUIRED, description: "Year of the recruitment drive as the company names it (POWERGRID 'Engineer Trainee-2025'; NHPC/ONGC advertisement year; BHEL 'ET Recruitment - 2016')."}
+  - {name: gate_year, type: INTEGER, mode: NULLABLE, description: "GATE exam year whose marks were used. NULL for NHPC's 2026 drive (best of GATE 2024 / 2025)."}
+  - {name: post, type: STRING, mode: REQUIRED, description: "Post as printed ('Engineer Trainee (Electrical)', 'AEE (Production) - Mechanical', 'Trainee Engineer (Civil)')."}
+  - {name: discipline, type: STRING, mode: NULLABLE, description: "Engineering discipline when the post names it (Electrical, Civil, Mechanical, Petroleum …). NULL for posts like Geologist, Chemist, MM Officer."}
+  - {name: gate_paper, type: STRING, mode: NULLABLE, description: "GATE paper code when the notice prints it (POWERGRID only: EE, CE, EC, CS)."}
+  - {name: round, type: STRING, mode: NULLABLE, description: "Phase / round as printed ('2nd Round', '2nd Phase', '3rd Phase / Second Reserve Panel', 'Additional list'); NULL for a single list."}
+  - {name: stage, type: STRING, mode: REQUIRED, description: "'shortlist_interview' = cut-off to be called for DV / GD / interview; 'final_selection' = mark of the last provisionally selected candidate."}
+  - {name: category, type: STRING, mode: REQUIRED, description: "GEN (UR), EWS, OBC-NCL, SC, ST, PwBD."}
+  - {name: category_raw, type: STRING, mode: REQUIRED, description: "Category exactly as printed ('UR', 'OBC (NCL)', 'PwBD-LD#', 'PWD (OH)', 'PwBD - Category B')."}
+  - {name: pwd, type: BOOLEAN, mode: REQUIRED, description: TRUE for persons-with-benchmark-disability rows.}
+  - {name: pwd_type, type: STRING, mode: NULLABLE, description: "PwD sub-type as printed, tidied: LD, HI, I/c, ID, SLD, OH, HH, VH, 'Category A'…'Category D/E'."}
+  - {name: cutoff_value, type: FLOAT, mode: REQUIRED, description: The cut-off as printed.}
+  - {name: cutoff_type, type: STRING, mode: REQUIRED, description: "'gate_marks' = GATE marks out of 100 (normalised marks for multi-session papers); 'gate_score' = GATE score out of 1000 (ONGC); 'composite_marks' = final-selection marks out of 100 mixing GATE with GD / interview (BHEL 2016 final, NHPC 2026)."}
+  - {name: cutoff_basis_raw, type: STRING, mode: REQUIRED, description: The table heading on the notice, verbatim.}
+  - {name: note, type: STRING, mode: NULLABLE, description: Caveats for the row (negative GATE score as printed; special recruitment drive; advt not printed).}
+  - {name: source_file, type: STRING, mode: REQUIRED, description: Raw file name under gs://avantifellows-external-data/psu/raw/.}
+  - {name: source_page, type: INTEGER, mode: REQUIRED, description: 1-based PDF page holding the value.}
+  - {name: source_url, type: STRING, mode: REQUIRED, description: Official URL of the notice.}
+  - {name: archive_url, type: STRING, mode: NULLABLE, description: "Wayback copy, when one was used (none so far: every PSU notice was fetched from the company's site)."}
+  - {name: source_kind, type: STRING, mode: REQUIRED, description: "'official' (fetched from the company's own domain)."}

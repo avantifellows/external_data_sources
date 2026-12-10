@@ -70,7 +70,7 @@ WEBSITE_MANIFEST = ROOT / "institute_website_pdfs.csv"
 # these come from nirfindia.org pages (extracted/nirf_rankings_official.csv);
 # every other category still carries the Dataful vintage. See build_clean.py.
 FIRST_PARTY_CATEGORIES = ("Engineering", "Medical", "University", "College",
-                          "Law")
+                          "Law", "Management")
 
 # ─── GCS ────────────────────────────────────────────────────────────────────
 GCS_BUCKET = "avantifellows-external-data"

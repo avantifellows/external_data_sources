@@ -1,0 +1,44 @@
+# coap_fact_cutoffs
+#
+# Source: each IIT's / IISc's own M.Tech (and a few M.Des / M.Arch / MURP / M.A.) GATE
+# cut-off document — there is no central COAP dataset; COAP is only the offer-acceptance
+# portal. Documents fetched from the institutes' own domains, or from the Wayback Machine's
+# capture of the official URL when the host was unreachable (source_kind
+# 'official_via_archive'). One CSV per document in transcribed/, verified value-by-value
+# against pdftotext / HTML text / XLSM cells by scripts/verify.py.
+#   raw:         gs://avantifellows-external-data/coap/raw/<file>
+#   transcribed: gs://avantifellows-external-data/coap/transcribed/<stem>.csv
+#   clean:       gs://avantifellows-external-data/coap/clean/coap_fact_cutoffs.parquet
+#   BQ:          avantifellows.external_data_sources.coap_fact_cutoffs
+
+description: >-
+  IIT / IISc M.Tech admission GATE cut-offs, one row per printed value (or low/high pair):
+  institute x year x stage x round x programme x applicant pool x GATE paper x category.
+rows: see README (coverage table)
+grain: (institute_code, year, stage, round, department, program_name, program_code, specialisation, applicant_pool, gate_paper, category_raw, value_label)
+
+columns:
+  - {name: institute_code, type: STRING, mode: REQUIRED, description: "'iisc', 'iitb', 'iitkgp', 'iitm', 'iith' … (file prefix)."}
+  - {name: institute_name, type: STRING, mode: REQUIRED, description: Full institute name.}
+  - {name: year, type: INTEGER, mode: REQUIRED, description: "Admission (COAP) year: '2025-26' -> 2025."}
+  - {name: department, type: STRING, mode: NULLABLE, description: Department / school as printed (or from the institute's brochure where the cut-off prints codes only).}
+  - {name: program_name, type: STRING, mode: REQUIRED, description: "Programme / discipline as printed; for code-only documents, the name from the institute's own brochure, else the code."}
+  - {name: program_code, type: STRING, mode: NULLABLE, description: "Programme code as printed (IITM 'AE1Y', IIT KGP 'AG1', IITG 'M0101', BHU 'CE-HWR')."}
+  - {name: specialisation, type: STRING, mode: NULLABLE, description: Specialisation / stream when printed separately.}
+  - {name: applicant_pool, type: STRING, mode: NULLABLE, description: "Sub-pool beyond category: IITM qualifying-degree disciplines; IIT KGP 'Major'/'Minor'; IITR 'Main GATE disciplines' / 'Other GATE disciplines' / 'No restriction in GATE discipline'; IIT Dharwad 'ME Category' / 'Non-ME Category'."}
+  - {name: gate_paper, type: STRING, mode: NULLABLE, description: "GATE paper(s) as printed ('CS', 'EE,EC,IN', 'XE-D'). IISc: the paper row under each department."}
+  - {name: stage, type: STRING, mode: REQUIRED, description: "'application' (minimum to apply/be considered), 'shortlist' (cut-off for test/interview call — IISc 'Cut Off Report'), 'offer' (scores of candidates offered seats through COAP; most rows), 'final_admit' (last candidate actually admitted)."}
+  - {name: round, type: STRING, mode: NULLABLE, description: "As printed ('Round 1', 'ROUND 1', 'Round-1', 'Additional Round', 'COAP R1- R5', 'Main Round', 'Spot Round'); NULL when the document is not round-wise."}
+  - {name: category, type: STRING, mode: REQUIRED, description: "GEN, EWS, OBC-NCL, SC, ST; GEN/OBC (IITK ChE combined column), GEN/EWS and SC/ST/PwD (combined application thresholds), KM and WQ (IISc columns, undefined in the source), ANY (a PwD column with no parent category)."}
+  - {name: category_raw, type: STRING, mode: REQUIRED, description: "Column header as printed ('GN', 'OBC(NCL)-PWD', 'UR (PwD)', 'DAP SC', 'GEN (Non-PwD)')."}
+  - {name: pwd, type: BOOLEAN, mode: NULLABLE, description: "TRUE for PwD / PH / DAP columns; NULL for the mixed 'SC/ST/PwD' threshold."}
+  - {name: min_gate_score, type: FLOAT, mode: REQUIRED, description: "Lower / single value: Low, Min, Closing, Lowest, Cut off, Last offered / admitted."}
+  - {name: max_gate_score, type: FLOAT, mode: NULLABLE, description: "High / Max / Opening when printed."}
+  - {name: score_type, type: STRING, mode: REQUIRED, description: "'gate_score' (out of 1000) or 'normalised_gate_marks' (out of 100, IIT Roorkee)."}
+  - {name: value_label, type: STRING, mode: REQUIRED, description: "The document's own words for the value ('Operated GATE score (Low/High)', 'Lowest GS', 'M.Tech (HTTA) GATE Cut off Score')."}
+  - {name: note, type: STRING, mode: NULLABLE, description: "Caveats: composite-score admissions (IITGN, Jammu, Bhilai DS&AI), seat-cap footnotes (IITM '*'), min > max as printed, names taken from a brochure."}
+  - {name: source_file, type: STRING, mode: REQUIRED, description: Raw file name under gs://avantifellows-external-data/coap/raw/.}
+  - {name: source_page, type: STRING, mode: REQUIRED, description: "1-based PDF page; '1' for HTML; sheet name for the IIT Delhi workbook."}
+  - {name: source_url, type: STRING, mode: REQUIRED, description: Official URL of the document.}
+  - {name: archive_url, type: STRING, mode: NULLABLE, description: Wayback capture used when the official host was unreachable.}
+  - {name: source_kind, type: STRING, mode: REQUIRED, description: "'official' or 'official_via_archive'."}
