@@ -1,0 +1,6 @@
+# coap pipeline dependencies (pdftotext from poppler must be on PATH for verify.py).
+pandas>=2.0
+pyarrow>=14.0
+openpyxl>=3.1
+google-cloud-storage>=2.10
+google-cloud-bigquery>=3.11
