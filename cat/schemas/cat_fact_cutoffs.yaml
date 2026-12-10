@@ -1,0 +1,55 @@
+# cat_fact_cutoffs
+#
+# Source: each IIM's own admission-policy / shortlisting-criteria document (PDF or
+# web page) and the joint CAP / JAP cut-off notices, archived from official URLs or
+# Wayback captures of them. Hand-transcribed (data/cutoffs_transcribed.csv, file +
+# page per row), independently re-extracted (data/verification_second_pass.csv).
+#   raw:       gs://avantifellows-external-data/cat/raw/<iim-folder>/<file>
+#   extracted: gs://avantifellows-external-data/cat/extracted/{cutoffs_transcribed,verification_second_pass}.csv
+#   clean:     gs://avantifellows-external-data/cat/clean/cat_fact_cutoffs.{parquet,csv}
+#   BQ:        avantifellows.external_data_sources.cat_fact_cutoffs
+
+description: >
+  Minimum CAT percentiles (sectional VARC/DILR/QA and overall) an IIM requires to
+  consider a candidate for its PI shortlist, per admission cycle x IIM (or joint
+  CAP/JAP table) x process x programme x stage x category x PwD x gender pool.
+  Eligibility minimums, NOT closing percentiles of admitted students.
+rows: 758
+grain: (admission_cycle, institute_code, process, programme, stage, category, pwd, gender_pool, sub_pool)
+
+columns:
+  - {name: admission_cycle, type: STRING, mode: REQUIRED, description: "Batch, e.g. '2026-28'. 2023-25 .. 2027-29."}
+  - {name: cat_year, type: INTEGER, mode: REQUIRED, description: "Year the CAT was taken (2025 for 2026-28)."}
+  - {name: institute_code, type: STRING, mode: REQUIRED, description: "'iima', 'iimb', ... ; 'cap' / 'jap' for the joint tables."}
+  - {name: institute_name, type: STRING, mode: REQUIRED, description: "'IIM Ahmedabad' style; 'CAP (Common Admission Process, joint)' / 'JAP (...)'."}
+  - {name: process, type: STRING, mode: REQUIRED, description: "Admission route the table governs: 'own' (IIM's independent process), 'CAP', 'JAP', 'SAP' (an IIM's supplementary / supernumerary process)."}
+  - {name: joint_process, type: STRING, mode: NULLABLE, description: "'CAP 2025', 'JAP 2026' ... when the institute (or joint row) belongs to one that cycle."}
+  - {name: joint_members, type: STRING, mode: NULLABLE, description: "Joint rows only: comma list of member institute_codes."}
+  - {name: programme, type: STRING, mode: REQUIRED, description: "'MBA' (flagship; PGP/PGPM at some IIMs) — plus 'MBA-ABM', 'MBA-SM' for IIM Lucknow."}
+  - {name: programme_raw, type: STRING, mode: REQUIRED, description: "Programme name as the document gives it."}
+  - {name: stage, type: STRING, mode: REQUIRED, description: "'first_screen' (minimum to enter the pool; PI calls then go by a composite score) or 'pi_shortlist' (the published PI-call / EOI cut-off itself)."}
+  - {name: stage_raw, type: STRING, mode: REQUIRED, description: "The document's own wording for the stage."}
+  - {name: category, type: STRING, mode: REQUIRED, description: "GEN, EWS, NC-OBC, SC, ST, PwD."}
+  - {name: category_raw, type: STRING, mode: REQUIRED, description: "Row label as printed (merged rows such as 'OBC-NCL/EWS' expand to one row per category)."}
+  - {name: pwd, type: BOOLEAN, mode: REQUIRED, description: "TRUE for PwD rows ('PwD' category, or caste-wise PwD rows/columns such as 'DAP-General')."}
+  - {name: gender_pool, type: STRING, mode: REQUIRED, description: "'all', 'male', 'female', 'transgender', 'female_transgender'."}
+  - {name: sub_pool, type: STRING, mode: NULLABLE, description: "NULL, 'supernumerary_girls', 'work_experience_1yr'."}
+  - {name: varc_min_pct, type: FLOAT, mode: NULLABLE, description: "Minimum VARC percentile; NULL = no sectional floor."}
+  - {name: dilr_min_pct, type: FLOAT, mode: NULLABLE, description: "Minimum DILR percentile."}
+  - {name: qa_min_pct, type: FLOAT, mode: NULLABLE, description: "Minimum QA percentile."}
+  - {name: overall_min_pct, type: FLOAT, mode: NULLABLE, description: "Minimum overall (total) percentile; NULL = none (IIM Shillong)."}
+  - {name: class10_min_pct, type: FLOAT, mode: NULLABLE, description: "Class 10 % floor printed in the same table (IIM Kozhikode, IIM Raipur 2025-27, JAP 2026 registration)."}
+  - {name: class12_min_pct, type: FLOAT, mode: NULLABLE, description: "Class 12 % floor, same sources."}
+  - {name: graduation_min_pct, type: FLOAT, mode: NULLABLE, description: "Graduation % floor where the criteria state one (IIM Kozhikode, IIM Raipur 2025-27, JAP 2026)."}
+  - {name: other_criteria, type: STRING, mode: NULLABLE, description: "Other screens from the same section (positive score in every section, IIMA's Class 10/12 and bachelor's screens, SAP work-ex rule)."}
+  - {name: notes, type: STRING, mode: NULLABLE, description: "Transcriber's notes: column-order quirks, stale tables avoided, header ambiguities."}
+  - {name: source_file, type: STRING, mode: REQUIRED, description: "Archived file, relative to gs://avantifellows-external-data/cat/raw/."}
+  - {name: source_page, type: STRING, mode: NULLABLE, description: "PDF physical page ('2-3' when the table spans pages); NULL for HTML."}
+  - {name: source_table, type: STRING, mode: REQUIRED, description: "Table caption / heading in the source."}
+  - {name: source_url, type: STRING, mode: REQUIRED, description: "Official URL (the IIM's own, or the Google Drive file an IIM page links)."}
+  - {name: archive_url, type: STRING, mode: NULLABLE, description: "Wayback snapshot that was archived, when source_kind = 'wayback'."}
+  - {name: source_kind, type: STRING, mode: REQUIRED, description: "'official', 'wayback' (capture of an official URL), 'official_offdomain' (IIM Jammu's Drive notices)."}
+  - {name: source_sha256, type: STRING, mode: REQUIRED, description: "sha256 of the archived file."}
+  - {name: source_note, type: STRING, mode: NULLABLE, description: "Where an off-domain file is linked from."}
+  - {name: verified, type: BOOLEAN, mode: REQUIRED, description: "TRUE when the independent second pass agrees (or a reviewed difference is explained in verification_note)."}
+  - {name: verification_note, type: STRING, mode: NULLABLE, description: "Second-pass result, reviewer comments, automatic text-check result."}

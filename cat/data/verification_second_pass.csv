@@ -1,0 +1,730 @@
+source_file,source_page,source_table,programme_raw,programme,category_raw,varc_min_pct,dilr_min_pct,qa_min_pct,overall_min_pct,class10_min_pct,class12_min_pct,graduation_min_pct,comment
+iim-ahmedabad/2027-29_admission-procedure-pgp_v1109.pdf,4,Table 4: Minimum Cut-offs of CAT-2026 Percentile,PGP (MBA),MBA,"General, EWS",85,85,85,95,,,,"Single ""Sectionwise percentile (PVARC, PDILR, PQA)"" applied to all three sections"
+iim-ahmedabad/2027-29_admission-procedure-pgp_v1109.pdf,4,Table 4: Minimum Cut-offs of CAT-2026 Percentile,PGP (MBA),MBA,NC-OBC,80,80,80,90,,,,"Single ""Sectionwise percentile (PVARC, PDILR, PQA)"" applied to all three sections"
+iim-ahmedabad/2027-29_admission-procedure-pgp_v1109.pdf,4,Table 4: Minimum Cut-offs of CAT-2026 Percentile,PGP (MBA),MBA,SC,75,75,75,85,,,,"Single ""Sectionwise percentile (PVARC, PDILR, PQA)"" applied to all three sections"
+iim-ahmedabad/2027-29_admission-procedure-pgp_v1109.pdf,4,Table 4: Minimum Cut-offs of CAT-2026 Percentile,PGP (MBA),MBA,ST,65,65,65,75,,,,"Single ""Sectionwise percentile (PVARC, PDILR, PQA)"" applied to all three sections"
+iim-ahmedabad/2027-29_admission-procedure-pgp_v1109.pdf,4,Table 4: Minimum Cut-offs of CAT-2026 Percentile,PGP (MBA),MBA,"General, EWS (PwD columns)",75,75,75,85,,,,PwD columns; single sectionwise percentile applied to all three sections
+iim-ahmedabad/2027-29_admission-procedure-pgp_v1109.pdf,4,Table 4: Minimum Cut-offs of CAT-2026 Percentile,PGP (MBA),MBA,NC-OBC (PwD columns),70,70,70,80,,,,PwD columns; single sectionwise percentile applied to all three sections
+iim-ahmedabad/2027-29_admission-procedure-pgp_v1109.pdf,4,Table 4: Minimum Cut-offs of CAT-2026 Percentile,PGP (MBA),MBA,SC (PwD columns),65,65,65,75,,,,PwD columns; single sectionwise percentile applied to all three sections
+iim-ahmedabad/2027-29_admission-procedure-pgp_v1109.pdf,4,Table 4: Minimum Cut-offs of CAT-2026 Percentile,PGP (MBA),MBA,ST (PwD columns),55,55,55,65,,,,PwD columns; single sectionwise percentile applied to all three sections
+iim-calcutta/2027-29_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,OPEN,80,80,75,85,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2027-29_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,EWS,70,65,65,75,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2027-29_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,NC-OBC,70,65,65,75,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2027-29_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,SC,65,60,60,70,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2027-29_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,ST,55,55,55,65,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2027-29_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,PwD,45,45,45,55,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,General,85,85,85,90,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,General,80,80,80,85,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,General,80,80,80,85,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,EWS,77,77,77,82,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,EWS,72,72,72,77,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,EWS,72,72,72,77,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,NC-OBC,77,77,77,82,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,NC-OBC,72,72,72,77,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,NC-OBC,72,72,72,77,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,SC,55,55,55,65,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,SC,55,55,55,65,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,SC,55,55,55,60,,,,"MBA-SM column group (VARC, DILR, QA, Total) ; note MBA-SM SC Total is 60 vs 65 for MBA-ABM, as printed"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,ST,50,50,50,60,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,ST,50,50,50,55,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,ST,50,50,50,55,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,PwD,50,50,50,60,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,PwD,50,50,50,55,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2027-29_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,PwD,50,50,50,55,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-kozhikode/2027-29_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,GEN,75,75,75,85,60,60,60,"Single ""Sectional Percentile"" column applied to all three; graduation 60 from text above Table 1 (point 1: at least 60% aggregate in Graduation; not category-specific; point 2 allows CA/CMA/CS with 50% instead)"
+iim-kozhikode/2027-29_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,OBC-NCL/EWS,65,65,65,75,60,60,60,"Single ""Sectional Percentile"" column applied to all three; graduation 60 from text above Table 1 (point 1: at least 60% aggregate in Graduation; not category-specific; point 2 allows CA/CMA/CS with 50% instead)"
+iim-kozhikode/2027-29_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,SC,55,55,55,65,55,55,60,"Single ""Sectional Percentile"" column applied to all three; graduation 60 from text above Table 1 (point 1: at least 60% aggregate in Graduation; not category-specific; point 2 allows CA/CMA/CS with 50% instead)"
+iim-kozhikode/2027-29_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,ST/PwD,45,45,45,55,55,55,60,"Single ""Sectional Percentile"" column applied to all three; graduation 60 from text above Table 1 (point 1: at least 60% aggregate in Graduation; not category-specific; point 2 allows CA/CMA/CS with 50% instead)"
+iim-indore/2027-29_admissions-procedure-pgp.pdf,3,Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,General,80,80,80,90,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2027-29_admissions-procedure-pgp.pdf,3,Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,EWS,80,80,80,90,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2027-29_admissions-procedure-pgp.pdf,3,Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,NC-OBC,70,70,70,80,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2027-29_admissions-procedure-pgp.pdf,3,Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,SC,55,55,55,60,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2027-29_admissions-procedure-pgp.pdf,3,Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,ST,40,40,40,45,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2027-29_admissions-procedure-pgp.pdf,3,Table 1: CAT 2026 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,PwD,40,40,40,45,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-amritsar/2027-29_mba-admission-policy_page.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2027-2029,MBA,MBA,General,80,75,80,90,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2027-29_mba-admission-policy_page.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2027-2029,MBA,MBA,EWS,77,75,80,90,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2027-29_mba-admission-policy_page.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2027-2029,MBA,MBA,Non Creamy Other Backward Classes (NC-OBC),65,60,65,80,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2027-29_mba-admission-policy_page.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2027-2029,MBA,MBA,Scheduled Castes (SC),52,50,55,55,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2027-29_mba-admission-policy_page.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2027-2029,MBA,MBA,Scheduled Tribes (ST),37,35,40,40,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2027-29_mba-admission-policy_page.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2027-2029,MBA,MBA,Persons with Disabilities (PwD),37,35,40,40,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,"General, EWS",85,85,85,95,,,,"Single ""Sectionwise percentile (PVARC, PDILR, PQA)"" applied to all three sections; table header says ""percentile rank"""
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,NC-OBC,80,80,80,90,,,,"Single ""Sectionwise percentile (PVARC, PDILR, PQA)"" applied to all three sections; table header says ""percentile rank"""
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,SC,75,75,75,85,,,,"Single ""Sectionwise percentile (PVARC, PDILR, PQA)"" applied to all three sections; table header says ""percentile rank"""
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,ST,65,65,65,75,,,,"Single ""Sectionwise percentile (PVARC, PDILR, PQA)"" applied to all three sections; table header says ""percentile rank"""
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,"General, EWS (PwD columns)",75,75,75,85,,,,"PwD columns; single sectionwise percentile applied to all three sections; table header says ""percentile rank"""
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,NC-OBC (PwD columns),70,70,70,80,,,,"PwD columns; single sectionwise percentile applied to all three sections; table header says ""percentile rank"""
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,SC (PwD columns),65,65,65,75,,,,"PwD columns; single sectionwise percentile applied to all three sections; table header says ""percentile rank"""
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,ST (PwD columns),55,55,55,65,,,,"PwD columns; single sectionwise percentile applied to all three sections; table header says ""percentile rank"""
+iim-ahmedabad/2026-28_shortlisting-criteria-pgp_jan09-2026.pdf,1,Table 1: Minimum Cut-offs of CAT-2025 Percentile Ranks,PGP (MBA),MBA,Transgender candidates in the General Category (note: same as NC-OBC),80,80,80,90,,,,"Note below table: Transgender candidates in General category get NC-OBC cut-offs; used NC-OBC non-PwD row (overall 90, sectionwise 80)"
+iim-bangalore/2026-28_admission-process-pgp_rev-feb2026.pdf,4,"Annexure I: Cut-offs for the batch of 2026-28, based on CAT 2025",PGP (MBA),MBA,General,80,75,75,85,,,,"Section 1 (VARC), Section 2 (DILR), Section 3 (QA), Aggregate"
+iim-bangalore/2026-28_admission-process-pgp_rev-feb2026.pdf,4,"Annexure I: Cut-offs for the batch of 2026-28, based on CAT 2025",PGP (MBA),MBA,NC-OBC,70,65,65,75,,,,"Section 1 (VARC), Section 2 (DILR), Section 3 (QA), Aggregate"
+iim-bangalore/2026-28_admission-process-pgp_rev-feb2026.pdf,4,"Annexure I: Cut-offs for the batch of 2026-28, based on CAT 2025",PGP (MBA),MBA,EWS,70,65,65,75,,,,"Section 1 (VARC), Section 2 (DILR), Section 3 (QA), Aggregate"
+iim-bangalore/2026-28_admission-process-pgp_rev-feb2026.pdf,4,"Annexure I: Cut-offs for the batch of 2026-28, based on CAT 2025",PGP (MBA),MBA,SC,65,60,60,70,,,,"Section 1 (VARC), Section 2 (DILR), Section 3 (QA), Aggregate"
+iim-bangalore/2026-28_admission-process-pgp_rev-feb2026.pdf,4,"Annexure I: Cut-offs for the batch of 2026-28, based on CAT 2025",PGP (MBA),MBA,ST,55,55,55,65,,,,"Section 1 (VARC), Section 2 (DILR), Section 3 (QA), Aggregate"
+iim-bangalore/2026-28_admission-process-pgp_rev-feb2026.pdf,4,"Annexure I: Cut-offs for the batch of 2026-28, based on CAT 2025",PGP (MBA),MBA,PWD,50,50,50,60,,,,"Section 1 (VARC), Section 2 (DILR), Section 3 (QA), Aggregate"
+iim-calcutta/2026-28_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,OPEN,80,80,75,85,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2026-28_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,EWS,70,65,65,75,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2026-28_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,NC-OBC,70,65,65,75,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2026-28_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,SC,65,60,60,70,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2026-28_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,ST,55,55,55,65,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-calcutta/2026-28_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,PwD,45,45,45,55,,,,"≥ stripped; mapped by header (VARC, DILR, QA, Overall)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,General,85,85,85,90,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,General,80,80,80,85,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,General,80,80,80,85,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,EWS,77,77,77,82,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,EWS,72,72,72,77,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,EWS,72,72,72,77,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,NC-OBC,77,77,77,82,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,NC-OBC,72,72,72,77,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,NC-OBC,72,72,72,77,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,SC,55,55,55,65,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,SC,55,55,55,65,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,SC,55,55,55,60,,,,"MBA-SM column group (VARC, DILR, QA, Total) ; note MBA-SM SC Total is 60 vs 65 for MBA-ABM, as printed"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,ST,50,50,50,60,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,ST,50,50,50,55,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,ST,50,50,50,55,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,PwD,50,50,50,60,,,,"MBA column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,PwD,50,50,50,55,,,,"MBA-ABM column group (VARC, DILR, QA, Total)"
+iim-lucknow/2026-28_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,PwD,50,50,50,55,,,,"MBA-SM column group (VARC, DILR, QA, Total)"
+iim-kozhikode/2026-28_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,GEN,75,75,75,85,60,60,60,"Single ""Sectional Percentile"" column applied to all three; graduation 60 from text above Table 1 (point 1: at least 60% aggregate in Graduation; not category-specific; point 2 allows CA/CMA/CS with 50% instead)"
+iim-kozhikode/2026-28_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,OBC-NCL/EWS,65,65,65,75,60,60,60,"Single ""Sectional Percentile"" column applied to all three; graduation 60 from text above Table 1 (point 1: at least 60% aggregate in Graduation; not category-specific; point 2 allows CA/CMA/CS with 50% instead)"
+iim-kozhikode/2026-28_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,SC,55,55,55,65,55,55,60,"Single ""Sectional Percentile"" column applied to all three; graduation 60 from text above Table 1 (point 1: at least 60% aggregate in Graduation; not category-specific; point 2 allows CA/CMA/CS with 50% instead)"
+iim-kozhikode/2026-28_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,ST/PwD,45,45,45,55,55,55,60,"Single ""Sectional Percentile"" column applied to all three; graduation 60 from text above Table 1 (point 1: at least 60% aggregate in Graduation; not category-specific; point 2 allows CA/CMA/CS with 50% instead)"
+iim-indore/2026-28_admission-procedure-pgp.pdf,3,Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,General,80,80,80,90,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2026-28_admission-procedure-pgp.pdf,3,Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,EWS,80,80,80,90,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2026-28_admission-procedure-pgp.pdf,3,Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,NC-OBC,70,70,70,80,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2026-28_admission-procedure-pgp.pdf,3,Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,SC,55,55,55,60,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2026-28_admission-procedure-pgp.pdf,3,Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,ST,40,40,40,45,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-indore/2026-28_admission-procedure-pgp.pdf,3,Table 1: CAT 2025 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,PwD,40,40,40,45,,,,"Table prints QA, DILR, VARC, Overall order; mapped by header; values printed as e.g. 80.00"
+iim-shillong/2026-28_pgp-admission-process_2026-01.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,DA (D),50,50,50,,,,,"Mapped by header (VARC, DILR, QA); table has no overall column"
+iim-shillong/2026-28_pgp-admission-process_2026-01.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,ST (T),50,50,50,,,,,"Mapped by header (VARC, DILR, QA); table has no overall column"
+iim-shillong/2026-28_pgp-admission-process_2026-01.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,SC (C),60,60,60,,,,,"Mapped by header (VARC, DILR, QA); table has no overall column"
+iim-shillong/2026-28_pgp-admission-process_2026-01.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,EWS (E),75,75,75,,,,,"Mapped by header (VARC, DILR, QA); table has no overall column"
+iim-shillong/2026-28_pgp-admission-process_2026-01.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,OTHERS (OT),75,75,75,,,,,"Mapped by header (VARC, DILR, QA); table has no overall column"
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,General,,,,97,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,EWS,,,,93,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,NC-OBC,,,,83,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,SC,,,,60,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,ST,,,,50,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,DAP-General,,,,87,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,DAP-EWS,,,,83,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,DAP-NC-OBC,,,,73,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,DAP-SC,,,,50,,,,Single CAT PERCENTILE column
+iim-rohtak/2026-28_pgp-admission-policy.pdf,1,Table-1: Minimum eligibility criteria based on CAT Score-2025,PGP (MBA),MBA,DAP-ST,,,,40,,,,Single CAT PERCENTILE column
+iim-ranchi/2026-28_admission-criteria.pdf,1,Table 1,MBA / MBA-BA / MBA-HRM,MBA,General,75,75,75,95.25,,,,Percentile columns (scaled score >0 columns ignored)
+iim-ranchi/2026-28_admission-criteria.pdf,1,Table 1,MBA / MBA-BA / MBA-HRM,MBA,EWS,60,60,60,89,,,,Percentile columns (scaled score >0 columns ignored)
+iim-ranchi/2026-28_admission-criteria.pdf,1,Table 1,MBA / MBA-BA / MBA-HRM,MBA,NC-OBC,60,60,60,88.5,,,,Percentile columns (scaled score >0 columns ignored)
+iim-ranchi/2026-28_admission-criteria.pdf,1,Table 1,MBA / MBA-BA / MBA-HRM,MBA,SC,45,45,45,75,,,,Percentile columns (scaled score >0 columns ignored)
+iim-ranchi/2026-28_admission-criteria.pdf,1,Table 1,MBA / MBA-BA / MBA-HRM,MBA,ST,25,25,25,44,,,,Percentile columns (scaled score >0 columns ignored)
+iim-ranchi/2026-28_admission-criteria.pdf,1,Table 1,MBA / MBA-BA / MBA-HRM,MBA,PwD,25,25,25,30,,,,Percentile columns (scaled score >0 columns ignored)
+iim-ranchi/2026-28_admission-criteria.pdf,5,"JAP 2026 Policy, Table 1. Minimum eligibility criteria for JAP 2026 Registration Process",MBA,MBA,GEN,75,75,75,90,60,60,50,"Mapped by header (SSC/X, HSC/XII, Graduation %, VARC, DILR, QA, Total)"
+iim-ranchi/2026-28_admission-criteria.pdf,5,"JAP 2026 Policy, Table 1. Minimum eligibility criteria for JAP 2026 Registration Process",MBA,MBA,EWS,60,60,60,75,60,60,50,"Mapped by header (SSC/X, HSC/XII, Graduation %, VARC, DILR, QA, Total)"
+iim-ranchi/2026-28_admission-criteria.pdf,5,"JAP 2026 Policy, Table 1. Minimum eligibility criteria for JAP 2026 Registration Process",MBA,MBA,NC-OBC,60,60,60,75,60,60,50,"Mapped by header (SSC/X, HSC/XII, Graduation %, VARC, DILR, QA, Total)"
+iim-ranchi/2026-28_admission-criteria.pdf,5,"JAP 2026 Policy, Table 1. Minimum eligibility criteria for JAP 2026 Registration Process",MBA,MBA,SC,45,45,45,50,55,55,45,"Mapped by header (SSC/X, HSC/XII, Graduation %, VARC, DILR, QA, Total)"
+iim-ranchi/2026-28_admission-criteria.pdf,5,"JAP 2026 Policy, Table 1. Minimum eligibility criteria for JAP 2026 Registration Process",MBA,MBA,ST,25,25,25,30,55,55,45,"Mapped by header (SSC/X, HSC/XII, Graduation %, VARC, DILR, QA, Total)"
+iim-ranchi/2026-28_admission-criteria.pdf,5,"JAP 2026 Policy, Table 1. Minimum eligibility criteria for JAP 2026 Registration Process",MBA,MBA,PwD,25,25,25,30,45,45,45,"Mapped by header (SSC/X, HSC/XII, Graduation %, VARC, DILR, QA, Total)"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,MBA,MBA,GEN,75,75,75,95.25,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,MBA,MBA,EWS,60,60,60,89,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,MBA,MBA,NC-OBC,60,60,60,88.5,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,MBA,MBA,SC,45,45,45,75,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,MBA,MBA,ST,25,25,25,44,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,MBA,MBA,DAP (PwD),25,25,25,30,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,PGPM (MBA),MBA,GEN,75,75,75,95.25,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,PGPM (MBA),MBA,EWS,60,60,60,89,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,PGPM (MBA),MBA,NC-OBC,60,60,60,88.5,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,PGPM (MBA),MBA,SC,45,45,45,75,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,PGPM (MBA),MBA,ST,25,25,25,44,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-tiruchirappalli/2026-28_pgpm-admission-policy.html,,A. Criteria for Shortlisting for PI & WAT,PGPM (MBA),MBA,DAP (PwD),25,25,25,30,,,,"Header inconsistent: row 1 says VARC, DILR, QA, Total but row 2 says QA (Section 1), DILR (Section 2), VARC (Section 3), TOTAL; all three sectionals are equal in every row so mapping does not matter. Page has only one cut-off table, used for both MBA and PGPM (MBA) keys"
+iim-udaipur/2026-28_mba-admission-policy.html,,Selection Criteria for Shortlisting Candidates to PI Process (Step-1),MBA,MBA,General,75,75,75,94,,,,"Mapped by header (VRC, DILR, QA, Overall)"
+iim-udaipur/2026-28_mba-admission-policy.html,,Selection Criteria for Shortlisting Candidates to PI Process (Step-1),MBA,MBA,EWS,55,55,55,81,,,,"Mapped by header (VRC, DILR, QA, Overall)"
+iim-udaipur/2026-28_mba-admission-policy.html,,Selection Criteria for Shortlisting Candidates to PI Process (Step-1),MBA,MBA,NC-OBC,52,52,52,81,,,,"Mapped by header (VRC, DILR, QA, Overall)"
+iim-udaipur/2026-28_mba-admission-policy.html,,Selection Criteria for Shortlisting Candidates to PI Process (Step-1),MBA,MBA,SC,45,45,45,66,,,,"Mapped by header (VRC, DILR, QA, Overall)"
+iim-udaipur/2026-28_mba-admission-policy.html,,Selection Criteria for Shortlisting Candidates to PI Process (Step-1),MBA,MBA,ST,25,25,30,42,,,,"Mapped by header (VRC, DILR, QA, Overall)"
+iim-udaipur/2026-28_mba-admission-policy.html,,Selection Criteria for Shortlisting Candidates to PI Process (Step-1),MBA,MBA,DAP,25,25,30,42,,,,"Mapped by header (VRC, DILR, QA, Overall)"
+iim-nagpur/2026-28_mba-admissions-policy.html,,Table 2. CAT 2025 Sectional & Overall cut offs for different categories,MBA,MBA,General,70,70,70,95,,,,
+iim-nagpur/2026-28_mba-admissions-policy.html,,Table 2. CAT 2025 Sectional & Overall cut offs for different categories,MBA,MBA,EWS,55,55,55,85,,,,
+iim-nagpur/2026-28_mba-admissions-policy.html,,Table 2. CAT 2025 Sectional & Overall cut offs for different categories,MBA,MBA,NC-OBC,55,55,55,85,,,,
+iim-nagpur/2026-28_mba-admissions-policy.html,,Table 2. CAT 2025 Sectional & Overall cut offs for different categories,MBA,MBA,SC,40,40,40,65,,,,
+iim-nagpur/2026-28_mba-admissions-policy.html,,Table 2. CAT 2025 Sectional & Overall cut offs for different categories,MBA,MBA,ST,30,30,30,40,,,,
+iim-nagpur/2026-28_mba-admissions-policy.html,,Table 2. CAT 2025 Sectional & Overall cut offs for different categories,MBA,MBA,DAP,25,25,25,40,,,,
+iim-visakhapatnam/2026-28_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2026-28 based on CAT 2025,PGP (MBA),MBA,General,70,70,70,82,,,,
+iim-visakhapatnam/2026-28_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2026-28 based on CAT 2025,PGP (MBA),MBA,EWS,63,63,63,72,,,,
+iim-visakhapatnam/2026-28_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2026-28 based on CAT 2025,PGP (MBA),MBA,NC-OBC,63,63,63,72,,,,
+iim-visakhapatnam/2026-28_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2026-28 based on CAT 2025,PGP (MBA),MBA,SC,40,40,40,50,,,,
+iim-visakhapatnam/2026-28_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2026-28 based on CAT 2025,PGP (MBA),MBA,ST,30,30,30,40,,,,
+iim-visakhapatnam/2026-28_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2026-28 based on CAT 2025,PGP (MBA),MBA,PwD,30,30,30,40,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,General*,65,65,65,90,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,General (Female & Transgender),65,65,65,85,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,EWS*,50,50,50,75,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,EWS (Female & Transgender),50,50,50,70,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,NC-OBC*,45,45,45,75,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,NC-OBC (Female & Transgender),45,45,45,70,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,SC*,40,40,40,60,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,SC (Female & Transgender),40,40,40,55,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,ST*,25,30,30,38,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,ST (Female & Transgender),25,30,30,35,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,PwD*,25,30,30,38,,,,
+cap/2026-28_cap2026_cutoff-policy-mba.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,PwD (Female & Transgender),25,30,30,35,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,General*,65,65,65,90,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,General (Female & Transgender),65,65,65,85,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,EWS*,50,50,50,75,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,EWS (Female & Transgender),50,50,50,70,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,NC-OBC*,45,45,45,75,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,NC-OBC (Female & Transgender),45,45,45,70,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,SC*,40,40,40,60,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,SC (Female & Transgender),40,40,40,55,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,ST*,25,30,30,38,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,ST (Female & Transgender),25,30,30,35,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,PwD*,25,30,30,38,,,,
+iim-jammu/2026-28_cap2026-pi-shortlisting-criteria.pdf,1,Cut-off percentile for PI of Common Admission Process 2026,MBA,MBA,PwD (Female & Transgender),25,30,30,35,,,,
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,General (CAP-MBA-GN),65,65,65,90,,,,From MBA table (not DBM/HHM); GN half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,EWS (CAP-MBA-GN),50,50,50,75,,,,From MBA table (not DBM/HHM); GN half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,NC-OBC (CAP-MBA-GN),45,45,45,75,,,,From MBA table (not DBM/HHM); GN half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,SC (CAP-MBA-GN),40,40,40,60,,,,From MBA table (not DBM/HHM); GN half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,ST (CAP-MBA-GN),25,30,30,38,,,,From MBA table (not DBM/HHM); GN half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,PwD (CAP-MBA-GN),25,30,30,38,,,,From MBA table (not DBM/HHM); GN half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,General (CAP-MBA-SNG),65,65,65,85,,,,From MBA table (not DBM/HHM); SNG half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,EWS (CAP-MBA-SNG),50,50,50,70,,,,From MBA table (not DBM/HHM); SNG half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,NC-OBC (CAP-MBA-SNG),45,45,45,70,,,,From MBA table (not DBM/HHM); SNG half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,SC (CAP-MBA-SNG),40,40,40,55,,,,From MBA table (not DBM/HHM); SNG half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,ST (CAP-MBA-SNG),25,30,30,35,,,,From MBA table (not DBM/HHM); SNG half
+iim-bodh-gaya/2026-28_cap2026-eoi-percentile-cutoffs.pdf,1,Cut-off for MBA-Gender-Neutral and MBA-SNG 2026-28,MBA,MBA,PwD (CAP-MBA-SNG),25,30,30,35,,,,From MBA table (not DBM/HHM); SNG half
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,General (Male),65,65,65,90,,,,Male column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,EWS (Male),50,50,50,75,,,,Male column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,NC OBC (Male),45,45,45,75,,,,Male column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,SC (Male),40,40,40,60,,,,Male column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,ST (Male),25,30,30,38,,,,Male column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,PwD (Male),25,30,30,38,,,,Male column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,General (Female),65,65,65,85,,,,Female column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,EWS (Female),50,50,50,70,,,,Female column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,NC OBC (Female),45,45,45,70,,,,Female column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,SC (Female),40,40,40,55,,,,Female column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,ST (Female),25,30,30,35,,,,Female column group
+iim-sirmaur/2026-28_mba-admission-policy_page.html,,MBA (CAP 2026) Cut Off,MBA,MBA,PwD (Female),25,30,30,35,,,,Female column group
+iim-sirmaur/2026-28_mba-sap-admission-policy_page.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,General,65,65,65,85,,,,
+iim-sirmaur/2026-28_mba-sap-admission-policy_page.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,EWS,50,50,50,70,,,,
+iim-sirmaur/2026-28_mba-sap-admission-policy_page.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,NC-OBC,45,45,45,70,,,,
+iim-sirmaur/2026-28_mba-sap-admission-policy_page.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,SC,40,40,40,55,,,,
+iim-sirmaur/2026-28_mba-sap-admission-policy_page.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,ST,25,30,30,35,,,,
+iim-sirmaur/2026-28_mba-sap-admission-policy_page.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,DAP,25,30,30,35,,,,
+iim-amritsar/2026-28_mba-admission-policy_page_wayback-20251208.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2026-2028,MBA,MBA,General,80,75,80,90,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2026-28_mba-admission-policy_page_wayback-20251208.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2026-2028,MBA,MBA,EWS,77,75,80,90,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2026-28_mba-admission-policy_page_wayback-20251208.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2026-2028,MBA,MBA,Non Creamy Other Backward Classes (NC-OBC),65,60,65,80,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2026-28_mba-admission-policy_page_wayback-20251208.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2026-2028,MBA,MBA,Scheduled Castes (SC),52,50,55,55,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2026-28_mba-admission-policy_page_wayback-20251208.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2026-2028,MBA,MBA,Scheduled Tribes (ST),37,35,40,40,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-amritsar/2026-28_mba-admission-policy_page_wayback-20251208.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2026-2028,MBA,MBA,Persons with Disabilities (PwD),37,35,40,40,,,,"Table prints QA (Section-1), DILR (Section-2), VARC (Section-3), Total; mapped by header"
+iim-sambalpur/2026-28_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2025 for IIM Sambalpur MBA 2026-28 batch,MBA,MBA,General,,,,90,,,,General overall printed 90# (footnote lowers to 85 for females / males with 1yr+ work ex)
+iim-sambalpur/2026-28_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2025 for IIM Sambalpur MBA 2026-28 batch,MBA,MBA,General (# female candidates),,,,85,,,,From # footnote: General overall reduced to 85
+iim-sambalpur/2026-28_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2025 for IIM Sambalpur MBA 2026-28 batch,MBA,MBA,General (# male candidates with at least one year of relevant work experience),,,,85,,,,From # footnote: General overall reduced to 85
+iim-sambalpur/2026-28_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2025 for IIM Sambalpur MBA 2026-28 batch,MBA,MBA,EWS,,,,80,,,,
+iim-sambalpur/2026-28_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2025 for IIM Sambalpur MBA 2026-28 batch,MBA,MBA,NC-OBC,,,,75,,,,
+iim-sambalpur/2026-28_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2025 for IIM Sambalpur MBA 2026-28 batch,MBA,MBA,SC,,,,55,,,,
+iim-sambalpur/2026-28_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2025 for IIM Sambalpur MBA 2026-28 batch,MBA,MBA,ST,,,,40,,,,
+iim-sambalpur/2026-28_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2025 for IIM Sambalpur MBA 2026-28 batch,MBA,MBA,DAP,,,,40,,,,
+iim-mumbai/2026-28_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,OPEN,80,80,75,85,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2026-28_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,NC-OBC,70,65,65,75,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2026-28_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,EWS,70,65,65,75,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2026-28_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,SC,65,60,60,70,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2026-28_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,ST,55,55,55,65,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2026-28_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,PwD,45,45,45,55,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-ahmedabad/2025-27_shortlisting-criteria-pgp_updated-jan09-2025_v3.pdf,1,Table 1: Minimum Cut-offs of CAT-2024 Percentile Ranks,PGP (MBA),MBA,"General, EWS",70,70,70,80,,,,
+iim-ahmedabad/2025-27_shortlisting-criteria-pgp_updated-jan09-2025_v3.pdf,1,Table 1: Minimum Cut-offs of CAT-2024 Percentile Ranks,PGP (MBA),MBA,NC-OBC/ Transgender,65,65,65,75,,,,
+iim-ahmedabad/2025-27_shortlisting-criteria-pgp_updated-jan09-2025_v3.pdf,1,Table 1: Minimum Cut-offs of CAT-2024 Percentile Ranks,PGP (MBA),MBA,SC,60,60,60,70,,,,
+iim-ahmedabad/2025-27_shortlisting-criteria-pgp_updated-jan09-2025_v3.pdf,1,Table 1: Minimum Cut-offs of CAT-2024 Percentile Ranks,PGP (MBA),MBA,ST,50,50,50,60,,,,
+iim-ahmedabad/2025-27_shortlisting-criteria-pgp_updated-jan09-2025_v3.pdf,1,Table 1: Minimum Cut-offs of CAT-2024 Percentile Ranks,PGP (MBA),MBA,PwD (in General/ EWS/ NC-OBC/ Transgender/ SC),60,60,60,70,,,,
+iim-ahmedabad/2025-27_shortlisting-criteria-pgp_updated-jan09-2025_v3.pdf,1,Table 1: Minimum Cut-offs of CAT-2024 Percentile Ranks,PGP (MBA),MBA,PwD (in ST),50,50,50,60,,,,
+iim-bangalore/2026-28_admission-process-pgp_initial-nov2025.pdf,4,"Annexure I: Cut-offs for the batch of 2025-27, based on CAT 2024",PGP (MBA),MBA,General,80,75,75,85,,,,"Overall = ""Aggregate"" column; these are 2025-27 (CAT 2024) cut-offs printed in the 2026-28 document"
+iim-bangalore/2026-28_admission-process-pgp_initial-nov2025.pdf,4,"Annexure I: Cut-offs for the batch of 2025-27, based on CAT 2024",PGP (MBA),MBA,NC-OBC,70,65,65,75,,,,"Overall = ""Aggregate"" column; these are 2025-27 (CAT 2024) cut-offs printed in the 2026-28 document"
+iim-bangalore/2026-28_admission-process-pgp_initial-nov2025.pdf,4,"Annexure I: Cut-offs for the batch of 2025-27, based on CAT 2024",PGP (MBA),MBA,EWS,70,65,65,75,,,,"Overall = ""Aggregate"" column; these are 2025-27 (CAT 2024) cut-offs printed in the 2026-28 document"
+iim-bangalore/2026-28_admission-process-pgp_initial-nov2025.pdf,4,"Annexure I: Cut-offs for the batch of 2025-27, based on CAT 2024",PGP (MBA),MBA,SC,65,60,60,70,,,,"Overall = ""Aggregate"" column; these are 2025-27 (CAT 2024) cut-offs printed in the 2026-28 document"
+iim-bangalore/2026-28_admission-process-pgp_initial-nov2025.pdf,4,"Annexure I: Cut-offs for the batch of 2025-27, based on CAT 2024",PGP (MBA),MBA,ST,55,55,55,65,,,,"Overall = ""Aggregate"" column; these are 2025-27 (CAT 2024) cut-offs printed in the 2026-28 document"
+iim-bangalore/2026-28_admission-process-pgp_initial-nov2025.pdf,4,"Annexure I: Cut-offs for the batch of 2025-27, based on CAT 2024",PGP (MBA),MBA,PWD,50,50,50,60,,,,"Overall = ""Aggregate"" column; these are 2025-27 (CAT 2024) cut-offs printed in the 2026-28 document"
+iim-calcutta/2025-27_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,OPEN,80,80,75,85,,,,
+iim-calcutta/2025-27_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,EWS,70,65,65,75,,,,
+iim-calcutta/2025-27_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,NC-OBC,70,65,65,75,,,,
+iim-calcutta/2025-27_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,SC,65,60,60,70,,,,
+iim-calcutta/2025-27_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,ST,55,55,55,65,,,,
+iim-calcutta/2025-27_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,PwD,45,45,45,55,,,,
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,General,85,85,85,90,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,General,80,80,80,85,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,General,80,80,80,85,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,EWS,77,77,77,82,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,EWS,72,72,72,77,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,EWS,72,72,72,77,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,NC-OBC,77,77,77,82,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,NC-OBC,72,72,72,77,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,NC-OBC,72,72,72,77,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,SC,55,55,55,65,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,SC,55,55,55,65,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,SC,55,55,55,60,,,,"Overall = ""Total"" column; MBA-SM SC total printed 60 (MBA-ABM SC total is 65)"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,ST,50,50,50,60,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,ST,50,50,50,55,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,ST,50,50,50,55,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,PWD,50,50,50,60,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,PWD,50,50,50,55,,,,"Overall = ""Total"" column"
+iim-lucknow/2025-27_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,PWD,50,50,50,55,,,,"Overall = ""Total"" column"
+iim-kozhikode/2025-27_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,GEN,75,75,75,85,60,60,60,"Single ""Sectional Percentile"" column applied to VARC/DILR/QA; graduation 60 from text above Table 1 (stated for all candidates, no category relaxation)"
+iim-kozhikode/2025-27_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,OBC-NCL/EWS,65,65,65,75,60,60,60,"Single ""Sectional Percentile"" column applied to VARC/DILR/QA; graduation 60 from text above Table 1 (stated for all candidates, no category relaxation)"
+iim-kozhikode/2025-27_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,SC,55,55,55,65,55,55,60,"Single ""Sectional Percentile"" column applied to VARC/DILR/QA; graduation 60 from text above Table 1 (stated for all candidates, no category relaxation)"
+iim-kozhikode/2025-27_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,ST/PwD,45,45,45,55,55,55,60,"Single ""Sectional Percentile"" column applied to VARC/DILR/QA; graduation 60 from text above Table 1 (stated for all candidates, no category relaxation)"
+iim-indore/2025-27_admissions-procedure-pgp.pdf,3,Table 1: CAT 2024 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,General,80,80,80,90,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header; values printed as e.g. 80.00"
+iim-indore/2025-27_admissions-procedure-pgp.pdf,3,Table 1: CAT 2024 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,EWS,80,80,80,90,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header; values printed as e.g. 80.00"
+iim-indore/2025-27_admissions-procedure-pgp.pdf,3,Table 1: CAT 2024 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,NC-OBC,70,70,70,80,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header; values printed as e.g. 80.00"
+iim-indore/2025-27_admissions-procedure-pgp.pdf,3,Table 1: CAT 2024 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,SC,55,55,55,60,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header; values printed as e.g. 80.00"
+iim-indore/2025-27_admissions-procedure-pgp.pdf,3,Table 1: CAT 2024 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,ST,40,40,40,45,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header; values printed as e.g. 80.00"
+iim-indore/2025-27_admissions-procedure-pgp.pdf,3,Table 1: CAT 2024 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,PwD,40,40,40,45,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header; values printed as e.g. 80.00"
+iim-shillong/2025-27_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,DA (D),50,50,50,,,,,Sectionals only; no overall in table
+iim-shillong/2025-27_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,ST (T),50,50,50,,,,,Sectionals only; no overall in table
+iim-shillong/2025-27_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,SC (C),60,60,60,,,,,Sectionals only; no overall in table
+iim-shillong/2025-27_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,EWS (E),75,75,75,,,,,Sectionals only; no overall in table
+iim-shillong/2025-27_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,OTHERS (OT),75,75,75,,,,,Sectionals only; no overall in table
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,General,,,,97,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,EWS,,,,93,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,NC-OBC,,,,83,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,SC,,,,60,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,ST,,,,50,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,DAP-General,,,,87,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,DAP-EWS,,,,83,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,DAP-NC-OBC,,,,73,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,DAP-SC,,,,50,,,,
+iim-rohtak/2025-27_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2024,PGP (MBA),MBA,DAP-ST,,,,40,,,,
+iim-ranchi/2025-27_admission-criteria-mba-mbaba-mbahr_2025-05-08.pdf,1,Table 1,MBA / MBA-BA / MBA-HR,MBA,General,75,75,75,95,,,,"VARC header printed as ""VRC""; overall = ""Total Percentile (Overall)"""
+iim-ranchi/2025-27_admission-criteria-mba-mbaba-mbahr_2025-05-08.pdf,1,Table 1,MBA / MBA-BA / MBA-HR,MBA,EWS,55,55,55,81,,,,"VARC header printed as ""VRC""; overall = ""Total Percentile (Overall)"""
+iim-ranchi/2025-27_admission-criteria-mba-mbaba-mbahr_2025-05-08.pdf,1,Table 1,MBA / MBA-BA / MBA-HR,MBA,NC-OBC,52,52,52,81,,,,"VARC header printed as ""VRC""; overall = ""Total Percentile (Overall)"""
+iim-ranchi/2025-27_admission-criteria-mba-mbaba-mbahr_2025-05-08.pdf,1,Table 1,MBA / MBA-BA / MBA-HR,MBA,SC,45,45,45,66,,,,"VARC header printed as ""VRC""; overall = ""Total Percentile (Overall)"""
+iim-ranchi/2025-27_admission-criteria-mba-mbaba-mbahr_2025-05-08.pdf,1,Table 1,MBA / MBA-BA / MBA-HR,MBA,ST,25,25,30,42,,,,"VARC header printed as ""VRC""; overall = ""Total Percentile (Overall)"""
+iim-ranchi/2025-27_admission-criteria-mba-mbaba-mbahr_2025-05-08.pdf,1,Table 1,MBA / MBA-BA / MBA-HR,MBA,DAP,25,25,30,42,,,,"VARC header printed as ""VRC""; overall = ""Total Percentile (Overall)"""
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,EWS,65,65,65,80,60,60,60,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,EWS-PWD,30,30,30,45,45,45,45,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,GEN,75,75,75,90,60,60,60,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,GEN-PWD,30,30,30,45,45,45,45,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,NC-OBC,65,65,65,80,55,55,60,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,NC-OBC- PWD,30,30,30,45,45,45,45,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,SC,60,60,60,65,55,55,50,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,SC- PWD,30,30,30,45,45,45,45,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,ST,55,55,55,55,55,55,45,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-raipur/2025-27_mba-admission-policy_wayback-20250425.html,,Table 1. Minimum eligibility criteria,MBA,MBA,ST- PWD,30,30,30,45,45,45,45,"Headers ""VRC/DILR/QA Scaled Percentile"" and ""Total Percentile""; mapped by header"
+iim-tiruchirappalli/2025-27_pgpm-admission-policy.html,,A. Criteria for shortlisting for PI & WAT,PGPM (MBA),MBA,GEN,75,75,75,95,,,,
+iim-tiruchirappalli/2025-27_pgpm-admission-policy.html,,A. Criteria for shortlisting for PI & WAT,PGPM (MBA),MBA,EWS,55,55,55,81,,,,
+iim-tiruchirappalli/2025-27_pgpm-admission-policy.html,,A. Criteria for shortlisting for PI & WAT,PGPM (MBA),MBA,NC-OBC,52,52,52,81,,,,
+iim-tiruchirappalli/2025-27_pgpm-admission-policy.html,,A. Criteria for shortlisting for PI & WAT,PGPM (MBA),MBA,SC,45,45,45,66,,,,
+iim-tiruchirappalli/2025-27_pgpm-admission-policy.html,,A. Criteria for shortlisting for PI & WAT,PGPM (MBA),MBA,ST,25,25,30,42,,,,
+iim-tiruchirappalli/2025-27_pgpm-admission-policy.html,,A. Criteria for shortlisting for PI & WAT,PGPM (MBA),MBA,DAP (PwD),25,25,30,42,,,,
+iim-udaipur/2025-27_mba-admission-policy.html,,1. Selection Criteria for Short listing to PA (WAT & PI) process,MBA,MBA,General,75,75,75,95,,,,"Table is HTML text (no <table>); VARC header printed ""VRC"""
+iim-udaipur/2025-27_mba-admission-policy.html,,1. Selection Criteria for Short listing to PA (WAT & PI) process,MBA,MBA,EWS,55,55,55,81,,,,"Table is HTML text (no <table>); VARC header printed ""VRC"""
+iim-udaipur/2025-27_mba-admission-policy.html,,1. Selection Criteria for Short listing to PA (WAT & PI) process,MBA,MBA,NC-OBC,52,52,52,81,,,,"Table is HTML text (no <table>); VARC header printed ""VRC"""
+iim-udaipur/2025-27_mba-admission-policy.html,,1. Selection Criteria for Short listing to PA (WAT & PI) process,MBA,MBA,SC,45,45,45,66,,,,"Table is HTML text (no <table>); VARC header printed ""VRC"""
+iim-udaipur/2025-27_mba-admission-policy.html,,1. Selection Criteria for Short listing to PA (WAT & PI) process,MBA,MBA,ST,25,25,30,42,,,,"Table is HTML text (no <table>); VARC header printed ""VRC"""
+iim-udaipur/2025-27_mba-admission-policy.html,,1. Selection Criteria for Short listing to PA (WAT & PI) process,MBA,MBA,DAP,25,25,30,42,,,,"Table is HTML text (no <table>); VARC header printed ""VRC"""
+iim-nagpur/2025-27_mba-admissions-policy.html,,Table 2. CAT 2024 sectional cut offs for different categories,MBA,MBA,General,75,75,75,95,,,,
+iim-nagpur/2025-27_mba-admissions-policy.html,,Table 2. CAT 2024 sectional cut offs for different categories,MBA,MBA,EWS,55,55,55,81,,,,
+iim-nagpur/2025-27_mba-admissions-policy.html,,Table 2. CAT 2024 sectional cut offs for different categories,MBA,MBA,NC-OBC,52,52,52,81,,,,
+iim-nagpur/2025-27_mba-admissions-policy.html,,Table 2. CAT 2024 sectional cut offs for different categories,MBA,MBA,SC,45,45,45,66,,,,
+iim-nagpur/2025-27_mba-admissions-policy.html,,Table 2. CAT 2024 sectional cut offs for different categories,MBA,MBA,ST,25,25,30,42,,,,
+iim-nagpur/2025-27_mba-admissions-policy.html,,Table 2. CAT 2024 sectional cut offs for different categories,MBA,MBA,DAP,25,25,30,42,,,,
+iim-visakhapatnam/2025-27_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2025-27 based on CAT 2024,PGP (MBA),MBA,Un-reserved,70,70,70,82,,,,
+iim-visakhapatnam/2025-27_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2025-27 based on CAT 2024,PGP (MBA),MBA,EWS,63,63,63,72,,,,
+iim-visakhapatnam/2025-27_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2025-27 based on CAT 2024,PGP (MBA),MBA,NC-OBC,63,63,63,72,,,,
+iim-visakhapatnam/2025-27_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2025-27 based on CAT 2024,PGP (MBA),MBA,SC,40,40,40,50,,,,
+iim-visakhapatnam/2025-27_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2025-27 based on CAT 2024,PGP (MBA),MBA,ST,30,30,30,40,,,,
+iim-visakhapatnam/2025-27_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2025-27 based on CAT 2024,PGP (MBA),MBA,PwD,30,30,30,40,,,,
+cap/2025-27_cap2025_cutoff_iimbg.pdf,1,Cutoff percentile for PI and WAT of Common Admission Process 2025,MBA,MBA,General,75,75,75,95,,,,
+cap/2025-27_cap2025_cutoff_iimbg.pdf,1,Cutoff percentile for PI and WAT of Common Admission Process 2025,MBA,MBA,EWS,55,55,55,81,,,,
+cap/2025-27_cap2025_cutoff_iimbg.pdf,1,Cutoff percentile for PI and WAT of Common Admission Process 2025,MBA,MBA,NC-OBC,52,52,52,81,,,,
+cap/2025-27_cap2025_cutoff_iimbg.pdf,1,Cutoff percentile for PI and WAT of Common Admission Process 2025,MBA,MBA,SC,45,45,45,66,,,,
+cap/2025-27_cap2025_cutoff_iimbg.pdf,1,Cutoff percentile for PI and WAT of Common Admission Process 2025,MBA,MBA,ST,25,25,30,42,,,,
+cap/2025-27_cap2025_cutoff_iimbg.pdf,1,Cutoff percentile for PI and WAT of Common Admission Process 2025,MBA,MBA,PwD,25,25,30,42,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral) through CAP 2025,MBA and MBA-DBM,MBA,General,75,75,75,95,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral) through CAP 2025,MBA and MBA-DBM,MBA,EWS,55,55,55,81,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral) through CAP 2025,MBA and MBA-DBM,MBA,NC-OBC,52,52,52,81,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral) through CAP 2025,MBA and MBA-DBM,MBA,SC,45,45,45,66,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral) through CAP 2025,MBA and MBA-DBM,MBA,ST,25,25,30,42,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral) through CAP 2025,MBA and MBA-DBM,MBA,PwD,25,25,30,42,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral) through SAP 2025,MBA and MBA-DBM,MBA,General,72,72,72,92,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral) through SAP 2025,MBA and MBA-DBM,MBA,EWS,50,50,50,80,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral) through SAP 2025,MBA and MBA-DBM,MBA,NC-OBC,46,46,46,80,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral) through SAP 2025,MBA and MBA-DBM,MBA,SC,44,44,44,63,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral) through SAP 2025,MBA and MBA-DBM,MBA,ST,25,25,30,38,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral) through SAP 2025,MBA and MBA-DBM,MBA,PwD,25,25,30,38,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only) through SAP 2025,MBA and MBA-DBM,MBA,General,70,70,70,90,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only) through SAP 2025,MBA and MBA-DBM,MBA,EWS,50,50,50,78,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only) through SAP 2025,MBA and MBA-DBM,MBA,NC-OBC,46,46,46,78,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only) through SAP 2025,MBA and MBA-DBM,MBA,SC,42,42,42,60,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only) through SAP 2025,MBA and MBA-DBM,MBA,ST,25,25,30,38,,,,
+iim-bodh-gaya/2025-27_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only) through SAP 2025,MBA and MBA-DBM,MBA,PwD,25,25,30,38,,,,
+iim-jammu/2025-27_cap2025-pi-shortlisting-criteria.pdf,1,CAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General,75,75,75,95,,,,
+iim-jammu/2025-27_cap2025-pi-shortlisting-criteria.pdf,1,CAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS,55,55,55,81,,,,
+iim-jammu/2025-27_cap2025-pi-shortlisting-criteria.pdf,1,CAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC,52,52,52,81,,,,
+iim-jammu/2025-27_cap2025-pi-shortlisting-criteria.pdf,1,CAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC,45,45,45,66,,,,
+iim-jammu/2025-27_cap2025-pi-shortlisting-criteria.pdf,1,CAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST,25,25,30,42,,,,
+iim-jammu/2025-27_cap2025-pi-shortlisting-criteria.pdf,1,CAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,DAP,25,25,30,42,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General / Male,72,72,72,92,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General / Female,70,70,70,90,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General / Transgender,70,70,70,90,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS / Male,50,50,50,80,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS / Female,50,50,50,78,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS / Transgender,50,50,50,78,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC / Male,46,46,46,80,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC / Female,46,46,46,78,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC / Transgender,46,46,46,78,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC / Male,44,44,44,63,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC / Female,42,42,42,60,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC / Transgender,42,42,42,60,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST / Male,25,25,30,38,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST / Female,25,25,30,38,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST / Transgender,25,25,30,38,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,PwD / Male,25,25,30,38,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,PwD / Female,25,25,30,38,,,,
+iim-jammu/2025-27_sap2025-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2025 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,PwD / Transgender,25,25,30,38,,,,
+iim-sirmaur/2025-27_mba-admission-policy_page_wayback-20250322.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,General,75,75,75,95,,,,"Table sub-heading says ""CAP-2024"" though this is the CAP 2025 cycle"
+iim-sirmaur/2025-27_mba-admission-policy_page_wayback-20250322.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,EWS,55,55,55,81,,,,"Table sub-heading says ""CAP-2024"" though this is the CAP 2025 cycle"
+iim-sirmaur/2025-27_mba-admission-policy_page_wayback-20250322.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,NC-OBC,52,52,52,81,,,,"Table sub-heading says ""CAP-2024"" though this is the CAP 2025 cycle"
+iim-sirmaur/2025-27_mba-admission-policy_page_wayback-20250322.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,SC,45,45,45,66,,,,"Table sub-heading says ""CAP-2024"" though this is the CAP 2025 cycle"
+iim-sirmaur/2025-27_mba-admission-policy_page_wayback-20250322.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,ST,25,25,30,42,,,,"Table sub-heading says ""CAP-2024"" though this is the CAP 2025 cycle"
+iim-sirmaur/2025-27_mba-admission-policy_page_wayback-20250322.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,DAP,25,25,30,42,,,,"Table sub-heading says ""CAP-2024"" though this is the CAP 2025 cycle"
+iim-sirmaur/2025-27_mba-sap-admission-policy_page_wayback-20250421.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,General,65,65,65,80,,,,
+iim-sirmaur/2025-27_mba-sap-admission-policy_page_wayback-20250421.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,EWS,40,40,40,70,,,,As printed: EWS overall 70 (above NC-OBC 55) but EWS sectional 40 (below NC-OBC 45)
+iim-sirmaur/2025-27_mba-sap-admission-policy_page_wayback-20250421.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,NC-OBC,45,45,45,55,,,,As printed: NC-OBC overall 55 is below EWS 70; sectional 45 above EWS 40
+iim-sirmaur/2025-27_mba-sap-admission-policy_page_wayback-20250421.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,SC,30,30,30,40,,,,
+iim-sirmaur/2025-27_mba-sap-admission-policy_page_wayback-20250421.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,ST,25,25,25,35,,,,
+iim-sirmaur/2025-27_mba-sap-admission-policy_page_wayback-20250421.html,,Table 1: Criteria for Phase 1 shortlisting,MBA,MBA,DAP,25,25,25,35,,,,
+iim-amritsar/2025-27_mba-admission-policy_page_wayback-20241203.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2025-2027,MBA,MBA,General,75,75,80,90,,,,"Printed column order QA, DILR, VARC, Total; sub-header labels QA ""Section-1"" and VARC ""Section-3"" (opposite of CAT numbering); mapped by section name"
+iim-amritsar/2025-27_mba-admission-policy_page_wayback-20241203.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2025-2027,MBA,MBA,EWS,75,75,80,90,,,,"Printed column order QA, DILR, VARC, Total; sub-header labels QA ""Section-1"" and VARC ""Section-3"" (opposite of CAT numbering); mapped by section name"
+iim-amritsar/2025-27_mba-admission-policy_page_wayback-20241203.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2025-2027,MBA,MBA,Non Creamy Other Backward Classes (NC-OBC),60,60,65,80,,,,"Printed column order QA, DILR, VARC, Total; sub-header labels QA ""Section-1"" and VARC ""Section-3"" (opposite of CAT numbering); mapped by section name"
+iim-amritsar/2025-27_mba-admission-policy_page_wayback-20241203.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2025-2027,MBA,MBA,Scheduled Castes (SC),50,50,55,55,,,,"Printed column order QA, DILR, VARC, Total; sub-header labels QA ""Section-1"" and VARC ""Section-3"" (opposite of CAT numbering); mapped by section name"
+iim-amritsar/2025-27_mba-admission-policy_page_wayback-20241203.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2025-2027,MBA,MBA,Scheduled Tribes (ST),35,35,35,40,,,,"Printed column order QA, DILR, VARC, Total; sub-header labels QA ""Section-1"" and VARC ""Section-3"" (opposite of CAT numbering); mapped by section name"
+iim-amritsar/2025-27_mba-admission-policy_page_wayback-20241203.html,,Table 1: Minimum Eligibility requirements for the MBA batch of 2025-2027,MBA,MBA,Persons with Disabilities (PwD),35,35,35,40,,,,"Printed column order QA, DILR, VARC, Total; sub-header labels QA ""Section-1"" and VARC ""Section-3"" (opposite of CAT numbering); mapped by section name"
+iim-sambalpur/2025-27_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2024 for IIM Sambalpur MBA 2025-27 batch,MBA,MBA,General,65,65,65,90,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header; General overall printed 90#"
+iim-sambalpur/2025-27_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2024 for IIM Sambalpur MBA 2025-27 batch,MBA,MBA,General (# female candidates),65,65,65,85,,,,"Overall 85 from # footnote; sectionals from General row (printed order QA, DILR, VARC)"
+iim-sambalpur/2025-27_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2024 for IIM Sambalpur MBA 2025-27 batch,MBA,MBA,General (# male candidates with at least one year of relevant work experience),65,65,65,85,,,,"Overall 85 from # footnote; sectionals from General row (printed order QA, DILR, VARC)"
+iim-sambalpur/2025-27_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2024 for IIM Sambalpur MBA 2025-27 batch,MBA,MBA,EWS,60,60,60,80,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header"
+iim-sambalpur/2025-27_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2024 for IIM Sambalpur MBA 2025-27 batch,MBA,MBA,NC-OBC,55,55,55,75,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header"
+iim-sambalpur/2025-27_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2024 for IIM Sambalpur MBA 2025-27 batch,MBA,MBA,SC,40,40,40,55,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header"
+iim-sambalpur/2025-27_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2024 for IIM Sambalpur MBA 2025-27 batch,MBA,MBA,ST,35,35,35,40,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header"
+iim-sambalpur/2025-27_mba-admission-policy.pdf,2,Table 1: Minimum percentiles applicable to CAT 2024 for IIM Sambalpur MBA 2025-27 batch,MBA,MBA,DAP,35,35,35,40,,,,"Printed column order QA, DILR, VARC, Overall; mapped by header"
+iim-mumbai/2025-27_mba-admission-policy_v2-nov2024.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,OPEN,80,80,75,85,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2025-27_mba-admission-policy_v2-nov2024.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,NC-OBC,70,65,65,75,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2025-27_mba-admission-policy_v2-nov2024.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,EWS,70,65,65,75,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2025-27_mba-admission-policy_v2-nov2024.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,SC,65,60,60,70,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2025-27_mba-admission-policy_v2-nov2024.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,ST,55,55,55,65,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-mumbai/2025-27_mba-admission-policy_v2-nov2024.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,PwD,45,45,45,55,,,,Table spans pp.2-3; ST and PwD rows on p.3
+iim-ahmedabad/2024-26_shortlisting-criteria-pgp_feb02-2024.pdf,1,Table 1: Minimum Cut-offs of CAT-2023 Percentile Ranks,PGP (MBA),MBA,"General, EWS",70,70,70,80,,,,
+iim-ahmedabad/2024-26_shortlisting-criteria-pgp_feb02-2024.pdf,1,Table 1: Minimum Cut-offs of CAT-2023 Percentile Ranks,PGP (MBA),MBA,"NC-OBC,Transgender",65,65,65,75,,,,
+iim-ahmedabad/2024-26_shortlisting-criteria-pgp_feb02-2024.pdf,1,Table 1: Minimum Cut-offs of CAT-2023 Percentile Ranks,PGP (MBA),MBA,SC,60,60,60,70,,,,
+iim-ahmedabad/2024-26_shortlisting-criteria-pgp_feb02-2024.pdf,1,Table 1: Minimum Cut-offs of CAT-2023 Percentile Ranks,PGP (MBA),MBA,ST,50,50,50,60,,,,
+iim-ahmedabad/2024-26_shortlisting-criteria-pgp_feb02-2024.pdf,1,Table 1: Minimum Cut-offs of CAT-2023 Percentile Ranks,PGP (MBA),MBA,"PwD (General, EWS, NC-OBC, Transgender, SC)",60,60,60,70,,,,
+iim-ahmedabad/2024-26_shortlisting-criteria-pgp_feb02-2024.pdf,1,Table 1: Minimum Cut-offs of CAT-2023 Percentile Ranks,PGP (MBA),MBA,PwD (ST),50,50,50,60,,,,
+iim-bangalore/2024-26_admission-process-pgp_rev.pdf,2,"Table 1: Cut-offs for the batch of 2024-26, based on CAT 2023",PGP (MBA),MBA,General,80,80,80,85,,,,
+iim-bangalore/2024-26_admission-process-pgp_rev.pdf,2,"Table 1: Cut-offs for the batch of 2024-26, based on CAT 2023",PGP (MBA),MBA,NC-OBC,70,70,70,75,,,,
+iim-bangalore/2024-26_admission-process-pgp_rev.pdf,2,"Table 1: Cut-offs for the batch of 2024-26, based on CAT 2023",PGP (MBA),MBA,EWS,70,70,70,75,,,,
+iim-bangalore/2024-26_admission-process-pgp_rev.pdf,2,"Table 1: Cut-offs for the batch of 2024-26, based on CAT 2023",PGP (MBA),MBA,SC,60,60,60,70,,,,
+iim-bangalore/2024-26_admission-process-pgp_rev.pdf,2,"Table 1: Cut-offs for the batch of 2024-26, based on CAT 2023",PGP (MBA),MBA,ST,55,55,55,65,,,,
+iim-bangalore/2024-26_admission-process-pgp_rev.pdf,2,"Table 1: Cut-offs for the batch of 2024-26, based on CAT 2023",PGP (MBA),MBA,PWD,50,50,50,60,,,,
+iim-calcutta/2024-26_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,OPEN,80,80,75,85,,,,
+iim-calcutta/2024-26_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,EWS,70,65,65,75,,,,
+iim-calcutta/2024-26_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,NC-OBC,70,65,65,75,,,,
+iim-calcutta/2024-26_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,SC,65,60,60,70,,,,
+iim-calcutta/2024-26_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,ST,55,55,55,65,,,,
+iim-calcutta/2024-26_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,PwD,45,45,45,55,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,General,85,85,85,90,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,General,80,80,80,85,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,General,80,80,80,85,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,EWS,77,77,77,82,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,EWS,72,72,72,77,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,EWS,72,72,72,77,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,NC-OBC,77,77,77,82,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,NC-OBC,72,72,72,77,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,NC-OBC,72,72,72,77,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,SC,55,55,55,65,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,SC,55,55,55,65,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,SC,55,55,55,60,,,,SC MBA-SM total printed as 60 (vs 65 for MBA and MBA-ABM) - as printed
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,ST,50,50,50,60,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,ST,50,50,50,55,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,ST,50,50,50,55,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA,MBA,PWD,50,50,50,60,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-ABM,MBA-ABM,PWD,50,50,50,55,,,,
+iim-lucknow/2024-26_admission-policy-mba.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,MBA-SM,MBA-SM,PWD,50,50,50,55,,,,
+iim-kozhikode/2024-26_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,GEN,75,75,75,85,60,60,60,
+iim-kozhikode/2024-26_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,OBC-NCL/EWS,65,65,65,75,60,60,60,
+iim-kozhikode/2024-26_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,SC,55,55,55,65,55,55,60,
+iim-kozhikode/2024-26_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,ST/PwD,45,45,45,55,55,55,60,
+iim-indore/2024-26_admissions-procedure-pgp.pdf,3,Table 1: CAT 2023 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,General,80,80,80,90,,,,"Column order QA, DILR, VARC, Overall; printed with two decimals (80.00)"
+iim-indore/2024-26_admissions-procedure-pgp.pdf,3,Table 1: CAT 2023 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,EWS,80,80,80,90,,,,
+iim-indore/2024-26_admissions-procedure-pgp.pdf,3,Table 1: CAT 2023 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,NC-OBC,70,70,70,80,,,,
+iim-indore/2024-26_admissions-procedure-pgp.pdf,3,Table 1: CAT 2023 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,SC,55,55,55,60,,,,
+iim-indore/2024-26_admissions-procedure-pgp.pdf,3,Table 1: CAT 2023 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,ST,40,40,40,45,,,,
+iim-indore/2024-26_admissions-procedure-pgp.pdf,3,Table 1: CAT 2023 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,PwD,40,40,40,45,,,,
+iim-shillong/2024-26_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,DA (D),50,50,50,,,,,
+iim-shillong/2024-26_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,ST (T),50,50,50,,,,,
+iim-shillong/2024-26_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,SC (C),60,60,60,,,,,
+iim-shillong/2024-26_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,EWS (E),75,75,75,,,,,
+iim-shillong/2024-26_pgp-admission-process.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,OTHERS (OT),75,75,75,,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,General,,,,96,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,EWS,,,,92,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,NC-OBC,,,,82,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,SC,,,,60,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,ST,,,,50,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,DAP-General,,,,86,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,DAP-EWS,,,,82,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,DAP-NC-OBC,,,,72,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,DAP-SC,,,,50,,,,
+iim-rohtak/2024-26_pgp-admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2023,PGP (MBA),MBA,DAP-ST,,,,40,,,,
+iim-ranchi/2024-26_mba-admission-criteria.pdf,1,Table 1,MBA,MBA,General,73,73,73,94,,,,"Column order QA, DILR, VARC, Total"
+iim-ranchi/2024-26_mba-admission-criteria.pdf,1,Table 1,MBA,MBA,EWS,50,50,50,77,,,,
+iim-ranchi/2024-26_mba-admission-criteria.pdf,1,Table 1,MBA,MBA,NC-OBC,50,50,50,77,,,,
+iim-ranchi/2024-26_mba-admission-criteria.pdf,1,Table 1,MBA,MBA,SC,44,44,44,60,,,,
+iim-ranchi/2024-26_mba-admission-criteria.pdf,1,Table 1,MBA,MBA,ST,25,25,30,40,,,,"Column order QA, DILR, VARC: QA=30, DILR=25, VARC=25"
+iim-ranchi/2024-26_mba-admission-criteria.pdf,1,Table 1,MBA,MBA,DAP,25,25,30,40,,,,"Column order QA, DILR, VARC: QA=30, DILR=25, VARC=25"
+iim-raipur/2024-26_pgp-admission-policy_wayback-20240503.html,,Table 1: Tentative Minimum Cut-offs of CAT-2023 Percentile for Personal Interview process 2024,PGP (MBA),MBA,General,73,73,73,94,,,,"Column order QA, DILR, VRC, Overall"
+iim-raipur/2024-26_pgp-admission-policy_wayback-20240503.html,,Table 1: Tentative Minimum Cut-offs of CAT-2023 Percentile for Personal Interview process 2024,PGP (MBA),MBA,EWS,50,50,50,77,,,,
+iim-raipur/2024-26_pgp-admission-policy_wayback-20240503.html,,Table 1: Tentative Minimum Cut-offs of CAT-2023 Percentile for Personal Interview process 2024,PGP (MBA),MBA,NC-OBC,50,50,50,77,,,,
+iim-raipur/2024-26_pgp-admission-policy_wayback-20240503.html,,Table 1: Tentative Minimum Cut-offs of CAT-2023 Percentile for Personal Interview process 2024,PGP (MBA),MBA,SC,44,44,44,60,,,,
+iim-raipur/2024-26_pgp-admission-policy_wayback-20240503.html,,Table 1: Tentative Minimum Cut-offs of CAT-2023 Percentile for Personal Interview process 2024,PGP (MBA),MBA,ST,30,25,25,40,,,,"Column order QA, DILR, VRC: QA=25, DILR=25, VRC=30. Note IIM Ranchi 2024-26 (same numbers otherwise) prints ST/DAP as QA=30, VARC=25 - the two sources disagree on which section gets 30"
+iim-raipur/2024-26_pgp-admission-policy_wayback-20240503.html,,Table 1: Tentative Minimum Cut-offs of CAT-2023 Percentile for Personal Interview process 2024,PGP (MBA),MBA,DAP,30,25,25,40,,,,"Same as ST row: QA=25, DILR=25, VRC=30; IIM Ranchi prints the 30/25 swapped"
+iim-tiruchirappalli/2024-26_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for Personal Interview (PI),PGPM (MBA),MBA,General,73,73,73,94,,,,Table heading is the text 'Cut-Off Percentiles for Different CAT Sections' (no 'A. Criteria...' caption inside the table HTML)
+iim-tiruchirappalli/2024-26_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for Personal Interview (PI),PGPM (MBA),MBA,EWS,50,50,50,77,,,,
+iim-tiruchirappalli/2024-26_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for Personal Interview (PI),PGPM (MBA),MBA,NC-OBC,50,50,50,77,,,,
+iim-tiruchirappalli/2024-26_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for Personal Interview (PI),PGPM (MBA),MBA,SC,44,44,44,60,,,,
+iim-tiruchirappalli/2024-26_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for Personal Interview (PI),PGPM (MBA),MBA,ST,25,25,30,40,,,,
+iim-tiruchirappalli/2024-26_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for Personal Interview (PI),PGPM (MBA),MBA,DAP,25,25,30,40,,,,
+iim-udaipur/2024-26_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,General,73,73,73,94,,,,
+iim-udaipur/2024-26_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,EWS,50,50,50,77,,,,
+iim-udaipur/2024-26_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,NC-OBC,50,50,50,77,,,,
+iim-udaipur/2024-26_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,SC,44,44,44,60,,,,
+iim-udaipur/2024-26_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,ST,25,25,30,40,,,,
+iim-udaipur/2024-26_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,DAP,25,25,30,40,,,,
+iim-nagpur/2024-26_mba-admissions-policy.html,,Table 2. CAT 2023 sectional cut offs for different categories,MBA,MBA,General,73,73,73,94,,,,
+iim-nagpur/2024-26_mba-admissions-policy.html,,Table 2. CAT 2023 sectional cut offs for different categories,MBA,MBA,EWS,50,50,50,77,,,,
+iim-nagpur/2024-26_mba-admissions-policy.html,,Table 2. CAT 2023 sectional cut offs for different categories,MBA,MBA,NC-OBC,50,50,50,77,,,,
+iim-nagpur/2024-26_mba-admissions-policy.html,,Table 2. CAT 2023 sectional cut offs for different categories,MBA,MBA,SC,44,44,44,60,,,,
+iim-nagpur/2024-26_mba-admissions-policy.html,,Table 2. CAT 2023 sectional cut offs for different categories,MBA,MBA,ST,25,25,30,40,,,,
+iim-nagpur/2024-26_mba-admissions-policy.html,,Table 2. CAT 2023 sectional cut offs for different categories,MBA,MBA,DAP (Horizontal Reservation),25,25,30,40,,,,
+iim-visakhapatnam/2024-26_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2024-26 based on CAT 2023,PGP (MBA),MBA,Un-reserved,70,70,70,82,,,,
+iim-visakhapatnam/2024-26_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2024-26 based on CAT 2023,PGP (MBA),MBA,EWS,63,63,63,72,,,,
+iim-visakhapatnam/2024-26_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2024-26 based on CAT 2023,PGP (MBA),MBA,NC-OBC,63,63,63,72,,,,
+iim-visakhapatnam/2024-26_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2024-26 based on CAT 2023,PGP (MBA),MBA,SC,40,40,40,50,,,,
+iim-visakhapatnam/2024-26_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2024-26 based on CAT 2023,PGP (MBA),MBA,ST,30,30,30,40,,,,
+iim-visakhapatnam/2024-26_pgp-admission-process-criteria.html,,Table 1: First Shortlist for the PGP batch of 2024-26 based on CAT 2023,PGP (MBA),MBA,PwD,30,30,30,40,,,,
+cap/2024-26_cap2024_pi-shortlisting-criteria_iimj.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA,MBA,General,73,73,73,94,,,,Source file appears to be the IIM Jammu CAP-2024 PDF (same content as iim-jammu/2024-26_cap2024-pi-shortlisting-criteria.pdf)
+cap/2024-26_cap2024_pi-shortlisting-criteria_iimj.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA,MBA,EWS,50,50,50,77,,,,
+cap/2024-26_cap2024_pi-shortlisting-criteria_iimj.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA,MBA,NC-OBC,50,50,50,77,,,,
+cap/2024-26_cap2024_pi-shortlisting-criteria_iimj.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA,MBA,SC,44,44,44,60,,,,
+cap/2024-26_cap2024_pi-shortlisting-criteria_iimj.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA,MBA,ST,25,25,30,40,,,,
+cap/2024-26_cap2024_pi-shortlisting-criteria_iimj.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA,MBA,DAP,25,25,30,40,,,,
+iim-jammu/2024-26_cap2024-pi-shortlisting-criteria.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA & MBA (HA&HM),MBA,General,73,73,73,94,,,,
+iim-jammu/2024-26_cap2024-pi-shortlisting-criteria.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA & MBA (HA&HM),MBA,EWS,50,50,50,77,,,,
+iim-jammu/2024-26_cap2024-pi-shortlisting-criteria.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA & MBA (HA&HM),MBA,NC-OBC,50,50,50,77,,,,
+iim-jammu/2024-26_cap2024-pi-shortlisting-criteria.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA & MBA (HA&HM),MBA,SC,44,44,44,60,,,,
+iim-jammu/2024-26_cap2024-pi-shortlisting-criteria.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA & MBA (HA&HM),MBA,ST,25,25,30,40,,,,
+iim-jammu/2024-26_cap2024-pi-shortlisting-criteria.pdf,1,CAP2023Shortlisting Criteria [sic: CAP 2024],MBA & MBA (HA&HM),MBA,DAP,25,25,30,40,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General / Male,72,72,72,91,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General / Female,71,71,71,89,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General / Transgender,71,71,71,89,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS / Male,48,48,48,74,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS / Female,47,47,47,72,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS / Transgender,47,47,47,72,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC / Male,48,48,48,74,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC / Female,47,47,47,72,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC / Transgender,47,47,47,72,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC / Male,42,42,42,54,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC / Female,41,41,41,52,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC / Transgender,41,41,41,52,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST / Male,24,24,29,32,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST / Female,23,23,28,30,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST / Transgender,23,23,28,30,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,PwD / Male,24,24,29,32,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,PwD / Female,23,23,28,30,,,,
+iim-jammu/2024-26_sap2024-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2024 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,PwD / Transgender,23,23,28,30,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,General,73,73,73,94,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,EWS,50,50,50,77,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,NC-OBC,50,50,50,77,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,SC,44,44,44,60,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,ST,25,25,30,40,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,PwD,25,25,30,40,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,General,72,72,72,91,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,EWS,49,49,49,76,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,NC-OBC,49,49,49,76,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,SC,43,43,43,58,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,ST,25,25,30,35,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,PWD,25,25,30,35,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,General,71,71,71,90,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,EWS,48,48,48,73,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,NC-OBC,48,48,48,73,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,SC,42,42,42,56,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,ST,24,24,30,34,,,,
+iim-bodh-gaya/2024-26_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,PWD,24,24,30,34,,,,
+iim-amritsar/2024-26_mba-admission-policy_page_wayback-20231206.html,,Table 1: Minimum Percentile Scores applicable to CAT2023 for the MBA batch of 2024-2026,MBA,MBA,General,75,75,80,88,,,,"Header order QA, DILR, VARC but labelled Section-1/2/3 respectively, whereas in CAT Section-1 is VARC and Section-3 is QA. Mapped by header name (QA=80, VARC=75); if the Section numbers are right instead, VARC=80 and QA=75"
+iim-amritsar/2024-26_mba-admission-policy_page_wayback-20231206.html,,Table 1: Minimum Percentile Scores applicable to CAT2023 for the MBA batch of 2024-2026,MBA,MBA,EWS,75,75,80,88,,,,Same header ambiguity as General row (QA labelled Section-1)
+iim-amritsar/2024-26_mba-admission-policy_page_wayback-20231206.html,,Table 1: Minimum Percentile Scores applicable to CAT2023 for the MBA batch of 2024-2026,MBA,MBA,Non Creamy Other Backward Classes (NC-OBC),60,60,65,78,,,,"Same header ambiguity (QA labelled Section-1): QA=65, VARC=60 by name"
+iim-amritsar/2024-26_mba-admission-policy_page_wayback-20231206.html,,Table 1: Minimum Percentile Scores applicable to CAT2023 for the MBA batch of 2024-2026,MBA,MBA,Scheduled Castes (SC),50,50,55,55,,,,"Same header ambiguity (QA labelled Section-1): QA=55, VARC=50 by name"
+iim-amritsar/2024-26_mba-admission-policy_page_wayback-20231206.html,,Table 1: Minimum Percentile Scores applicable to CAT2023 for the MBA batch of 2024-2026,MBA,MBA,Scheduled Tribes (ST),35,35,35,40,,,,
+iim-amritsar/2024-26_mba-admission-policy_page_wayback-20231206.html,,Table 1: Minimum Percentile Scores applicable to CAT2023 for the MBA batch of 2024-2026,MBA,MBA,Persons with Disabilities (PwD),35,35,35,40,,,,
+iim-sambalpur/2024-26_mba-admission-policy.pdf,2,Table 1: Short listing criteria for the PI process,MBA,MBA,GENERAL**,73,73,73,94,,,,
+iim-sambalpur/2024-26_mba-admission-policy.pdf,2,Table 1: Short listing criteria for the PI process,MBA,MBA,General (** female candidates),65,65,65,80,,,,From footnote (a): overall >= 80 with sectional cut-offs of 65 for General female candidates
+iim-sambalpur/2024-26_mba-admission-policy.pdf,2,Table 1: Short listing criteria for the PI process,MBA,MBA,General (** candidates with a minimum work experience of 12 months),65,65,65,80,,,,"From footnote (b): work experience >= 12 months, overall >= 80, sectional 65"
+iim-sambalpur/2024-26_mba-admission-policy.pdf,2,Table 1: Short listing criteria for the PI process,MBA,MBA,NC-OBC,50,50,50,77,,,,
+iim-sambalpur/2024-26_mba-admission-policy.pdf,2,Table 1: Short listing criteria for the PI process,MBA,MBA,SC,44,44,44,60,,,,
+iim-sambalpur/2024-26_mba-admission-policy.pdf,2,Table 1: Short listing criteria for the PI process,MBA,MBA,ST,25,25,30,40,,,,
+iim-sambalpur/2024-26_mba-admission-policy.pdf,2,Table 1: Short listing criteria for the PI process,MBA,MBA,DAP,25,25,30,40,,,,
+iim-sambalpur/2024-26_mba-admission-policy.pdf,2,Table 1: Short listing criteria for the PI process,MBA,MBA,EWS,50,50,50,77,,,,
+iim-mumbai/2024-26_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,OPEN,80,80,75,85,,,,
+iim-mumbai/2024-26_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,NC-OBC,70,65,65,75,,,,
+iim-mumbai/2024-26_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,EWS,70,65,65,75,,,,
+iim-mumbai/2024-26_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,SC,65,60,60,70,,,,
+iim-mumbai/2024-26_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,ST,55,55,55,65,,,,
+iim-mumbai/2024-26_mba-admission-policy.pdf,2-3,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,PwD,45,45,45,55,,,,
+iim-ahmedabad/2023-25_shortlisting-criteria-pgp.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile Ranks,PGP (MBA),MBA,"General, EWS",70,70,70,80,,,,
+iim-ahmedabad/2023-25_shortlisting-criteria-pgp.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile Ranks,PGP (MBA),MBA,"NC-OBC, Transgender",65,65,65,75,,,,
+iim-ahmedabad/2023-25_shortlisting-criteria-pgp.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile Ranks,PGP (MBA),MBA,SC,60,60,60,70,,,,
+iim-ahmedabad/2023-25_shortlisting-criteria-pgp.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile Ranks,PGP (MBA),MBA,ST,50,50,50,60,,,,
+iim-ahmedabad/2023-25_shortlisting-criteria-pgp.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile Ranks,PGP (MBA),MBA,"PwD (General, EWS, NC-OBC, Transgender, SC)",60,60,60,70,,,,
+iim-ahmedabad/2023-25_shortlisting-criteria-pgp.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile Ranks,PGP (MBA),MBA,PwD (ST),50,50,50,60,,,,
+iim-bangalore/2023-25_admission-process-pgp_rev-jan2023.pdf,2,Table 1: For the batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,General,80,80,80,85,,,,
+iim-bangalore/2023-25_admission-process-pgp_rev-jan2023.pdf,2,Table 1: For the batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,NC-OBC,70,70,70,75,,,,
+iim-bangalore/2023-25_admission-process-pgp_rev-jan2023.pdf,2,Table 1: For the batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,EWS,70,70,70,75,,,,
+iim-bangalore/2023-25_admission-process-pgp_rev-jan2023.pdf,2,Table 1: For the batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,SC,60,60,60,70,,,,
+iim-bangalore/2023-25_admission-process-pgp_rev-jan2023.pdf,2,Table 1: For the batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,ST,55,55,55,65,,,,
+iim-bangalore/2023-25_admission-process-pgp_rev-jan2023.pdf,2,Table 1: For the batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,PWD,50,50,50,60,,,,
+iim-calcutta/2023-25_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,OPEN,80,80,75,85,,,,
+iim-calcutta/2023-25_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,NC-OBC,70,65,65,75,,,,
+iim-calcutta/2023-25_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,EWS,70,65,65,75,,,,
+iim-calcutta/2023-25_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,SC,65,60,60,70,,,,
+iim-calcutta/2023-25_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,ST,55,55,55,65,,,,
+iim-calcutta/2023-25_admission-policy-mba.html,,Table 1: Minimum requirements of CAT percentiles for Stage I,MBA,MBA,PwD,45,45,45,55,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP,MBA,General,85,85,85,90,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-ABM,MBA-ABM,General,80,80,80,85,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-SM,MBA-SM,General,80,80,80,85,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP,MBA,EWS,77,77,77,82,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-ABM,MBA-ABM,EWS,72,72,72,77,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-SM,MBA-SM,EWS,72,72,72,77,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP,MBA,NC-OBC,77,77,77,82,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-ABM,MBA-ABM,NC-OBC,72,72,72,77,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-SM,MBA-SM,NC-OBC,72,72,72,77,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP,MBA,SC,55,55,55,65,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-ABM,MBA-ABM,SC,55,55,55,65,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-SM,MBA-SM,SC,55,55,55,60,,,,SC PGP-SM total printed as 60 (vs 65 for PGP and PGP-ABM) - as printed
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP,MBA,ST,50,50,50,60,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-ABM,MBA-ABM,ST,50,50,50,55,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-SM,MBA-SM,ST,50,50,50,55,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP,MBA,PwD,50,50,50,60,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-ABM,MBA-ABM,PwD,50,50,50,55,,,,
+iim-lucknow/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Sectional and Total Cut-off Percentile for Shortlisting for WAT-PI Stage,PGP-SM,MBA-SM,PwD,50,50,50,55,,,,
+iim-kozhikode/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,GEN,75,75,75,85,60,60,60,
+iim-kozhikode/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,NC-OBC/EWS,65,65,65,75,60,60,60,
+iim-kozhikode/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,SC,55,55,55,65,55,55,60,
+iim-kozhikode/2023-25_admission-policy-pgp.pdf,1,Table 1: Minimum Eligibility Criteria,PGP (MBA),MBA,ST/PwD,45,45,45,55,55,55,60,
+iim-indore/2023-25_admission-procedure-pgp-domestic.pdf,3,Table 1: CAT 2022 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,General,80,80,80,90,,,,"Column order QA, DILR, VARC, Overall; printed with two decimals (80.00)"
+iim-indore/2023-25_admission-procedure-pgp-domestic.pdf,3,Table 1: CAT 2022 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,EWS,80,80,80,90,,,,
+iim-indore/2023-25_admission-procedure-pgp-domestic.pdf,3,Table 1: CAT 2022 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,NC-OBC,70,70,70,80,,,,
+iim-indore/2023-25_admission-procedure-pgp-domestic.pdf,3,Table 1: CAT 2022 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,SC,55,55,55,60,,,,
+iim-indore/2023-25_admission-procedure-pgp-domestic.pdf,3,Table 1: CAT 2022 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,ST,40,40,40,45,,,,
+iim-indore/2023-25_admission-procedure-pgp-domestic.pdf,3,Table 1: CAT 2022 Sectional and Overall Percentile Cut-offs,PGP (MBA),MBA,PwD,40,40,40,45,,,,
+iim-shillong/2023-25_pgp-admission-process_2022-12.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,DA (D),50,50,50,,,,,
+iim-shillong/2023-25_pgp-admission-process_2022-12.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,ST (T),50,50,50,,,,,
+iim-shillong/2023-25_pgp-admission-process_2022-12.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,SC (C),60,60,60,,,,,
+iim-shillong/2023-25_pgp-admission-process_2022-12.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,EWS (E),75,75,75,,,,,
+iim-shillong/2023-25_pgp-admission-process_2022-12.pdf,1,Table 1: Minimum percentile requirements for shortlisting in various categories,PGP (MBA),MBA,OTHERS (OT),75,75,75,,,,,
+iim-rohtak/2023-25_admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2022,PGP (MBA),MBA,General,,,,95,,,,
+iim-rohtak/2023-25_admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2022,PGP (MBA),MBA,EWS,,,,90,,,,
+iim-rohtak/2023-25_admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2022,PGP (MBA),MBA,NC-OBC,,,,78,,,,
+iim-rohtak/2023-25_admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2022,PGP (MBA),MBA,SC,,,,55,,,,
+iim-rohtak/2023-25_admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2022,PGP (MBA),MBA,ST,,,,30,,,,
+iim-rohtak/2023-25_admission-policy.pdf,1,Table-1 Minimum eligibility criteria based on CAT Score-2022,PGP (MBA),MBA,DAP,,,,30,,,,
+iim-raipur/2023-25_pgp-admission-policy.html,,Table 1: Tentative Minimum Cut-offs of CAT-2022 Percentile for Personal Interview process 2023,PGP (MBA),MBA,General,70,70,70,92,,,,"Column order QA, DILR, VRC, Overall"
+iim-raipur/2023-25_pgp-admission-policy.html,,Table 1: Tentative Minimum Cut-offs of CAT-2022 Percentile for Personal Interview process 2023,PGP (MBA),MBA,EWS,40,40,40,70,,,,
+iim-raipur/2023-25_pgp-admission-policy.html,,Table 1: Tentative Minimum Cut-offs of CAT-2022 Percentile for Personal Interview process 2023,PGP (MBA),MBA,NC-OBC,45,45,45,74,,,,
+iim-raipur/2023-25_pgp-admission-policy.html,,Table 1: Tentative Minimum Cut-offs of CAT-2022 Percentile for Personal Interview process 2023,PGP (MBA),MBA,SC,35,35,35,54,,,,
+iim-raipur/2023-25_pgp-admission-policy.html,,Table 1: Tentative Minimum Cut-offs of CAT-2022 Percentile for Personal Interview process 2023,PGP (MBA),MBA,ST,32.5,32,25,40,,,,"Column order QA, DILR, VRC: QA=25, DILR=32, VRC=32.5"
+iim-raipur/2023-25_pgp-admission-policy.html,,Table 1: Tentative Minimum Cut-offs of CAT-2022 Percentile for Personal Interview process 2023,PGP (MBA),MBA,DAP,32.5,32,25,40,,,,"Column order QA, DILR, VRC: QA=25, DILR=32, VRC=32.5"
+iim-tiruchirappalli/2023-25_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for PI,PGPM (MBA),MBA,General,70,70,70,92,,,,"Column order Overall, VARC, DILR, QA"
+iim-tiruchirappalli/2023-25_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for PI,PGPM (MBA),MBA,EWS,40,40,40,70,,,,
+iim-tiruchirappalli/2023-25_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for PI,PGPM (MBA),MBA,NC-OBC,45,45,45,74,,,,
+iim-tiruchirappalli/2023-25_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for PI,PGPM (MBA),MBA,SC,35,35,35,54,,,,
+iim-tiruchirappalli/2023-25_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for PI,PGPM (MBA),MBA,ST,25,32,32.5,40,,,,"Column order Overall, VARC, DILR, QA: VARC=25, DILR=32, QA=32.5. IIM Raipur 2023-25 prints the same row with QA=25 and VRC=32.5 (swapped)"
+iim-tiruchirappalli/2023-25_pgpm-admission-policy.html,,A. Criteria for shortlisting candidates for PI,PGPM (MBA),MBA,DAP,25,32,32.5,40,,,,Same as ST row; IIM Raipur 2023-25 has VARC/QA swapped
+iim-udaipur/2023-25_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,General,70,70,70,92,,,,
+iim-udaipur/2023-25_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,EWS,40,40,40,70,,,,
+iim-udaipur/2023-25_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,NC-OBC,45,45,45,74,,,,
+iim-udaipur/2023-25_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,SC,35,35,35,54,,,,
+iim-udaipur/2023-25_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,ST,25,32,32.5,40,,,,
+iim-udaipur/2023-25_mba-admission-policy.html,,1. Selection Criteria for Short listing to PI process,MBA,MBA,DAP,25,32,32.5,40,,,,
+iim-kashipur/2023-25_mba-admission-policy-domestic.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile for each category to be used for selecting eligible candidates for PI,MBA,MBA,General,70,70,70,92,,,,"Column order QA, DILR, VRC, Total"
+iim-kashipur/2023-25_mba-admission-policy-domestic.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile for each category to be used for selecting eligible candidates for PI,MBA,MBA,EWS,40,40,40,70,,,,
+iim-kashipur/2023-25_mba-admission-policy-domestic.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile for each category to be used for selecting eligible candidates for PI,MBA,MBA,NC-OBC,45,45,45,74,,,,
+iim-kashipur/2023-25_mba-admission-policy-domestic.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile for each category to be used for selecting eligible candidates for PI,MBA,MBA,SC,35,35,35,54,,,,
+iim-kashipur/2023-25_mba-admission-policy-domestic.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile for each category to be used for selecting eligible candidates for PI,MBA,MBA,ST,25,32,32.5,40,,,,"Column order QA, DILR, VRC: QA=32.5, DILR=32, VRC=25"
+iim-kashipur/2023-25_mba-admission-policy-domestic.pdf,1,Table 1: Minimum Cut-offs of CAT-2022 Percentile for each category to be used for selecting eligible candidates for PI,MBA,MBA,DAP,25,32,32.5,40,,,,"Column order QA, DILR, VRC: QA=32.5, DILR=32, VRC=25"
+iim-nagpur/2023-25_mba-admissions-policy.html,,Table 2. Minimum CAT-2022 Percentile,MBA,MBA,General,65,65,65,90,,,,Table 2 also carries a stray 'Total Seats | 240' row copied from Table 1
+iim-nagpur/2023-25_mba-admissions-policy.html,,Table 2. Minimum CAT-2022 Percentile,MBA,MBA,EWS,60,60,60,80,,,,
+iim-nagpur/2023-25_mba-admissions-policy.html,,Table 2. Minimum CAT-2022 Percentile,MBA,MBA,NC-OBC,65,65,65,76.5,,,,NC-OBC sectionals (65) printed higher than EWS (60) - as printed
+iim-nagpur/2023-25_mba-admissions-policy.html,,Table 2. Minimum CAT-2022 Percentile,MBA,MBA,SC,50,50,50,60,,,,
+iim-nagpur/2023-25_mba-admissions-policy.html,,Table 2. Minimum CAT-2022 Percentile,MBA,MBA,ST,35,35,35,40,,,,
+iim-nagpur/2023-25_mba-admissions-policy.html,,Table 2. Minimum CAT-2022 Percentile,MBA,MBA,DAP (Horizontal Reservation),32,32,32,40,,,,
+iim-visakhapatnam/2023-25_pgp-admissions-process.pdf,2,Table 1: First Shortlist for the PGP batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,Un-reserved,70,70,70,80,,,,
+iim-visakhapatnam/2023-25_pgp-admissions-process.pdf,2,Table 1: First Shortlist for the PGP batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,EWS,63,63,63,72,,,,
+iim-visakhapatnam/2023-25_pgp-admissions-process.pdf,2,Table 1: First Shortlist for the PGP batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,NC-OBC,63,63,63,72,,,,
+iim-visakhapatnam/2023-25_pgp-admissions-process.pdf,2,Table 1: First Shortlist for the PGP batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,SC,40,40,40,45,,,,
+iim-visakhapatnam/2023-25_pgp-admissions-process.pdf,2,Table 1: First Shortlist for the PGP batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,ST,30,30,30,35,,,,
+iim-visakhapatnam/2023-25_pgp-admissions-process.pdf,2,Table 1: First Shortlist for the PGP batch of 2023-25 based on CAT 2022,PGP (MBA),MBA,PwD,30,30,30,35,,,,
+cap/2023-25_cap2023-shortlisting-criteria_from-iim-udaipur.pdf,1,Shortlisting Criteria,MBA,MBA,General,70,70,70,92,,,,
+cap/2023-25_cap2023-shortlisting-criteria_from-iim-udaipur.pdf,1,Shortlisting Criteria,MBA,MBA,EWS,40,40,40,70,,,,
+cap/2023-25_cap2023-shortlisting-criteria_from-iim-udaipur.pdf,1,Shortlisting Criteria,MBA,MBA,NC-OBC,45,45,45,74,,,,
+cap/2023-25_cap2023-shortlisting-criteria_from-iim-udaipur.pdf,1,Shortlisting Criteria,MBA,MBA,SC,35,35,35,54,,,,
+cap/2023-25_cap2023-shortlisting-criteria_from-iim-udaipur.pdf,1,Shortlisting Criteria,MBA,MBA,ST,25,32,32.5,40,,,,
+cap/2023-25_cap2023-shortlisting-criteria_from-iim-udaipur.pdf,1,Shortlisting Criteria,MBA,MBA,PwD,25,32,32.5,40,,,,Key label is 'PwD' but the source row is printed as 'DAP'
+iim-jammu/2023-25_cap2023-pi-shortlisting-criteria.pdf,1,CAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General,70,70,70,92,,,,
+iim-jammu/2023-25_cap2023-pi-shortlisting-criteria.pdf,1,CAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS,40,40,40,70,,,,
+iim-jammu/2023-25_cap2023-pi-shortlisting-criteria.pdf,1,CAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC,45,45,45,74,,,,
+iim-jammu/2023-25_cap2023-pi-shortlisting-criteria.pdf,1,CAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC,35,35,35,54,,,,
+iim-jammu/2023-25_cap2023-pi-shortlisting-criteria.pdf,1,CAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST,25,32,32.5,40,,,,
+iim-jammu/2023-25_cap2023-pi-shortlisting-criteria.pdf,1,CAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,DAP,25,32,32.5,40,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General / Male,65,65,65,90,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,General / Female,65,65,65,87,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS / Male,40,40,40,68,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,EWS / Female,40,40,40,65,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC / Male,45,45,45,72,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,NC-OBC / Female,45,45,45,70,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC / Male,33,33,33,52,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,SC / Female,33,33,33,50,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST / Male,25,31.5,30,37,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,ST / Female,25,31.5,30,34,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,PwD / Male,25,31.5,30,37,,,,
+iim-jammu/2023-25_sap2023-pi-shortlisting-criteria.pdf,1,IIM Jammu SAP 2023 Shortlisting Criteria,MBA & MBA (HA&HM),MBA,PwD / Female,25,31.5,30,34,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,General,70,70,70,92,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,EWS,40,40,40,70,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,NC-OBC,45,45,45,74,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,SC,35,35,35,54,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,ST,25,32,32.5,40,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 1: For all candidates (Gender-Neutral),MBA,MBA,PwD,25,32,32.5,40,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,General,65,65,65,90.5,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,EWS,37,37,37,70,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,NC-OBC,41,41,41,74,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,SC,33,33,33,54,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,ST,25,31.5,30,38,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 2: For all candidates (Gender-Neutral),MBA,MBA,PWD,25,31.5,30,38,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,General,65,65,65,87.5,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,EWS,37,37,37,68,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,NC-OBC,41,41,41,72,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,SC,33,33,33,52,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,ST,25,31.5,30,36,,,,
+iim-bodh-gaya/2023-25_mba-pi-shortlisting-criteria.pdf,1,Table 3 For female candidates only (Super-Numerary Girls only),MBA,MBA,PWD,25,31.5,30,36,,,,
+iim-amritsar/2023-25_mba-admission-policy_page_wayback-20230203.html,,Table 1: Minimum Percentile Scores applicable to CAT2022 for the MBA batch of 2023-2025,MBA,MBA,General,75,75,80,85,,,,"Header order QA, DILR, VARC but labelled Section-1/2/3 respectively, whereas in CAT Section-1 is VARC and Section-3 is QA. Mapped by header name (QA=80, VARC=75); if the Section numbers are right instead, VARC=80 and QA=75"
+iim-amritsar/2023-25_mba-admission-policy_page_wayback-20230203.html,,Table 1: Minimum Percentile Scores applicable to CAT2022 for the MBA batch of 2023-2025,MBA,MBA,EWS,75,75,80,85,,,,Same header ambiguity as General row (QA labelled Section-1)
+iim-amritsar/2023-25_mba-admission-policy_page_wayback-20230203.html,,Table 1: Minimum Percentile Scores applicable to CAT2022 for the MBA batch of 2023-2025,MBA,MBA,Non Creamy Other Backward Classes (NC-OBC),60,60,65,75,,,,"Same header ambiguity (QA labelled Section-1): QA=65, VARC=60 by name"
+iim-amritsar/2023-25_mba-admission-policy_page_wayback-20230203.html,,Table 1: Minimum Percentile Scores applicable to CAT2022 for the MBA batch of 2023-2025,MBA,MBA,Scheduled Castes (SC),50,50,55,55,,,,"Same header ambiguity (QA labelled Section-1): QA=55, VARC=50 by name"
+iim-amritsar/2023-25_mba-admission-policy_page_wayback-20230203.html,,Table 1: Minimum Percentile Scores applicable to CAT2022 for the MBA batch of 2023-2025,MBA,MBA,Scheduled Tribes (ST),35,35,35,40,,,,
+iim-amritsar/2023-25_mba-admission-policy_page_wayback-20230203.html,,Table 1: Minimum Percentile Scores applicable to CAT2022 for the MBA batch of 2023-2025,MBA,MBA,Persons with Disabilities (PwD),35,35,35,40,,,,
+iim-sambalpur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for Short listing for PA process,MBA,MBA,GENERAL**,70,70,70,92,,,,
+iim-sambalpur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for Short listing for PA process,MBA,MBA,General (** female candidates),65,65,65,80,,,,"From footnote 1.4: General female overall >= 80, sectional 65"
+iim-sambalpur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for Short listing for PA process,MBA,MBA,General (*** candidates with a minimum work experience of 12 months),65,65,65,80,,,,"From footnote 1.5 (***): work experience >= 12 months, overall >= 80, sectional 65"
+iim-sambalpur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for Short listing for PA process,MBA,MBA,EWS,40,40,40,70,,,,
+iim-sambalpur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for Short listing for PA process,MBA,MBA,NC-OBC,45,45,45,74,,,,
+iim-sambalpur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for Short listing for PA process,MBA,MBA,SC,35,35,35,54,,,,
+iim-sambalpur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for Short listing for PA process,MBA,MBA,ST,25,25,32.5,40,,,,DILR printed as 25 (the CAP 2023 common criteria print DILR=32 for ST) - as printed
+iim-sambalpur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for Short listing for PA process,MBA,MBA,DAP,25,25,32.5,40,,,,DILR printed as 25 (CAP 2023 common criteria print DILR=32 for DAP) - as printed
+iim-sirmaur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for shortlisting the candidates for PI process,MBA,MBA,General,70,70,70,92,,,,
+iim-sirmaur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for shortlisting the candidates for PI process,MBA,MBA,EWS,40,40,40,70,,,,
+iim-sirmaur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for shortlisting the candidates for PI process,MBA,MBA,NC-OBC,45,45,45,74,,,,
+iim-sirmaur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for shortlisting the candidates for PI process,MBA,MBA,SC,35,35,35,54,,,,
+iim-sirmaur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for shortlisting the candidates for PI process,MBA,MBA,ST,25,25,32.5,40,,,,DILR printed as 25 (CAP 2023 common criteria print DILR=32 for ST) - as printed
+iim-sirmaur/2023-25_mba-admission-policy.pdf,2,Table 1: Criteria for shortlisting the candidates for PI process,MBA,MBA,DAP,25,25,32.5,40,,,,DILR printed as 25 (CAP 2023 common criteria print DILR=32 for DAP) - as printed

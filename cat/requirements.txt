@@ -1,0 +1,6 @@
+# cat pipeline dependencies (pdftotext from poppler is also needed for check_verification.py).
+pandas>=2.0
+pyarrow>=14.0
+beautifulsoup4>=4.12
+google-cloud-storage>=2.10
+google-cloud-bigquery>=3.11
