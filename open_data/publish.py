@@ -458,6 +458,25 @@ STAT_DATASETS = [
         ("iiser/clean/iiser_fact_cutoffs.parquet", "iiser/extracted/iiser_cutoffs_2025.csv", "IISER 2025 — Closing IAT rank by institute, programme, category and round", 2025),
      ]},
 
+    {"id": "ccmt", "category": "admissions",
+     "title": "CCMT M.Tech / M.Arch / M.Plan admissions (2021-2026)",
+     "blurb": "Highest and lowest GATE score allotted in every round, institute, programme, eligibility group and category of CCMT, the counselling for PG seats at NITs, IIITs, IIEST and other centrally funded institutes. CCMT's own round-wise data as published (JSON from its results pages; the 2021 special rounds as PDFs), and the table parsed from it. One score can belong to a candidate from any of three GATE years.",
+     "source": {"label": "ccmt.admissions.nic.in", "url": "https://ccmt.admissions.nic.in/or-cr/"},
+     "files": [
+        ("ccmt/raw/2021/ccmt_2021_orcr_getConfiguredORCRInfo_boardId_105012121.json", "CCMT 2021 — Max and min GATE score, Rounds 1-3 (NIC OR-CR data, as published)", "raw", 2021),
+        ("ccmt/raw/2022/ccmt_2022_orcr_getConfiguredORCRInfo_boardId_105012221.json", "CCMT 2022 — Max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2022),
+        ("ccmt/raw/2023/ccmt_2023_orcr_getConfiguredORCRInfo_boardId_105012321.json", "CCMT 2023 — Max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2023),
+        ("ccmt/raw/2024/ccmt_2024_orcr_getConfiguredORCRInfo_boardId_105012421.json", "CCMT 2024 — Max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2024),
+        ("ccmt/raw/2025/ccmt_2025_orcr_getConfiguredORCRInfo_boardId_105012521.json", "CCMT 2025 — Max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2025),
+        ("ccmt/raw/2026/ccmt_2026_orcr_getConfiguredORCRInfo_boardId_105012621.json", "CCMT 2026 — Max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2026),
+        ("ccmt/raw/2021/ccmt_2021_SpecialRound1_MaxMin_GATE_Score_2022030351.pdf", "CCMT 2021 — Special Round 1 max and min GATE score, as published", "raw", 2021),
+        ("ccmt/raw/2021/ccmt_2021_SpecialRound2_MaxMin_GATE_Score_2022030343.pdf", "CCMT 2021 — Special Round 2 max and min GATE score, as published", "raw", 2021),
+        ("ccmt/raw/2021/ccmt_2021_SpecialRound3_cum_NSR_MaxMin_GATE_Score_2022030373-1.pdf", "CCMT 2021 — Special Round 3 cum National Spot Round max and min GATE score, as published", "raw", 2021),
+     ],
+     "parquet_as_extracted": [
+        ("ccmt/clean/ccmt_fact_cutoffs.parquet", "ccmt/extracted/ccmt_cutoffs_2021_2026.csv", "CCMT 2021-2026 — Max and min GATE score by round, institute, programme, group and category", "2021-2026"),
+     ]},
+
     {"id": "collegefees", "category": "admissions",
      "title": "College fees and hostel charges (JoSAA + KCET, 2025-26)",
      "blurb": "Tuition, total institute fees and hostel/mess charges per college, course and seat category, hand-collected from each college's own published fee structure — the source link travels on every row. JoSAA colleges effectively complete; KCET partial (25 colleges); entry-year figures.",
@@ -626,7 +645,7 @@ def main():
 
     def add(dest, data, title, kind, year, fmt, removed=None):
         blob = dst.blob(dest)
-        ctype = {"pdf": "application/pdf", "csv": "text/csv", "zip": "application/zip", "html": "text/html"}.get(fmt, "application/octet-stream")
+        ctype = {"pdf": "application/pdf", "csv": "text/csv", "zip": "application/zip", "html": "text/html", "json": "application/json"}.get(fmt, "application/octet-stream")
         blob.upload_from_string(data, content_type=ctype, timeout=900)
         e = {"title": title, "path": dest, "kind": kind, "year": year,
              "format": fmt.upper(), "bytes": len(data), "sha256": sha(data),
@@ -681,7 +700,7 @@ def main():
 
         def add2(dest, data, title, kind, year, fmt, removed=None):
             blob = dst.blob(dest)
-            ctype = {"pdf": "application/pdf", "csv": "text/csv", "zip": "application/zip", "html": "text/html"}.get(fmt, "application/octet-stream")
+            ctype = {"pdf": "application/pdf", "csv": "text/csv", "zip": "application/zip", "html": "text/html", "json": "application/json"}.get(fmt, "application/octet-stream")
             blob.upload_from_string(data, content_type=ctype, timeout=900)
             e = {"title": title, "path": dest, "kind": kind, "year": year,
                  "format": fmt.upper(), "bytes": len(data), "sha256": sha(data),
