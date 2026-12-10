@@ -64,5 +64,7 @@ Cells printed `-`, `No Post`, `None Qualified`, `No candidate available/applied`
 
 ## PII
 POWERGRID notices list application IDs; NHPC notices list names, registration numbers and a
-date of birth (tie-break). None of that is transcribed. The raw PDFs are private (GCS) and
-**must not be republished as-is**; publish the transcribed CSV instead.
+date of birth (tie-break). None of that is transcribed. Those PDFs are private (GCS) and
+**must not be republished as-is**. `open_data/publish.py` publishes only the seven notices that
+print nothing but cut-offs (BHEL 2016, ONGC 2019 + 2021, POWERGRID's four 2023-24 cut-off sheets)
+and the clean table, whose `source_url` links every row to the company's own copy.

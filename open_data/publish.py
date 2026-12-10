@@ -40,6 +40,13 @@ import sys as _sys
 _sys.modules["_ald_sources"] = _ald_sources  # dataclasses look the module up
 _spec.loader.exec_module(_ald_sources)
 
+# COAP: only the documents that were transcribed (has_values) are republished;
+# index pages, brochures and IIT Bhubaneswar's named selection-list page stay out
+_spec = _ilu.spec_from_file_location("_coap_sources", Path(__file__).resolve().parent.parent / "coap/scripts/sources.py")
+_coap_sources = _ilu.module_from_spec(_spec)
+_sys.modules["_coap_sources"] = _coap_sources
+_spec.loader.exec_module(_coap_sources)
+
 SRC_BUCKET = "avantifellows-external-data"
 DST_BUCKET = "avantifellows-open-data"
 
@@ -458,6 +465,110 @@ STAT_DATASETS = [
         ("iiser/clean/iiser_fact_cutoffs.parquet", "iiser/extracted/iiser_cutoffs_2025.csv", "IISER 2025 — Closing IAT rank by institute, programme, category and round", 2025),
      ]},
 
+    {"id": "ipm", "category": "admissions",
+     "title": "IIM IPM admissions: IPMAT Indore, IPMAT Rohtak, JIPMAT (2023-2026)",
+     "blurb": "Cut-offs for the IIMs' five-year Integrated Programme in Management after Class 12: IIM Indore's RTI summaries (sectional minimum marks and the ATS range of the interview pool), IIM Rohtak's overall minimum marks, IIM Bodh Gaya's JIPMAT result summaries, and the shortlist cut-offs IIM Ranchi and IIM Sirmaur set on the IPMAT Indore marks. The documents as published, and the table read from them. Units differ by exam and year (raw marks, ATS, percentiles): see score_type.",
+     "files": [
+        ("ipm/raw/iim-indore/wayback/RTI-Information_IPM2023.pdf", "IPMAT / JIPMAT — IIM Indore IPMAT 2023, RTI summary of cut-offs (archived copy)", "raw", 2023),
+        ("ipm/raw/iim-indore/wayback/RTI-Information-IPM-IPM-2025-30-Batch.pdf", "IPMAT / JIPMAT — IIM Indore IPMAT 2025, RTI summary of cut-offs (archived copy)", "raw", 2025),
+        ("ipm/raw/iim-indore/RTI-Information-2026-31.pdf", "IPMAT / JIPMAT — IIM Indore IPMAT 2026, RTI summary of cut-offs", "raw", 2026),
+        ("ipm/raw/iim-rohtak/IPMAT_2023_summary.pdf", "IPMAT / JIPMAT — IIM Rohtak IPMAT 2023 summary", "raw", 2023),
+        ("ipm/raw/iim-rohtak/IPMAT_2024_Summary.pdf", "IPMAT / JIPMAT — IIM Rohtak IPMAT 2024 summary", "raw", 2024),
+        ("ipm/raw/iim-rohtak/IPMAT_2025_Summary.pdf", "IPMAT / JIPMAT — IIM Rohtak IPMAT 2025 summary", "raw", 2025),
+        ("ipm/raw/iim-rohtak/IPMAT_2026_Summary.pdf", "IPMAT / JIPMAT — IIM Rohtak IPMAT 2026 summary", "raw", 2026),
+        ("ipm/raw/iim-bodhgaya/IIMBG_IPM_Web_2023-06-26.pdf", "IPMAT / JIPMAT — IIM Bodh Gaya JIPMAT 2023 result summary", "raw", 2023),
+        ("ipm/raw/iim-bodhgaya/IIMBG_IPM_Web_2024-07-22.pdf", "IPMAT / JIPMAT — IIM Bodh Gaya JIPMAT 2024 result summary", "raw", 2024),
+        ("ipm/raw/iim-bodhgaya/IPM_2025_Result-Summary_First_Anouncement.pdf", "IPMAT / JIPMAT — IIM Bodh Gaya JIPMAT 2025 result summary", "raw", 2025),
+        ("ipm/raw/iim-bodhgaya/IPM_2026_Result-Summary_First_Anouncement_Updated.pdf", "IPMAT / JIPMAT — IIM Bodh Gaya JIPMAT 2026 result summary", "raw", 2026),
+        ("ipm/raw/iim-ranchi/wayback/announcement_2024-06-10401_IPM-24-29-PI-shortlisting.html", "IPMAT / JIPMAT — IIM Ranchi IPM 2024 interview-shortlist cut-offs (archived page)", "raw", 2024),
+        ("ipm/raw/iim-sirmaur/bms-admissions-policy-2026_2026-12-10.html", "IPMAT / JIPMAT — IIM Sirmaur BMS 2026 admissions policy with shortlist cut-offs (page)", "raw", 2026),
+     ],
+     "parquet_as_extracted": [
+        ("ipm/clean/ipm_fact_cutoffs.parquet", "ipm/extracted/ipm_cutoffs_2023_2026.csv", "IPMAT / JIPMAT — Cut-offs by institute, exam, year, stage, category and section", "2023-2026"),
+     ]},
+
+    {"id": "gate", "category": "admissions",
+     "title": "GATE qualifying marks (2021-2026)",
+     "blurb": "The qualifying (pass) marks and GATE scores for every paper and category group, with registered, appeared and qualified counts and each paper's mean and standard deviation: the organising IIT's or IISc's own results documents, and the table read from them. 2022 is missing: IIT Kharagpur published no per-paper table. Qualifying is not admission or a job; M.Tech and PSU cut-offs are much higher (see CCMT, COAP and PSU below).",
+     "source": {"label": "gate2026.iitg.ac.in (each year's organising institute)", "url": "https://gate2026.iitg.ac.in/cut-off.html"},
+     "files": [
+        ("gate/raw/gate-qualifying/2021/GATE2021_Qualifying_Marks_gdrive_1dw23pAtKVv3KD9X_roxv_lqmOCVue9zj.pdf", "GATE — 2021 qualifying marks by paper (IIT Bombay), as published", "raw", 2021),
+        ("gate/raw/gate-qualifying/2023/GATE2023_Statistical_Report_WEB.pdf", "GATE — 2023 statistical report (IIT Kanpur), archived copy", "raw", 2023),
+        ("gate/raw/gate-qualifying/2024/GATE2024StatisticalAndPerformanceReportWebVersion.pdf", "GATE — 2024 statistical and performance report (IISc Bengaluru), as published", "raw", 2024),
+        ("gate/raw/gate-qualifying/2024/gate2024_iisc_cut-off-marks.html", "GATE — 2024 cut-off marks page (IISc Bengaluru), as published", "raw", 2024),
+        ("gate/raw/gate-qualifying/2025/GATE2025StatisticalAndPerformanceReportWebVersion.pdf", "GATE — 2025 statistical and performance report (IIT Roorkee), as published", "raw", 2025),
+        ("gate/raw/gate-qualifying/2025/gate2025_iitr_cut-off-marks.html", "GATE — 2025 cut-off marks page (IIT Roorkee), as published", "raw", 2025),
+        ("gate/raw/gate-qualifying/2026/GATE_2026_Statistical_And_Performance_Report_Web_Version.pdf", "GATE — 2026 statistical and performance report (IIT Guwahati), as published", "raw", 2026),
+        ("gate/raw/gate-qualifying/2026/gate2026_iitg_cut-off.html", "GATE — 2026 cut-off marks page (IIT Guwahati), as published", "raw", 2026),
+     ],
+     "parquet_as_extracted": [
+        ("gate/clean/gate_fact_qualifying_marks.parquet", "gate/extracted/gate_qualifying_marks_2021_2026.csv", "GATE — Qualifying marks and scores by year, paper and category, with candidate counts", "2021-2026"),
+     ]},
+
+    {"id": "ccmt", "category": "admissions",
+     "title": "CCMT M.Tech / M.Arch / M.Plan admissions (2021-2026)",
+     "blurb": "Highest and lowest GATE score allotted in every round, institute, programme, eligibility group and category of CCMT, the counselling for PG seats at NITs, IIITs, IIEST and other centrally funded institutes. CCMT's own round-wise data as published (JSON from its results pages; the 2021 special rounds as PDFs), and the table parsed from it. One score can belong to a candidate from any of three GATE years.",
+     "source": {"label": "ccmt.admissions.nic.in", "url": "https://ccmt.admissions.nic.in/or-cr/"},
+     "files": [
+        ("ccmt/raw/2021/ccmt_2021_orcr_getConfiguredORCRInfo_boardId_105012121.json", "CCMT (NIT M.Tech) — 2021 max and min GATE score, Rounds 1-3 (NIC OR-CR data, as published)", "raw", 2021),
+        ("ccmt/raw/2022/ccmt_2022_orcr_getConfiguredORCRInfo_boardId_105012221.json", "CCMT (NIT M.Tech) — 2022 max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2022),
+        ("ccmt/raw/2023/ccmt_2023_orcr_getConfiguredORCRInfo_boardId_105012321.json", "CCMT (NIT M.Tech) — 2023 max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2023),
+        ("ccmt/raw/2024/ccmt_2024_orcr_getConfiguredORCRInfo_boardId_105012421.json", "CCMT (NIT M.Tech) — 2024 max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2024),
+        ("ccmt/raw/2025/ccmt_2025_orcr_getConfiguredORCRInfo_boardId_105012521.json", "CCMT (NIT M.Tech) — 2025 max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2025),
+        ("ccmt/raw/2026/ccmt_2026_orcr_getConfiguredORCRInfo_boardId_105012621.json", "CCMT (NIT M.Tech) — 2026 max and min GATE score, all six rounds (NIC OR-CR data, as published)", "raw", 2026),
+        ("ccmt/raw/2021/ccmt_2021_SpecialRound1_MaxMin_GATE_Score_2022030351.pdf", "CCMT (NIT M.Tech) — 2021 Special Round 1 max and min GATE score, as published", "raw", 2021),
+        ("ccmt/raw/2021/ccmt_2021_SpecialRound2_MaxMin_GATE_Score_2022030343.pdf", "CCMT (NIT M.Tech) — 2021 Special Round 2 max and min GATE score, as published", "raw", 2021),
+        ("ccmt/raw/2021/ccmt_2021_SpecialRound3_cum_NSR_MaxMin_GATE_Score_2022030373-1.pdf", "CCMT (NIT M.Tech) — 2021 Special Round 3 cum National Spot Round max and min GATE score, as published", "raw", 2021),
+     ],
+     "parquet_as_extracted": [
+        ("ccmt/clean/ccmt_fact_cutoffs.parquet", "ccmt/extracted/ccmt_cutoffs_2021_2026.csv", "CCMT (NIT M.Tech) — Max and min GATE score by year, round, institute, programme, group and category (2021-2026)", "2021-2026"),
+     ]},
+
+    {"id": "coap", "category": "admissions",
+     "title": "IIT / IISc M.Tech admissions through COAP (2020-2026)",
+     "blurb": "GATE score cut-offs for M.Tech (and some M.Des) at IISc and 17 IITs. COAP is only the portal where offers are accepted; each institute publishes its own cut-off document, in its own layout, if it publishes one at all. The 42 documents that print values, as published (zipped), and the table transcribed from them, every value checked against its page. Institutes publish different things (last admitted, round-wise opening and closing, shortlisting): see the stage and value_label columns.",
+     "zip_files": [
+        ("coap/raw/coap_institute_cutoff_documents_2020_2026.zip", "IIT M.Tech (COAP) — Institute cut-off documents, IISc and 17 IITs, as published (42 files, zipped)", "2020-2026",
+         [f"coap/raw/{d.file}" for d in _coap_sources.DOCS if d.has_values]),
+     ],
+     "parquet_as_extracted": [
+        ("coap/clean/coap_fact_cutoffs.parquet", "coap/extracted/coap_cutoffs_2020_2026.csv", "IIT M.Tech (COAP) — GATE score cut-offs by institute, year, programme, category, stage and round", "2020-2026"),
+     ]},
+
+    # POWERGRID 2025 notices print candidates' application IDs, NHPC notices
+    # their names, registration numbers and dates of birth: never republished.
+    # Their values are in the table, with the official link on every row.
+    {"id": "psu", "category": "admissions",
+     "title": "PSU recruitment through GATE: cut-offs (2016-2025)",
+     "blurb": "GATE marks or scores of the last candidate called for interview or finally selected, by post and category, at POWERGRID, NHPC, ONGC and BHEL: recruitment thresholds set by each company, not GATE qualifying marks. The notices that print only cut-offs, as published, and the table transcribed from all of them. POWERGRID's 2025 and NHPC's notices also list candidates' IDs, names and dates of birth, so they are not re-hosted; the table links each to the company's site.",
+     "files": [
+        ("psu/raw/bhel_ET_2016_CUT-OFF.pdf", "PSU recruitment via GATE — BHEL Engineer Trainees 2016, interview and final-selection cut-offs", "raw", 2016),
+        ("psu/raw/ongc_2877_79_CUTOFF_TO_BE_LOADED.pdf", "PSU recruitment via GATE — ONGC Graduate Trainees, GATE 2019 score cut-offs for shortlisting", "raw", 2019),
+        ("psu/raw/ongc_1628_postwise_gt2021.pdf", "PSU recruitment via GATE — ONGC Graduate Trainees (Advt 3/2021), GATE 2021 score cut-offs for shortlisting", "raw", 2021),
+        ("psu/raw/powergrid_Cutoff_Marks_All_Discipline.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees through GATE 2023, GD and interview cut-offs", "raw", 2023),
+        ("psu/raw/powergrid_Cut-Off-Marks-Engr-Trainee.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees (Advt CC/11/2023), GATE 2023 interview cut-offs", "raw", 2023),
+        ("psu/raw/powergrid_CutOffMarksEngrTrainee.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees, GATE 2024 interview cut-offs", "raw", 2024),
+        ("psu/raw/powergrid_Cut_Off_Marks_GATE_2024_2nd_Round.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees, GATE 2024 second-round interview cut-offs", "raw", 2024),
+     ],
+     "parquet_as_extracted": [
+        ("psu/clean/psu_fact_gate_cutoffs.parquet", "psu/extracted/psu_gate_cutoffs_2016_2025.csv", "PSU recruitment via GATE — Cut-offs by company, drive, post, category and stage", "2016-2025"),
+     ]},
+
+    # the hand transcription and its independent check ARE the extraction;
+    # clean/cat_fact_cutoffs is derived from them and stays private
+    {"id": "cat", "category": "admissions",
+     "title": "CAT / IIM MBA shortlisting cut-offs (2023-25 to 2027-29)",
+     "blurb": "The minimum CAT percentiles, sectional (VARC, DILR, QA) and overall, by category, that each IIM requires before its interview shortlist, and the joint CAP / JAP tables of the newer IIMs. These are eligibility floors, not the scores of admitted students. Every admission-policy document as published (zipped), the hand transcription with file and page on every row, and an independent second-pass check of it.",
+     "zip_prefixes": [
+        ("cat/raw/", "cat/raw/cat_iim_admission_policy_documents_2023-25_to_2027-29.zip",
+         "CAT / IIM admissions — Official IIM shortlisting-criteria and CAP/JAP cut-off documents, 2023-25 to 2027-29", "2023-25 to 2027-29",
+         ("_parts/", "MANIFEST.csv", "GAPS.md", "SAMPLE_TRANSCRIPTION.md")),
+     ],
+     "files": [
+        ("cat/extracted/cutoffs_transcribed.csv", "CAT / IIM admissions — Hand-transcribed CAT shortlisting minimums by IIM and category", "extracted", "2023-25 to 2027-29"),
+        ("cat/extracted/verification_second_pass.csv", "CAT / IIM admissions — Independent second-pass check of the transcription", "extracted", "2023-25 to 2027-29"),
+     ]},
+
     {"id": "collegefees", "category": "admissions",
      "title": "College fees and hostel charges (JoSAA + KCET, 2025-26)",
      "blurb": "Tuition, total institute fees and hostel/mess charges per college, course and seat category, hand-collected from each college's own published fee structure — the source link travels on every row. JoSAA colleges effectively complete; KCET partial (25 colleges); entry-year figures.",
@@ -484,7 +595,7 @@ STAT_DATASETS = [
      ]},
     {"id": "nirf", "category": "education-statistics",
      "title": "NIRF rankings and institute metrics",
-     "blurb": "National Institutional Ranking Framework: ranks, bands and scores by category and year, plus the placement, salary, intake and student-strength figures institutes file — parsed first-party from NIRF's own pages and per-institute PDFs for Engineering, Medical, University, College and Law.",
+     "blurb": "National Institutional Ranking Framework: ranks, bands and scores by category and year, plus the placement, salary, intake and student-strength figures institutes file — parsed first-party from NIRF's own pages and per-institute PDFs for Engineering, Medical, University, College, Law and Management (IIMs and other B-schools; ranks 2017-2025).",
      "source": {"label": "nirfindia.org", "url": "https://www.nirfindia.org/"},
      "files": [
         ("nirf/raw/dcs/ranking_pages.zip", "NIRF — Ranking, band and participant pages, as published", "raw", "2016-2025"),
@@ -499,7 +610,7 @@ STAT_DATASETS = [
          f"NIRF — Institute data-submission PDFs, {label}", "2019-2025")
         for d, label in [("Engineering", "Engineering"), ("Medical", "Medical"),
                          ("University", "University track"), ("College", "College (degree colleges)"),
-                         ("Law", "Law")]
+                         ("Law", "Law"), ("Management", "Management (IIMs and B-schools)")]
      ],
      # NOT published: nirf_aggregate (a derived pivot of master — policy says
      # derived artifacts stay out) and the Dataful strength extract for the
@@ -509,11 +620,11 @@ STAT_DATASETS = [
         ("nirf/clean/nirf_rankings.parquet", "nirf/extracted/nirf_rankings.csv", "NIRF — Rankings and bands by category and year", "2016-2025"),
         ("nirf/clean/nirf_master.parquet", "nirf/extracted/nirf_master.csv", "NIRF — All submitted metrics, 9 categories (third-party extract)", "2019-2025"),
         ("nirf/clean/nirf_strength.parquet", "nirf/extracted/nirf_strength.csv", "NIRF — Student strength, 9 categories (third-party extract)", "2016-2025"),
-        ("nirf/clean/nirf_dcs_placements.parquet", "nirf/extracted/nirf_dcs_placements.csv", "NIRF — Placements and median salary, institute-filed (Engineering, Medical, University, College)", "2019-2026"),
-        ("nirf/clean/nirf_dcs_intake.parquet", "nirf/extracted/nirf_dcs_intake.csv", "NIRF — Sanctioned intake by program level (Engineering, Medical, University, College)", "2019-2026"),
-        ("nirf/clean/nirf_dcs_strength.parquet", "nirf/extracted/nirf_dcs_strength.csv", "NIRF — Student strength and demographics, institute-filed (all four tracks)", "2019-2026"),
-        ("nirf/clean/nirf_dcs_institution.parquet", "nirf/extracted/nirf_dcs_institution.csv", "NIRF — PhD and faculty counts, institute-filed (all four tracks)", "2019-2026"),
-        ("nirf/clean/nirf_participants.parquet", "nirf/extracted/nirf_participants.csv", "NIRF — All participating institutes (Engineering, Medical, College)", "2016-2025"),
+        ("nirf/clean/nirf_dcs_placements.parquet", "nirf/extracted/nirf_dcs_placements.csv", "NIRF — Placements and median salary, institute-filed (Engineering, Medical, University, College, Law, Management)", "2019-2026"),
+        ("nirf/clean/nirf_dcs_intake.parquet", "nirf/extracted/nirf_dcs_intake.csv", "NIRF — Sanctioned intake by program level (Engineering, Medical, University, College, Law, Management)", "2019-2026"),
+        ("nirf/clean/nirf_dcs_strength.parquet", "nirf/extracted/nirf_dcs_strength.csv", "NIRF — Student strength and demographics, institute-filed (all six first-party lists)", "2019-2026"),
+        ("nirf/clean/nirf_dcs_institution.parquet", "nirf/extracted/nirf_dcs_institution.csv", "NIRF — PhD and faculty counts, institute-filed (all six first-party lists)", "2019-2026"),
+        ("nirf/clean/nirf_participants.parquet", "nirf/extracted/nirf_participants.csv", "NIRF — All participating institutes (Engineering, Medical, College, Law, Management)", "2016-2025"),
      ]},
     {"id": "naac", "category": "education-statistics",
      "title": "NAAC accreditation",
@@ -626,7 +737,7 @@ def main():
 
     def add(dest, data, title, kind, year, fmt, removed=None):
         blob = dst.blob(dest)
-        ctype = {"pdf": "application/pdf", "csv": "text/csv", "zip": "application/zip", "html": "text/html"}.get(fmt, "application/octet-stream")
+        ctype = {"pdf": "application/pdf", "csv": "text/csv", "zip": "application/zip", "html": "text/html", "json": "application/json"}.get(fmt, "application/octet-stream")
         blob.upload_from_string(data, content_type=ctype, timeout=900)
         e = {"title": title, "path": dest, "kind": kind, "year": year,
              "format": fmt.upper(), "bytes": len(data), "sha256": sha(data),
@@ -681,7 +792,7 @@ def main():
 
         def add2(dest, data, title, kind, year, fmt, removed=None):
             blob = dst.blob(dest)
-            ctype = {"pdf": "application/pdf", "csv": "text/csv", "zip": "application/zip", "html": "text/html"}.get(fmt, "application/octet-stream")
+            ctype = {"pdf": "application/pdf", "csv": "text/csv", "zip": "application/zip", "html": "text/html", "json": "application/json"}.get(fmt, "application/octet-stream")
             blob.upload_from_string(data, content_type=ctype, timeout=900)
             e = {"title": title, "path": dest, "kind": kind, "year": year,
                  "format": fmt.upper(), "bytes": len(data), "sha256": sha(data),
@@ -717,6 +828,18 @@ def main():
             with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
                 for pth in paths:
                     z.writestr(pth.split("/")[-1], src.blob(pth).download_as_bytes())
+            add2(dest, buf.getvalue(), title, "raw", year, "zip")
+
+        # a whole archive folder zipped with its sub-folders kept (one folder
+        # per issuer), minus the collector's working files
+        for prefix, dest, title, year, exclude in spec.get("zip_prefixes", []):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+                for b in src.list_blobs(prefix=prefix):
+                    rel = b.name[len(prefix):]
+                    if not rel or rel.endswith("/") or rel.startswith(exclude):
+                        continue
+                    z.writestr(rel, b.download_as_bytes())
             add2(dest, buf.getvalue(), title, "raw", year, "zip")
 
         for src_path, title, kind, year in spec.get("files", []):
