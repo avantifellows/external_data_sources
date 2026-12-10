@@ -1,0 +1,5 @@
+# Raw PDFs / HTML (archived from official IIM sites) — staged to GCS, not git.
+raw/
+clean/
+.venv/
+__pycache__/
