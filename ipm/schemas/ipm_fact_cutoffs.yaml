@@ -1,0 +1,41 @@
+# ipm_fact_cutoffs
+#
+# Source: IIM Indore RTI summaries (IPMAT Indore 2023, 2025, 2026; 2023 and
+# 2025 are archive.org copies of the removed official files), IIM Rohtak IPM
+# Aptitude Test summaries (2023-2026), IIM Bodh Gaya JIPMAT result summaries
+# (2023-2026).
+#   raw:   gs://avantifellows-external-data/ipm/raw/<institute>/...
+#   clean: gs://avantifellows-external-data/ipm/clean/ipm_fact_cutoffs.parquet
+#   BQ:    avantifellows.external_data_sources.ipm_fact_cutoffs
+#   Query docs: data-assistant docs/schemas/external/ipm_fact_cutoffs.yaml
+
+description: IIM IPM admission cut-offs (long) per exam x year x stage x category x seat pool x section; raw marks, scaled ATS or percentile per score_type.
+rows: 317
+grain: (exam, year, stage, category_raw, pool, section)
+
+columns:
+  - {name: institute_name, type: STRING, description: "'IIM Indore', 'IIM Rohtak', 'IIM Bodh Gaya'."}
+  - {name: exam, type: STRING, description: "'IPMAT Indore', 'IPMAT Rohtak', 'JIPMAT'."}
+  - {name: year, type: INTEGER, description: "Test year (GOTCHA #8)."}
+  - {name: batch, type: STRING, description: "Intake batch ('2026-31')."}
+  - {name: stage, type: STRING, description: "'pi_eligible_pool' (Indore), 'pi_shortlist' (Rohtak), 'type_iii_pool' / 'type_ii_waitlist' / 'type_i_offer' (JIPMAT). GOTCHA #1."}
+  - {name: category, type: STRING, description: "'GEN', 'EWS', 'OBC-NCL', 'SC', 'ST', 'PwD' (any PwD row), 'International' (Bodh Gaya 2024). GOTCHA #4."}
+  - {name: pwd_base_category, type: STRING, description: "Vertical category of a split PwD row; NULL otherwise. GOTCHA #4."}
+  - {name: category_raw, type: STRING, description: "As printed ('NC-OBC', 'NCOBC', 'DAP-NC-OBC', 'PwD -GEN', 'GENERAL')."}
+  - {name: pool, type: STRING, description: "'all', 'gender_neutral', 'supernumerary_girls'. GOTCHA #5."}
+  - {name: section, type: STRING, description: "'quant_sa', 'quant_mcq', 'verbal', 'aptitude_score' (Indore); 'overall' (Rohtak, JIPMAT totals and 2025 overall percentile); 'quant', 'di_lr', 'verbal' (JIPMAT)."}
+  - {name: min_marks, type: FLOAT, description: "The cut-off / minimum. NULL = none printed (GOTCHA #6)."}
+  - {name: pool_max_marks, type: FLOAT, description: "Indore ATS only: highest ATS in the pool."}
+  - {name: out_of, type: FLOAT, description: "Test maximum for this section. GOTCHA #2."}
+  - {name: score_type, type: STRING, description: "'raw_marks', 'scaled_score', 'percentile'. GOTCHA #2."}
+  - {name: value_raw, type: STRING, description: "The cell as printed."}
+  - {name: column_raw, type: STRING, description: "The source column heading the value sat under."}
+  - {name: n_female, type: INTEGER, description: "GOTCHA #8."}
+  - {name: n_male, type: INTEGER, description: "GOTCHA #8."}
+  - {name: n_candidates, type: INTEGER, description: "GOTCHA #8."}
+  - {name: notes, type: STRING, description: "What the number means, per row (and merged-cell / no-cut-off caveats)."}
+  - {name: source_url, type: STRING, description: "Official URL of the document."}
+  - {name: archive_url, type: STRING, description: "archive.org copy, for source_kind 'wayback'."}
+  - {name: source_kind, type: STRING, description: "'official' or 'wayback'. GOTCHA #9."}
+  - {name: source_file, type: STRING, description: "Path under gs://avantifellows-external-data/ipm/raw/."}
+  - {name: source_page, type: INTEGER, description: "Page of the document (all 1)."}
