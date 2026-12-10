@@ -94,6 +94,16 @@ DISCIPLINES = {
         "page_years": range(2018, 2026),
         "cdn_years": range(2019, 2026),
     },
+    # Added Dec 2026 for MBA / CAT on Futures: NIRF's Management list (the
+    # IIMs, FMS, XLRI, MDI…). Its placements are the MBA's, program_level
+    # 'PG-2Y'.
+    "Management": {
+        "page": "ManagementRanking",
+        "cdn_dir": "Management",
+        "prefix": "IR-M",
+        "page_years": range(2016, 2026),
+        "cdn_years": range(2019, 2026),
+    },
 }
 # band-page suffixes to try per year; absent ones 404 and are skipped
 BAND_SUFFIXES = ["100", "150", "200", "250", "300"]
