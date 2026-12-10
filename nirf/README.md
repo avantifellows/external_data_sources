@@ -143,17 +143,22 @@ B-schools). Each list is one entry in
   edition — an AISHE-code sweep over band and participant colleges found
   none, so band colleges have ranks but no DCS rows. Placements are mostly
   `UG-3Y` (BA/BSc/BCom).
-- **Management list** (ids `IR-M-…`; Dec 2026): pages 2016–2025; rank
+- **Management list** (ids `IR-M-…`; Dec 2026): pages 2017–2025 (2016 stays Dataful, see below); rank
   bands 51–75 + 76–100 (2017–18), 76–100 (2019–21), 101–125 (2022–25;
   NIRF's 2022 page says "102-125" and we keep it verbatim). Band pages carry their band in the page
   text ("Rank-band: 76-100"), so `BANDS["Management"] = "from_page"` reads it
   there instead of from the URL suffix.
-- **NIRF serves the 2017 band and ALL pages at the 2016 URLs** (Engineering,
-  University, Management; the 2016 edition published no bands).
-  `parse_pages` skips any page whose "India Rankings YYYY" differs from its
-  filename year. Until 2026-12-10 this leaked into BQ as 100 Engineering +
-  100 University 2016 band rows and a 2016 Engineering participants list
-  (1,007 names) that were exact copies of 2017. 1,050 ranking rows replace 776 Dataful
+- **NIRF serves its 2017 lists at the 2016 URLs** (Engineering, University,
+  Management: main, band and ALL pages). The band/ALL pages say "India
+  Rankings 2017"; the main pages name no edition but carry 2017's
+  `IR17-…` ids. `parse_pages` skips a page that names another edition or
+  whose `IR<yy>-` ids belong to another year, and `build_clean.py` replaces
+  Dataful only for the (category, year) pairs the first-party pages cover —
+  so **2016 rankings for those three categories are Dataful's** (the real
+  2016 lists: Management #1 is IIM Bangalore, not 2017's IIM Ahmedabad).
+  Until 2026-12-10 BQ carried 2017 copies as 2016: 100 Engineering + 100
+  University ranked rows (since Aug 2026), their 2016 band rows, and a 2016
+  Engineering participants list (1,007 names). 1,050 ranking rows replace 776 Dataful
   rows; 626 PDFs from 126 institutes give 1,944 placement rows (PG-2Y MBA/PGDM
   1,878, PG-Integrated 66 — e.g. IIM Ahmedabad PG-2Y median ₹31 lakh).
 - **Re-parsing PDFs loses website rows if the website copies are not all

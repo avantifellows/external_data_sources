@@ -66,6 +66,7 @@ BANDS = {
 }
 BAND_RE = re.compile(r"Rank-band:\s*(\d+\s*-\s*\d+)")
 YEAR_RE = re.compile(r"India Rankings? (\d{4})")
+IR_YY_RE = re.compile(r"\bIR(\d{2})-")
 
 PROGRAM_RE = re.compile(r"(UG|PG)\s*\[\s*(\d+(?:\.\d+)?)\s*Years?\s*Program")
 
@@ -109,8 +110,13 @@ def parse_pages() -> None:
             soup = BeautifulSoup(text, "lxml")
             # NIRF serves the 2017 band and ALL pages at the 2016 URLs (2016
             # published no bands): a page naming another edition is skipped.
+            # The main 2016 pages name no edition but carry 2017's ids
+            # ("IR17-…"); any page whose IR<yy> ids belong to another year is
+            # skipped too, and that year keeps its Dataful rows.
             yr = YEAR_RE.search(text)
-            if yr and int(yr.group(1)) != year:
+            ids_yy = {int(v) for v in IR_YY_RE.findall(text)}
+            if (yr and int(yr.group(1)) != year) or \
+                    (ids_yy and ids_yy != {year % 100}):
                 continue
             page_band = None
             if BANDS.get(disc) == "from_page" and suffix not in ("", "ALL"):
