@@ -20,7 +20,8 @@ BITSAT, college-fees …, and since Dec 2026 the PG/IIM tables CCMT, COAP,
 IPM and CAT), resolved to a PARENT branch id — via the taxonomy's alias
 rows where they existed, via the curated mappings otherwise
 (evidence/branches_to_map_filled.csv, Sep 2026;
-evidence/branches_pg_curated_2026_12.csv, Dec 2026). The per-exam evidence lives in
+evidence/branches_pg_curated_2026_12.csv, Dec 2026; UG strings re-pointed to
+newer parents, evidence/branches_ug_curated_2026_12.csv, Dec 2026). The per-exam evidence lives in
 evidence/branches_from_cutoff_tables.csv (regenerate with the snippet in
 the README if sources change).
 
@@ -56,6 +57,12 @@ EVIDENCE = ROOT / "evidence/branches_from_cutoff_tables.csv"
 # keyed by (exam, branch_raw), with a `doubt` note on the uncertain ones.
 # scripts/refresh_inventory.py refreshes these exams' inventory rows.
 PG_CURATED = ROOT / "evidence/branches_pg_curated_2026_12.csv"
+# Dec 2026: UG strings whose provisional parent (a "nearest parent" CUET
+# course, or a Sep 2026 curated row) now has a branch of its own (Geography,
+# Statistics, Anthropology, Film). Keyed by (exam, branch_raw), each row with
+# the official page that lists the programme; it overrides whatever the
+# inventory decided, and mapped_via becomes "curated mapping (Dec 2026)".
+UG_CURATED = ROOT / "evidence/branches_ug_curated_2026_12.csv"
 
 # Branch-sheet ids that no longer exist, and where their rows now belong.
 # The evidence files and the curated mapping still name them; resolving
@@ -165,6 +172,12 @@ def main() -> None:
     new_map = dict(to_map[["branch_clean", "maps_to_branch_id"]].dropna().values)
     pg = pd.read_csv(PG_CURATED, dtype=str, keep_default_na=False)
     pg_map = {(r.exam, r.branch_raw): r.maps_to_branch_id for r in pg.itertuples()}
+    ug = pd.read_csv(UG_CURATED, dtype=str, keep_default_na=False)
+    assert ug.source_url.str.startswith("http").all(), f"{UG_CURATED.name}: a row with no source"
+    # parents only, so a typo can't land on an alias or nowhere
+    bad = sorted(set(ug.maps_to_branch_id) - set(parents.branch_id))
+    assert not bad, f"{UG_CURATED.name}: not a parent branch: {bad}"
+    ug_map = {(r.exam, r.branch_raw): r.maps_to_branch_id for r in ug.itertuples()}
     ev = pd.read_csv(EVIDENCE)
     rows = []
     for _, r in ev.iterrows():
@@ -191,11 +204,16 @@ def main() -> None:
             via = "curated mapping (Sep 2026)"
         if (r.exam, r.branch_raw) in STRING_PARENT:
             pid, pnm = resolve(STRING_PARENT[(r.exam, r.branch_raw)])
+        if (r.exam, r.branch_raw) in ug_map:
+            pid, pnm = parent_of[ug_map.pop((r.exam, r.branch_raw))]
+            via = "curated mapping (Dec 2026)"
         rows.append(dict(exam=r.exam, branch_raw=r.branch_raw,
                          branch_clean=r.branch_clean, branch_id=pid,
                          branch_name=pnm, n_rows=int(r.n_rows),
                          n_colleges=int(r.n_colleges), mapped_via=via,
                          as_of=stamp))
+    # every curated row must name a string the inventory still has
+    assert not ug_map, f"{UG_CURATED.name}: strings not in the inventory: {sorted(ug_map)}"
     m = pd.DataFrame(rows)
     assert m.branch_id.notna().all(), "unmapped branch strings"
     print(f"exam_branch_mapping: {len(m)} rows, 100% mapped")
