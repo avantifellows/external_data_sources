@@ -45,6 +45,18 @@ keyed by (exam, branch_raw), with a `doubt` note on the ~90 judgment
 calls. A new programme string in those tables makes the script stop until
 it has a row there. Then run `build_and_load.py`.
 
+**UG re-points (Dec 2026).** Some UG strings sat on a provisional parent
+because the taxonomy had no branch for them until Oct 2026.
+`evidence/branches_ug_curated_2026_12.csv` moves 33 of them, each with the
+official page that lists the programme (`source_url`) and the parent it
+had before: 24 Geography courses (DU B.A. (Hons.), BHU Geography majors,
+CUSB integrated) to GEOGRAPHY, 5 Statistics courses to STATISTICS, DU's
+B.Sc (Hons.) Anthropology to ANTHRO, and OJEE's Biju Patnaik Film & TV
+Institute streams (Cinematography, Film Editing, Sound Recording and
+Design) to FILM. `build_and_load.py` applies it over the inventory's
+decision (mapped_via "curated mapping (Dec 2026)") and stops if a row names
+a string the inventory no longer has or a branch that is not a parent.
+
 Known history: the sheet's CIVILENG020 was assigned twice; fixed in-sheet
 (Structural Engineering → CIVILENG025, 2026-09-02). A later edit of the sheet brought the old id back;
 `build_and_load.py` re-applies that one fix (KNOWN_SHEET_FIXES) and prints it.
