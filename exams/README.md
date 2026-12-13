@@ -53,6 +53,19 @@ and `build_clean.py` checks it against the transcriptions. In short:
 | MHT-CET (PCM, PCB; two attempts) | 2026 | yes | yes | **not published** (attendance only; 2025 notices have no gender at all) |
 | MH-Nursing CET | 2026 | yes | yes | **not published** |
 
+**By category.** JEE (Advanced): registered / appeared / qualified by
+category every year with figures (2011–2014, 2016–2025), with the
+category × PwD split from 2016, qualifiers broken down by relaxation tier and
+preparatory list (`merit_list`), and rank-list sizes (CRL, category, PwD,
+preparatory lists) where printed. Gender × category only in 2012. No report
+prints gender within rank bands (top 100 / 500 / 1000 tables are by zone or
+institute). JEE (Main): gender × category for registered / appeared
+2019–2026, eligible-for-Advanced counts by category list 2017 and 2023–2026.
+NEET (UG): registered / appeared / qualified by category 2021–2025. CUET:
+registered / appeared by category 2026. Zone-, state-, board- and
+institute-wise tables in the JIC reports are not transcribed yet; their
+inventory (table + page per year) is in `sources/jee_advanced_table_inventory.md`.
+
 JEE (Main) 2018 Paper 1 (B.E./B.Tech.) has no gender split in any release on
 file (only Paper 2, B.Arch.). JEE (Advanced) 2015's file is a JoSAA
 compilation with gender only for admitted candidates. JEE (Main) 2020, 2021
@@ -74,6 +87,14 @@ and 2024 print gender for one session only.
 - **JEE (Advanced) 2013**: the table headed "appeared" carries registered
   counts (its zone totals equal the Registered column), so it is loaded as
   registered and 2013 has no appeared-by-gender figure.
+- **JEE (Advanced) category tables**: 2020 summary PwD Yes/No labels look
+  swapped (GEN "No" = 735 registered); 2021 summary GEN-EWS and OBC-NCL row
+  labels look swapped; 2023 relaxation-table total prints OBC-NCL 9,029
+  (row sums to 43,770 vs 43,769; elsewhere 9,028; `sum_exempt`); 2021 and
+  2022 rank-list text disagrees with the results table (PwD and preparatory
+  lists); 2016 GEN / OBC-NCL qualified differ by 1 between two tables;
+  2011 PD qualified 102 (Table A2, PD-only column) vs 146 (Table A3);
+  2012 Table A2 leaves PD out of GE/OBC/SC (Table A10 preferred).
 - **JEE (Advanced) 2016**: registered printed 155,797* with a footnote that
   the total was "considered as 155,948". **2021**: summary text says 34,525
   women registered, tables 34,520. **2014**: text implies 119,500 appeared,

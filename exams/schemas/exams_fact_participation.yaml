@@ -54,6 +54,9 @@ description: |
      release's other categories already sum to the total and PwD candidates
      sit inside them; FALSE means PwD is its own slice of the total (JEE
      (Main) 2021 appeared, 2023). Never add a subset PwD row to the others.
+     Where a table splits each category into PwD / non-PwD (JEE (Advanced)
+     2016+: GEN-PwD, SC-PwD, ...), GEN means non-PwD GEN and the ten
+     cells add to the total.
   5. Third gender is often printed as a dash (kept as 0, note says so) or
      left out of the table (no row). The State CET Cell prints it as 'Other'.
   6. pct rows (n NULL) carry what a release printed instead of counts; read
@@ -64,9 +67,21 @@ description: |
      (JEE (Main) 2026 Session 2 appeared, GEN total is 1 more than Male +
      Female). Suspected label swaps are kept too (JEE (Main) 2024 PwD:
      Male 849 / Female 2,930 — every other year has ~3x more male PwD).
+     JEE (Advanced): 2020 summary PwD Yes/No labels and 2021 summary
+     GEN-EWS/OBC-NCL labels look swapped; 2023 relaxation-table total row
+     prints OBC-NCL 9,029 (rest of the report: 9,028).
+  8. merit_list SPLITS JEE (ADVANCED) QUALIFIERS BY HOW THEY QUALIFIED.
+     Rows with merit_list NULL are the exam-wide counts. The relaxation
+     table (2016+) breaks qualifiers into tiers (No relaxation = met the
+     CRL cut-off; 10% / 50% relaxation = category cut-offs; Preparatory =
+     75%-relaxed list for a one-year preparatory course) that sum to
+     'Relaxation table total'. Rank-list sizes ('CRL rank list',
+     'Category rank list', ...) OVERLAP: a category candidate above the CRL
+     cut-off is in both the CRL and the category list — never add them.
+     No report prints gender within rank bands.
 
-rows: 940
-grain: (release_id, source_table, exam_year, session, paper, stage, gender, category, mode, pct_basis)
+rows: 1994
+grain: (release_id, source_table, exam_year, session, paper, stage, merit_list, gender, category, mode, pct_basis)
 
 columns:
   - {name: exam, type: STRING, mode: REQUIRED, description: "Exam code: jee_main, jee_advanced, neet_ug, cuet_ug, mhtcet, mh_nursing_cet."}
@@ -75,8 +90,9 @@ columns:
   - {name: session, type: STRING, mode: REQUIRED, description: "'All' = unique candidates over the year; else the session/attempt printed ('January', 'April (Session 2)', 'First attempt'). GOTCHA #3."}
   - {name: paper, type: STRING, mode: REQUIRED, description: "'All', or the paper/group: 'Paper 1 (B.E./B.Tech.)', 'Paper 2 (B.Arch.)', 'PCM', 'PCB'."}
   - {name: stage, type: STRING, mode: REQUIRED, description: "registered | appeared | qualified. What qualified means per exam is in note."}
+  - {name: merit_list, type: STRING, mode: NULLABLE, description: "NULL = the exam overall. Else the merit list, relaxation tier or rank band a qualified count belongs to (JEE (Advanced): 'No relaxation', '10% relaxation', '50% relaxation', 'Non-preparatory total', 'Preparatory', 'Relaxation table total', 'CRL rank list', 'Category rank list', 'PwD rank list', 'Preparatory rank list', 'Common merit list'). GOTCHA #8."}
   - {name: gender, type: STRING, mode: REQUIRED, description: "Female | Male | Third gender | All (printed total)."}
-  - {name: category, type: STRING, mode: REQUIRED, description: "All | GEN | GEN-EWS | OBC-NCL | SC | ST | PwD (+ any other printed). GOTCHA #4."}
+  - {name: category, type: STRING, mode: REQUIRED, description: "All | GEN | GEN-EWS | OBC-NCL | SC | ST | PwD, the category-PwD splits GEN-PwD ... ST-PwD (JEE (Advanced) 2016+), CRL (JEE (Main) 2017 eligibility list) and the JEE (Main) 2023-26 eligibility lists UR-ALL / UR-PwD / EWS-ALL / OBC-ALL / SC-ALL / ST-ALL as printed. GOTCHA #4."}
   - {name: mode, type: STRING, mode: REQUIRED, description: "All | Offline | Online (JEE (Main) 2017-18 pen-and-paper vs computer)."}
   - {name: cut, type: STRING, mode: REQUIRED, description: "Which dimensions this row breaks out: total, gender, category, mode, gender_x_category, gender_x_mode. GOTCHA #1."}
   - {name: n, type: INTEGER, mode: NULLABLE, description: "Number of candidates, as printed. NULL on a pct row."}
