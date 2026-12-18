@@ -65,6 +65,27 @@ Cells printed `-`, `No Post`, `None Qualified`, `No candidate available/applied`
 ## PII
 POWERGRID notices list application IDs; NHPC notices list names, registration numbers and a
 date of birth (tie-break). None of that is transcribed. Those PDFs are private (GCS) and
-**must not be republished as-is**. `open_data/publish.py` publishes only the seven notices that
-print nothing but cut-offs (BHEL 2016, ONGC 2019 + 2021, POWERGRID's four 2023-24 cut-off sheets)
-and the clean table, whose `source_url` links every row to the company's own copy.
+**must not be republished as-is**.
+
+What is public (`open_data/publish.py`, group "PSU recruitment via GATE"):
+- the seven notices that print nothing but cut-offs, as published (BHEL 2016, ONGC 2019 + 2021,
+  POWERGRID's four 2023-24 cut-off sheets);
+- **12 redacted copies** from `gs://avantifellows-external-data/psu/raw_redacted/`, titled
+  "... (personal details removed)": POWERGRID's four GATE-2025 shortlist notices and NHPC's
+  eight notices that print cut-offs (645cb, 6470a, 64aec, 6538b, 666b0, 678f7fc, 678f7fd,
+  details_1786682250). Removed: every POWERGRID application ID; every NHPC registration number,
+  candidate name, and the tie-break date of birth of the last selected candidate. Kept: notice
+  text, dates, post, category, every cut-off table, NHPC/POWERGRID logos and office contacts.
+  Redaction is true removal (PyMuPDF `apply_redactions`, text and glyphs deleted, black boxes
+  left), then metadata/XMP (staff author names), links, structure tree and outlines are stripped;
+- the clean table, whose `source_url` links every row to the company's own copy.
+
+Not public: `nhpc_67c303ce84dbc.pdf` (registration numbers only, no values, so nothing left worth
+publishing), the two NHPC 2026 advertisements and the 2022 SRD FAQ (rules, no values).
+
+To rebuild the redacted copies: put the originals in `raw/`, then
+`python -I scripts/redact_notices.py raw raw_redacted && python -I scripts/verify_redacted.py raw raw_redacted`.
+The verifier builds every application ID, registration number, name (and each name token) and
+DOB from the ORIGINAL's text and fails if any survives in the redacted text layer, raw PDF
+objects/streams or metadata, or if any non-personal word went missing. Look at a rendered page
+of each file before uploading.
