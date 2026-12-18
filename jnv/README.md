@@ -162,6 +162,19 @@ in-memory pass builds **all cohorts** (2021–2028); there is no per-year flag.
 board 10th/12th, dakshana + nvs NCST) on each table's grain. The output is one
 row per (student, attempt_year).
 
+Board subject marks (`marks_10_math`, `marks_10_math_type`, `marks_10_science`,
+`marks_10_english`, `marks_12_physics`, `marks_12_chemistry`, `marks_12_maths`,
+`marks_12_biology`) are picked from the board tables **by CBSE subject code, never by
+name** — `scripts/board_marks.py` holds the code list: Class 10 maths 041 Standard / 241
+Basic (`marks_10_math_type` says which), science 086, English 184; Class 12 physics 042,
+chemistry 043, maths 041, biology 044. Codes are compared on `LTRIM(subject_code, '0')`
+because 2023 drops the leading zero. Name matching went wrong until Dec 2026: `%SCIENCE%`
+also took Social Science (087), `%PHYSIC%` took Physical Education (048), Health &
+Physical Education (502) and Physical Activity Trainer (845), and Class 12 `%MATH%` took
+Applied Mathematics (241). The build now checks every marks cell against the board tables
+before it writes, and exits non-zero on any disagreement. To check a loaded table:
+`.venv/bin/python scripts/board_marks.py [--table <project.dataset.table>]`.
+
 Columns that describe the student and the school:
 
 - `student_gender`: MALE or FEMALE. It comes from the first record that has a gender, in the

@@ -46,7 +46,7 @@ NCST record to a b10/b12/jee/neet-anchored student by identity where one exists
 (IDENTITY_RULES), and an NCST-only student enters `sid` via _build_sid's
 coalesce + a name+father tier — one unified matcher for every stage, no
 separate NCST path. Marks / outcome columns (step 7) come from
-_read_marks + _build_rows. Output is 47 columns.
+_read_marks + _build_rows (subject marks by CBSE code, board_marks.py). Output is 48 columns.
 
 INPUTS & REPRODUCIBILITY: this build reads several raw Excel files from LOCAL
 disk (the POOJITA / TENTH_SCORE identity crosswalks and the JEE/NEET/NCST raw
@@ -80,6 +80,7 @@ from sources import (BQ_PROJECT, BQ_DATASET, BQ_LOCATION,
                      POOJITA, TENTH_SCORE, JEE_2024_RAW, JEE_2025_RAW, NEET_2024_RAW,
                      NCST_2024_RAW_CANDIDATES, NCST_2024_RAW_SHEET)
 import name_distance as nd
+import board_marks as bm
 
 # This build IS the production JNV student outcome mapping — it writes the
 # canonical `jnv_student_outcome_mapping` table.
@@ -110,7 +111,7 @@ FINAL_COLS = [
     "board_10th_exam_year", "board_10th_roll_number",
     "board_10th_school_code", "board_10th_school_name", "board_10th_school_udise_code",
     "marks_10_obtained", "result_10",
-    "marks_10_math", "marks_10_science", "marks_10_english",
+    "marks_10_math", "marks_10_math_type", "marks_10_science", "marks_10_english",
     # 12th
     "board_12th_exam_year", "board_12th_roll_number",
     "board_12th_school_code", "board_12th_school_name", "board_12th_school_udise_code",
@@ -2452,29 +2453,9 @@ def _read_marks(client) -> dict:
     ANY_VALUE is safe for the school: both board tables hold exactly one school_code
     and one school_name per (exam_year, roll_number), and neither is ever null."""
     q = {
-        "b10_marks": """
-            SELECT exam_year AS board_10th_exam_year, roll_number AS board_10th_roll_number,
-                ANY_VALUE(school_code)                       AS board_10th_school_code,
-                ANY_VALUE(school_name)                       AS board_10th_school_name,
-                ANY_VALUE(SAFE_CAST(total_marks AS FLOAT64)) AS marks_10_obtained,
-                ANY_VALUE(result)                            AS result_10,
-                MAX(IF(UPPER(subject_name) LIKE '%MATH%',    SAFE_CAST(final_marks AS FLOAT64), NULL)) AS marks_10_math,
-                MAX(IF(UPPER(subject_name) LIKE '%SCIENCE%', SAFE_CAST(final_marks AS FLOAT64), NULL)) AS marks_10_science,
-                MAX(IF(UPPER(subject_name) LIKE '%ENGLISH%', SAFE_CAST(final_marks AS FLOAT64), NULL)) AS marks_10_english
-            FROM `avantifellows.external_data_sources.jnv_fact_board_results_10th`
-            WHERE roll_number IS NOT NULL AND exam_year IS NOT NULL GROUP BY 1, 2""",
-        "b12_marks": """
-            SELECT exam_year AS board_12th_exam_year, roll_number AS board_12th_roll_number,
-                ANY_VALUE(school_code)                       AS board_12th_school_code,
-                ANY_VALUE(school_name)                       AS board_12th_school_name,
-                ANY_VALUE(SAFE_CAST(total_marks AS FLOAT64)) AS marks_12_obtained,
-                ANY_VALUE(result)                            AS result_12,
-                MAX(IF(UPPER(subject_name) LIKE '%PHYSIC%', SAFE_CAST(final_marks AS FLOAT64), NULL)) AS marks_12_physics,
-                MAX(IF(UPPER(subject_name) LIKE '%CHEMIS%', SAFE_CAST(final_marks AS FLOAT64), NULL)) AS marks_12_chemistry,
-                MAX(IF(UPPER(subject_name) LIKE '%MATH%',   SAFE_CAST(final_marks AS FLOAT64), NULL)) AS marks_12_maths,
-                MAX(IF(UPPER(subject_name) LIKE '%BIOLOG%', SAFE_CAST(final_marks AS FLOAT64), NULL)) AS marks_12_biology
-            FROM `avantifellows.external_data_sources.jnv_fact_board_results_12th`
-            WHERE roll_number IS NOT NULL AND exam_year IS NOT NULL GROUP BY 1, 2""",
+        # 10th/12th subject marks are picked by CBSE subject code — see board_marks.py.
+        "b10_marks": bm.b10_sql(),
+        "b12_marks": bm.b12_sql(),
         "jee_results": """
             SELECT test_year AS jee_test_year, application_no AS jee_application_no,
                 ANY_VALUE(category)               AS jee_category,
@@ -2529,8 +2510,8 @@ def _read_marks(client) -> dict:
         for c in df.columns:
             if c in _MARKS_YEAR_COLS:
                 df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")   # match v2 spine keys
-            elif c.endswith(("_qualified", "_cleared")):
-                pass                                                             # boolean — leave as-is
+            elif c.endswith(("_qualified", "_cleared")) or c == "marks_10_math_type":
+                pass                                                             # boolean / label — leave as-is
             elif c.endswith("_rank") or c.startswith(("marks_", "jee_total", "jee_air",
                                                       "neet_total", "neet_air")):
                 df[c] = pd.to_numeric(df[c], errors="coerce")
@@ -2745,6 +2726,8 @@ def main() -> None:
 
     client = bigquery.Client(project=BQ_PROJECT, location=BQ_LOCATION)
     out = _resolve(client)
+    print("Marks check — every marks cell against the board tables' subject-coded marks ...")
+    bm.check_marks(client, out)   # exits non-zero, before anything is written, on any disagreement
 
     print(f"\nFull rebuild → {out_table}: {len(out):,} rows, {out.student_key.nunique():,} students")
     client.load_table_from_dataframe(
