@@ -536,11 +536,15 @@ STAT_DATASETS = [
      ]},
 
     # POWERGRID 2025 notices print candidates' application IDs, NHPC notices
-    # their names, registration numbers and dates of birth: never republished.
-    # Their values are in the table, with the official link on every row.
+    # their names, registration numbers and dates of birth: the originals
+    # (psu/raw/) are never republished. psu/raw_redacted/ holds copies with
+    # those cells truly removed (psu/scripts/redact_notices.py, checked by
+    # psu/scripts/verify_redacted.py); only those copies are published.
+    # Left out: nhpc_67c303ce84dbc (registration numbers only, no values) and
+    # the NHPC advertisements / FAQ (rules, no values).
     {"id": "psu", "category": "admissions",
      "title": "PSU recruitment through GATE: cut-offs (2016-2025)",
-     "blurb": "GATE marks or scores of the last candidate called for interview or finally selected, by post and category, at POWERGRID, NHPC, ONGC and BHEL: recruitment thresholds set by each company, not GATE qualifying marks. The notices that print only cut-offs, as published, and the table transcribed from all of them. POWERGRID's 2025 and NHPC's notices also list candidates' IDs, names and dates of birth, so they are not re-hosted; the table links each to the company's site.",
+     "blurb": "GATE marks or scores of the last candidate called for interview or finally selected, by post and category, at POWERGRID, NHPC, ONGC and BHEL: recruitment thresholds set by each company, not GATE qualifying marks. The notices that print only cut-offs, as published, and the table transcribed from all of them. POWERGRID's 2025 and NHPC's notices also list candidates' IDs, names and dates of birth, so they are republished only as copies with those details removed (blacked out, text deleted); the cut-off tables are untouched, and the table links each value to the company's own copy.",
      "files": [
         ("psu/raw/bhel_ET_2016_CUT-OFF.pdf", "PSU recruitment via GATE — BHEL Engineer Trainees 2016, interview and final-selection cut-offs", "raw", 2016),
         ("psu/raw/ongc_2877_79_CUTOFF_TO_BE_LOADED.pdf", "PSU recruitment via GATE — ONGC Graduate Trainees, GATE 2019 score cut-offs for shortlisting", "raw", 2019),
@@ -549,6 +553,18 @@ STAT_DATASETS = [
         ("psu/raw/powergrid_Cut-Off-Marks-Engr-Trainee.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees (Advt CC/11/2023), GATE 2023 interview cut-offs", "raw", 2023),
         ("psu/raw/powergrid_CutOffMarksEngrTrainee.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees, GATE 2024 interview cut-offs", "raw", 2024),
         ("psu/raw/powergrid_Cut_Off_Marks_GATE_2024_2nd_Round.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees, GATE 2024 second-round interview cut-offs", "raw", 2024),
+        ("psu/raw_redacted/powergrid_Notice3_CS_GATE2025.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees (Advt CC/07/2024), GATE 2025 CS shortlist notice with interview cut-offs (personal details removed)", "raw", 2025),
+        ("psu/raw_redacted/powergrid_Notice-4_EC_GATE2025.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees (Advt CC/07/2024), GATE 2025 EC shortlist notice with interview cut-offs (personal details removed)", "raw", 2025),
+        ("psu/raw_redacted/powergrid_Notice-5_EE_GATE2025.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees (Advt CC/07/2024), GATE 2025 EE shortlist notice with interview cut-offs (personal details removed)", "raw", 2025),
+        ("psu/raw_redacted/powergrid_Notice-7_CE_GATE2025.pdf", "PSU recruitment via GATE — POWERGRID Engineer Trainees (Advt CC/07/2024), GATE 2025 CE shortlist notice with interview cut-offs (personal details removed)", "raw", 2025),
+        ("psu/raw_redacted/nhpc_645cb760b597b.pdf", "PSU recruitment via GATE — NHPC Trainee Engineers (Civil), Advt NH/Rectt/02/2022, GATE 2022 selected-list notice with cut-offs (personal details removed)", "raw", 2022),
+        ("psu/raw_redacted/nhpc_6470abac3471c.pdf", "PSU recruitment via GATE — NHPC Trainee Engineers (Mech), Advt NH/Rectt/02/2022, GATE 2022 2nd-phase selected-list notice with cut-offs (personal details removed)", "raw", 2022),
+        ("psu/raw_redacted/nhpc_64aecfc05ed6c.pdf", "PSU recruitment via GATE — NHPC Trainee Engineers (Elect), Advt NH/Rectt/02/2022, GATE 2022 3rd-phase selected-list notice with cut-offs (personal details removed)", "raw", 2022),
+        ("psu/raw_redacted/nhpc_6538b7a33e185.pdf", "PSU recruitment via GATE — NHPC Trainee Engineers (Elect), Advt NH/Rectt/02/2022, GATE 2022 5th-phase selected-list notice with cut-offs (personal details removed)", "raw", 2022),
+        ("psu/raw_redacted/nhpc_666b09453061e.pdf", "PSU recruitment via GATE — NHPC Trainee Engineers (Mech) Special Recruitment Drive, Advt NH/Rectt/03/2023, GATE 2022 selected-list notice with cut-offs (personal details removed)", "raw", 2022),
+        ("psu/raw_redacted/nhpc_678f7fd7675a3.pdf", "PSU recruitment via GATE — NHPC Trainee Engineers (E&C), Advt NH/Rectt/04/2023-24, GATE 2023 additional GD/PI shortlist notice with cut-offs (personal details removed)", "raw", 2023),
+        ("psu/raw_redacted/nhpc_678f7fc0604f3.pdf", "PSU recruitment via GATE — NHPC Trainee Engineers/Officers (IT), Advt NH/Rectt/04/2023-24, GATE 2023 additional GD/PI shortlist notice with cut-offs (personal details removed)", "raw", 2023),
+        ("psu/raw_redacted/nhpc_details_1786682250_2130.pdf", "PSU recruitment via GATE — NHPC Trainee Engineers (Civil) Special Recruitment Drive, Advt NH/Rectt/02/2026, GATE 2024/2025 selected-list notice with composite cut-offs (personal details removed)", "raw", 2025),
      ],
      "parquet_as_extracted": [
         ("psu/clean/psu_fact_gate_cutoffs.parquet", "psu/extracted/psu_gate_cutoffs_2016_2025.csv", "PSU recruitment via GATE — Cut-offs by company, drive, post, category and stage", "2016-2025"),

@@ -1,5 +1,6 @@
 # Raw notices (PDF/HTML) — staged to GCS, never git. Some carry candidate names / registration numbers.
 raw/
+raw_redacted/
 clean/
 .venv/
 __pycache__/

@@ -12,3 +12,6 @@ Orientation for the PSU recruitment-through-GATE cut-off pipeline. Read `../CLAU
   (advertisements, ID-only lists) — keep that list honest when adding a company.
 - Raw notices carry candidate names / registration IDs / a date of birth: raw stays in the
   private bucket and gitignored; only cut-off values are transcribed.
+- Redacted copies (IDs, names, DOBs truly removed) live in `psu/raw_redacted/` and are the only
+  form of those notices that `open_data/publish.py` may publish. Rebuild with
+  `scripts/redact_notices.py`, and never upload one that `scripts/verify_redacted.py` fails.
