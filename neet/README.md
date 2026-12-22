@@ -6,7 +6,7 @@ the two BigQuery tables.
 | table | rows | grain | answers |
 |---|---|---|---|
 | `neet_dim_marks_matrix_2026` | 370 | state × category | *what is the bar?* |
-| `neet_fact_cutoffs` | 13,700 | college × category × round | *which colleges could I get?* |
+| `neet_fact_cutoffs` | 16,681 | college × category × seat pool × admission year (2025, 2026) | *which colleges could I get?* |
 
 ## Layout — two parser families, one source
 
@@ -37,6 +37,47 @@ gs://avantifellows-external-data/neet/
 
 `scripts/sources.py` is the single source of truth for paths and targets. The `.gitignore`
 enforces the data boundary across every subfolder.
+
+## State tracks rebuilt from the boards' round files (Dec 2026)
+
+Bihar, Madhya Pradesh, Jharkhand and Delhi (GGSIPU quota) come from each board's own
+round-by-round files for **2025 and 2026** (`exam_year`), replacing the single-round
+extracts in `NEETUG.json` for Bihar and MP. Rajasthan and Haryana add **2026** next to
+their 2025 rows. Parsers: `scrape/scripts/10_bihar`, `11_delhi_ipu`, `12_mp`,
+`13_jharkhand` and `matrix/parsers/parse_{rajasthan,haryana,uttarakhand}_2026.py` +
+`closing_2026_rj_hr_uk.py` (each docstring records URLs, rounds used and checks);
+mapping onto the table: `scripts/fact_state_rounds.py`. These rows are not in the
+college predictor's `NEETUG.json`.
+
+**Closing rank = the highest rank admitted over the REGULAR rounds.** Every board checked
+except Rajasthan publishes each round's *fresh* allotments only (Bihar R3 has no row for
+buckets that filled in R1–R2; MP allots 5,163 seats in R1, 3,109 in R2, 2,207 in mop-up).
+So the last round alone drops most buckets, and the max over rounds is the last admitted
+rank. Rajasthan's 2026 lists are cumulative (every seat-holder after the round), so its
+closing is R3, the final regular round. Stray
+and special-stray vacancy rounds are left out — they fill leftovers far down the list.
+`round` names the rounds maxed over, e.g. `R1+R2+R3 (max)`; the per-round numbers stay in
+`extracted/<state>_<year>_by_round.csv`.
+
+**Categories are kept as published** — Bihar's Female seat type (`seat_gender`), BC and
+EBC apart, RCG / DQ / WQ / minority / NRI pools; MP's caste/horizontal triples (GS =
+government-school student, SN = Sainik, FF = freedom-fighter dependant, PH = PwD);
+GGSIPU's 6-letter codes (caste + sub-category + Delhi / outside-Delhi region).
+
+**Jharkhand is NOT on the NEET AIR scale.** JCECEB publishes only its own State Merit
+List rank (CML), so those rows carry `rank_space = 'JCECEB state merit rank (CML)'`. Not
+converted (owner rule). Filter on `rank_space` before comparing ranks across tracks.
+
+Where a derivation replaces a published summary it is checked against one every run:
+JH 2026 and MP 2026 Round 1 come from allotment lists, and the same reduction applied to
+the 2025 lists reproduces the boards' own 2025 cut-off files.
+
+Rajasthan, Haryana and Uttarakhand 2026 PDFs (allotments, merit lists, seat matrices) are
+saved under `gs://avantifellows-external-data/neet/raw/<state>/2026/` because these boards
+wipe them each cycle. **Uttarakhand 2026 is parsed but not loaded**: HNBUMU posted no 2026
+seat matrix to check completeness against, the broadsheet has no course column, and
+R2/R3 print one All-India-Open pool under two labels. Allotment lists carry candidate names: they stay in the private raw bucket and
+never reach `extracted/`, `clean/`, BigQuery or git.
 
 ## Method and provenance
 
