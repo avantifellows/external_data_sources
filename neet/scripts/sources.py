@@ -107,5 +107,5 @@ ROSTER_FILES = {
 # Where the NEET per-college cutoff rows come from. This is the same dataset that powers the
 # college predictor, so the fact table and the app cannot drift apart.
 FACT_INPUT = {
-    "NEETUG.json": "19 state/AIQ counselling sources, 13,700 rows, all normalised to NEET AIR",
+    "NEETUG.json": "19 state/AIQ counselling sources, all normalised to NEET AIR (Bihar/MP 2025 now come from fact_state_rounds.py instead)",
 }

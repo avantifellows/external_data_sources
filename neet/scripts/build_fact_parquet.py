@@ -12,7 +12,11 @@ WHY THIS TABLE EXISTS
   neet_dim_marks_matrix_2026 stays a hand-built artifact for now — it is VERIFIED and in
   use. This table is the evidence underneath it, not a replacement.
 
-GRAIN  (state, institute, program, category_raw, round) — one row as published.
+GRAIN  (track, source, institute, program, category_raw, seat_type, seat_gender, exam_year) —
+       one closing rank per college x category x seat pool per admission year and source;
+       `round` names the round, or the regular rounds maxed over, that produced it.
+       (Known exception, older than this note: Karnataka's file has two colleges both
+       printed "ESI Medical College", 16 bucket pairs that this key cannot tell apart.)
 
 THE THREE ENRICHMENT COLUMNS, and how far each can be trusted:
 
@@ -34,8 +38,10 @@ THE THREE ENRICHMENT COLUMNS, and how far each can be trusted:
       ★ A wrong govt flag is far worse than a missing one: it makes a college look ~250
         marks easier than it is and nothing about the row looks broken. Hence NULL.
 
-  rank_space — always 'NEET AIR'. Tamil Nadu publishes STATE rank; it was converted via the
-      validated score->AIR model upstream, so every row here is on one national scale.
+  rank_space — 'NEET AIR' on every row EXCEPT Jharkhand, whose board publishes only its own
+      state merit (CML) rank: those rows carry rank_space 'JCECEB state merit rank (CML)' and
+      are not converted (owner rule, Dec 2026). Tamil Nadu's state rank was converted to AIR
+      upstream via the validated score->AIR model before that rule; it stays as it was.
 """
 from __future__ import annotations
 
@@ -48,6 +54,12 @@ from pathlib import Path
 import pandas as pd
 
 import sources as S
+from fact_state_rounds import SUPERSEDED, state_round_rows
+
+# sources fact_extension_tracks.py builds itself (see build())
+EXTENSION_SOURCES = {"assam_2025_allotments_dropbox", "jk_2025_meritlist_dropbox",
+                     "himachal_2025_r3_dropbox", "manipur_2025_r2_ocr", "tripura_2025_r1_ocr",
+                     "mizoram_zmch_2025_register", "chandigarh_gmch32_2025_register"}
 
 # The predictor dataset is the input: same rows the app serves, so they cannot drift.
 PREDICTOR = Path("/Users/surya/jan2023/college-predictor")
@@ -62,7 +74,11 @@ ROSTER_DIR = PREDICTOR / "amogh-csv/medical-national-ranks/extracted_data"
 SUBGROUPS: dict[str, dict[str, list[str]]] = {
     "Andhra Pradesh": {"Gen": ["OC"], "Gen-EWS": ["EWS"], "OBC": ["BCA", "BCB", "BCC", "BCD", "BCE"],
                        "SC": ["SC1", "SC2", "SC3"], "ST": ["ST"], "_pool": ["MINORITY", "ANGLO"]},
-    "Bihar": {"Gen": ["UR"], "Gen-EWS": ["EWS"], "OBC": ["BC", "EBC"], "SC": ["SC"], "ST": ["ST"]},
+    # Bihar (BCECEB, prospectus PROS_UGMAC26 §3): RCG = Reserved Category Girls (3%, an
+    # OBC-family reservation); DQ = Disabled Quota; WQ = Ward Quota (BASU staff wards,
+    # BVSc/BFSc); MM / SM = Muslim / Sikh minority quota in minority private colleges.
+    "Bihar": {"Gen": ["UR"], "Gen-EWS": ["EWS"], "OBC": ["BC", "EBC"], "SC": ["SC"], "ST": ["ST"],
+              "_obc_family": ["RCG"], "_pool": ["DQ", "WQ", "MM", "SM", "NRI"]},
     "Chhattisgarh": {"Gen": ["UR"], "Gen-EWS": ["EWS", "EW"], "OBC": ["OBC"], "SC": ["SC"], "ST": ["ST"]},
     "Delhi": {"Gen": ["Open"], "Gen-EWS": ["EWS"], "OBC": ["OBC"], "SC": ["SC"], "ST": ["ST"]},
     "Gujarat": {"Gen": ["OPEN"], "Gen-EWS": ["EW"], "OBC": ["SE"], "SC": ["SC"], "ST": ["ST"]},
@@ -81,7 +97,7 @@ SUBGROUPS: dict[str, dict[str, list[str]]] = {
                "_pool": ["NR", "AM", "MM", "PD", "AC", "XS", "PI", "DA", "PT", "NC", "SD", "CC",
                          "DK", "HR", "NM", "DM", "NQ"]},
     "Madhya Pradesh": {"Gen": ["UR"], "Gen-EWS": ["EWS"], "OBC": ["OBC"], "SC": ["SC"], "ST": ["ST"],
-                       "_pool": ["Open"]},
+                       "_pool": ["Open", "NRI"]},
     # MH: the matrix uses the literal 'OBC' bucket only (per Amogh), but SEBC / NT-B / NT-C /
     # NT-D / VJA are all genuinely OBC-family castes. The FACT table carries them as OBC with
     # the caste in sub_pool, so floor SQL filtering sub_pool='' still reproduces the builder.
@@ -129,7 +145,15 @@ KA_POOL = {"NRI": "nri", "OPN": "private-open", "OTH": "private-other", "PHM": "
 PAREN = re.compile(r"\s*\((.+)\)\s*$")
 TRAILING_PWD = re.compile(r"\s+(PwD|PWD)$", re.I)
 # MP compound code CASTE/HORIZONTAL/SUB. X = the general variant (the builder's base floor).
-MP_HORIZ = {"X": "", "GS": "female", "PH": "pwd", "SN": "freedom-fighter-kin", "FF": "freedom-fighter"}
+# Horizontal codes per DME MP's seat-chart glossary (1st round seat chart UG 2025):
+# GS = government-school student, SN = Sainik (defence), FF = freedom-fighter dependant.
+# (Until Dec 2026 GS was mislabelled 'female' and SN 'freedom-fighter-kin'.)
+MP_HORIZ = {"X": "", "GS": "govt-school", "PH": "pwd", "SN": "sainik", "FF": "freedom-fighter"}
+
+# readable sub_pool names for raw codes that are bare abbreviations — per state, because
+# the same letters mean different things across boards (Kerala also has an 'MM')
+POOL_LABEL = {"Bihar": {"RCG": "reserved-category-girls", "DQ": "pwd", "WQ": "ward-quota",
+                        "MM": "minority-muslim", "SM": "minority-sikh"}}
 KERALA_PREFIX = re.compile(r"^(SM|FL)-(.+)$")
 
 
@@ -193,9 +217,9 @@ def map_category(state: str, source: str, code: str) -> tuple[str | None, str]:
         if base in codes:
             if c == "_obc_family":
                 canon = "OBC"
-                extra.insert(0, base.lower())
+                extra.insert(0, POOL_LABEL.get(state, {}).get(base, base.lower()))
             elif c.startswith("_"):
-                extra.insert(0, base.lower())
+                extra.insert(0, POOL_LABEL.get(state, {}).get(base, base.lower()))
             else:
                 canon = c
             break
@@ -340,6 +364,15 @@ def build() -> pd.DataFrame:
         # the same college x category buckets under two sources.
         if source == "himachal_2025_r3_cutoffs":
             continue
+        # The predictor's NEETUG.json now also carries the extension tracks' rows
+        # (college-predictor scripts/add_fact_tracks_to_predictor.py copied them in from
+        # THIS table). They are built directly by fact_extension_tracks below; reading
+        # them here as well would count every one of those buckets twice.
+        if source in EXTENSION_SOURCES:
+            continue
+        # replaced by the board's own round files — fact_state_rounds.py
+        if source in SUPERSEDED:
+            continue
         canon, sub = map_category(state, source, r["Category"])
         ct, rung = college_type(r["Institute"], prog, state)
         # `track` is the competition (matches neet_dim_marks_matrix_2026.state);
@@ -383,6 +416,10 @@ def build() -> pd.DataFrame:
     # extracts the matrix used; see fact_extension_tracks.py for per-track rules
     from fact_extension_tracks import all_extension_rows
     out.extend(all_extension_rows())
+
+    # Bihar / MP / Jharkhand / Delhi-GGSIPU (2025 + 2026) and Rajasthan / Haryana (2026),
+    # from each board's own round files — see fact_state_rounds.py
+    out.extend(state_round_rows(map_category, college_type))
 
     df = pd.DataFrame(out)
     df["closing_rank"] = df["closing_rank"].astype("Int64")

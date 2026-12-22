@@ -1,36 +1,42 @@
 table: neet_fact_cutoffs
-grain: (track, institute, program, category_raw, round) — one row per college x category x round, as published
-rows: 13882
+grain: (track, source, institute, program, category_raw, seat_type, seat_gender, exam_year) — one closing rank per college x category x seat pool per admission year; `round` says which round(s) produced it
+rows: 16681
 description: >
   Per-college NEET closing ranks — the evidence underneath neet_dim_marks_matrix_2026.
-  13,882 rows, 1,335 institutes, 27 counselling tracks (18 states + the 15% All-India
-  Quota), admission year 2025. Programs: MBBS 11,173, BDS 2,462, BSc Nursing 65.
+  16,681 rows, 1,458 institutes, 28 counselling tracks (19 states + the 15% All-India
+  Quota). Admission years 2025 (14,280 rows, every track) and 2026 (2,401 rows: Bihar,
+  Madhya Pradesh, Jharkhand, Delhi-GGSIPU, Rajasthan, Haryana). Programs: MBBS 13,472,
+  BDS 2,935, BSc Nursing 177, BVSc & AH 42, BHMS 30, BAMS 16, BFSc 9.
 
   This answers "which colleges could I get?"; the matrix answers "what is the bar?".
-  Same lineage — this table is built from the same dataset that powers the college
-  predictor, so the app and BigQuery cannot drift apart.
+  Most tracks are built from the dataset that powers the college predictor (NEETUG.json).
+  Bihar, MP, Jharkhand, Delhi-GGSIPU and Rajasthan/Haryana 2026 come from the boards' own
+  round files instead (neet/scrape/scripts/10_-13_, neet/matrix/parsers/*_2026.py) and are
+  NOT in the predictor yet.
 
-  EVERY closing_rank IS A NEET ALL-INDIA RANK. Tamil Nadu publishes state rank; it was
-  converted upstream via the validated score->AIR model. rank_space records this.
+  RANK SPACE IS PER ROW — FILTER rank_space BEFORE COMPARING. 16,513 rows are NEET
+  All-India ranks. Jharkhand's 168 rows are JCECEB's State Merit List rank (CML,
+  1..~3,600), published that way and NOT converted. Tamil Nadu's state rank was converted
+  to AIR upstream (score->AIR model) before the no-conversion rule; it stays as it was.
 columns:
   track:               "the COMPETITION: a state's 85% domicile quota, or 'All India' for the 15% AIQ. Matches neet_dim_marks_matrix_2026.state, so the two tables join."
   college_state:       "where the college physically is. Differs from track for AIQ, whose one national track spans 33 states — so 'AIQ seats in Karnataka' is answerable."
   institute:           "college name as the counselling authority printed it. Not canonicalised; join on it with care."
   address:             "as published; often empty"
-  program:             "MBBS | BDS | BSc Nursing"
+  program:             "MBBS | BDS | BSc Nursing | BVSc & AH | BFSc | BAMS | BHMS"
   category:            "canonical: Gen | Gen-EWS | OBC | SC | ST. NULL where the raw code is not a caste category at all (796 rows: NRI/sports/defence/minority-institution pools) — see sub_pool"
   category_raw:        "the authority's own code, verbatim — part of the grain. 321 distinct values; Karnataka alone has 76"
   category_label:      "readable expansion where the source gave one"
   sub_pool:            "what the raw code encoded BEYOND caste: pwd, rural, kannada-medium, hyderabad-karnataka, home-univ, earmark, nri, sports... Empty = a plain base-category row. FILTER sub_pool='' FOR BASE FLOORS."
   seat_type:           "the seat's own quota: State Quota / All India / Government / Management Quota / NRI ... A PROPERTY OF THE SEAT, NOT THE COLLEGE"
-  college_type:        "Govt | Private | NULL. Of the COLLEGE, from the NMC/DCI roster. 64% filled; never guessed"
-  college_type_method: "which rule decided it: R1-exact-roster | R2-govt-by-name | R3-token+state | NULL. Audit trail — filter to R1 for the strictest subset"
-  seat_gender:         "Gender-Neutral | Female-only. UP and CG split closings by seat gender"
-  closing_rank:        "last admitted candidate's NEET All India Rank. LOWER = harder"
-  rank_space:          "always 'NEET AIR'"
-  round:               "which counselling round produced this closing rank. NOT comparable across states — round depth varies"
-  exam_year:           "2025 (the observed cycle). The matrix projects these to 2026"
-  source:              "which of the 19 counselling extracts this row came from"
+  college_type:        "Govt | Private | NULL. Of the COLLEGE, from the NMC/DCI roster or the counselling board's own statement. 71% filled; never guessed"
+  college_type_method: "which rule decided it: R0-source-stated (the board prints the college's type: DME MP INST_TYPE, BCECEB prospectus seat statements, Haryana gazette govt list, Rajasthan seat-matrix sections, the extension tracks) | R1-exact-roster | R2-govt-by-name | R3-token+state | NULL. Audit trail — filter to R1 for the strictest subset"
+  seat_gender:         "Gender-Neutral | Female-only. UP, CG, Bihar (Female seat type), Rajasthan 2026 (girls' seats) and GGSIPU nursing split closings by seat gender"
+  closing_rank:        "last admitted candidate's rank, in rank_space. LOWER = harder"
+  rank_space:          "'NEET AIR' | 'JCECEB state merit rank (CML)' (Jharkhand). Never compare across values"
+  round:               "the round, or the regular rounds maxed over ('R1+R2+R3 (max)'), that produced this closing. Stray / special-stray rounds are never included. NOT comparable across states — round depth varies"
+  exam_year:           "admission year observed: 2025 (all tracks) or 2026 (six tracks so far). The matrix projects 2025 to 2026"
+  source:              "which counselling extract this row came from, e.g. bihar_2026_r1r2r3_ocr"
 notes: |
   SEAT TYPE IS NOT COLLEGE TYPE — the single most important thing about this table.
   A government-quota SEAT can sit inside a PRIVATE college: 283 such rows across 15
@@ -71,6 +77,12 @@ notes: |
     Maharashtra note: the matrix uses MH's literal 'OBC' bucket only, but SEBC / NT-B /
     NT-C / NT-D / VJA are genuinely OBC-family castes. Here they are category='OBC' with
     the caste kept in sub_pool, so filtering sub_pool='' still reproduces the matrix.
+
+  CLOSING OVER ROUNDS (boards' round files, Dec 2026). Bihar, MP, Jharkhand, GGSIPU and
+  Haryana publish each round's FRESH allotments only, so a single round drops every bucket
+  that filled earlier; their closing is the MAX over the regular rounds (stray rounds
+  out). Rajasthan 2026 lists are cumulative, so its closing is the final regular round
+  (R3). Per-round values: gs://avantifellows-external-data/neet/extracted/<state>_<year>_by_round.csv.
 
   ROUND DEPTH IS NOT COMPARABLE ACROSS STATES. A Round-1 state looks harsher than a
   mop-up state at identical underlying reality. Scope on round when comparing.

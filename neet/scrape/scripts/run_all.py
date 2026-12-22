@@ -20,6 +20,12 @@ STEPS = [
     ["07_parse_telangana.py"],
     ["08_parse_himachal.py"],
     ["09_parse_kerala.py"],
+    # Dec 2026: boards' own round files, 2025 + 2026. Read neet/raw/<state>/ (staged in
+    # gs://avantifellows-external-data/neet/raw/<state>/), write neet/extracted/.
+    ["10_parse_bihar.py"],
+    ["11_parse_delhi_ipu.py"],
+    ["12_parse_mp.py"],          # ~15 min: two 200-page allotment lists
+    ["13_parse_jharkhand.py"],
 ]
 
 
