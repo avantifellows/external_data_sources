@@ -1,0 +1,66 @@
+code,name_dte,branch,source
+AG,AGRICULTURAL ENGINEERING,Agricultural Engineering,dte_branch_list
+AGE,AGRICULTURE ENGINEERING,Agriculture Engineering,dte_branch_list
+AME,AIRCRAFT MAINTENANCE ENGINEERING,Aircraft Maintenance Engineering,dte_branch_list
+AI,ARTIFICIAL INTELLIGENCE,Artificial Intelligence,dte_branch_list
+AIAIDS,Artificial Intelligence (AI) and Data Science,Artificial Intelligence (AI) and Data Science,dte_branch_list
+AIADS,ARTIFICIAL INTELLIGENCE AND DATA SCIENCE,Artificial Intelligence and Data Science,dte_branch_list
+AIML,ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING,Artificial Intelligence and Machine Learning,dte_branch_list
+ARE,AUTOMATION AND ROBOTICS,Automation and Robotics,dte_branch_list
+AUTO,Automobile Engineering,Automobile Engineering,dte_branch_list
+BM,Bio-Medical Engineering,Bio-Medical Engineering,dte_branch_list
+BT,Bio-Technology,Bio-Technology,dte_branch_list
+CHEM,Chemical Engineering,Chemical Engineering,dte_branch_list
+CE,Civil Engineering,Civil Engineering,dte_branch_list
+CEILH,Civil Engineering (Indian Language-Hindi),Civil Engineering (Indian Language - Hindi),dte_branch_list
+CEWCA,CIVIL ENGINEERING WITH COMPUTER APPLICATION,Civil Engineering with Computer Application,dte_branch_list
+CEng,Computer Engineering,Computer Engineering,dte_branch_list
+CSERC,Computer Science & Engineering (Regional Courses-Hindi),Computer Science & Engineering (Regional Course - Hindi),dte_branch_list
+CSBS,COMPUTER SCIENCE AND BUSINESS SYSTEM,Computer Science and Business System,dte_branch_list
+CSD,Computer Science and Design,Computer Science and Design,dte_branch_list
+CSE,Computer Science and Engineering,Computer Science and Engineering,dte_branch_list
+CSEAIADS,COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND DATA SCIENCE),Computer Science and Engineering (Artificial Intelligence and Data Science),dte_branch_list
+CSEAI,COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE),Computer Science and Engineering (Artificial Intelligence),dte_branch_list
+CSEBC,COMPUTER SCIENCE AND ENGINEERING (BLOCK CHAIN),Computer Science and Engineering (Block Chain),dte_branch_list
+CSEIML,COMPUTER SCIENCE AND ENGINEERING(ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING),Computer Science and Engineering (Artificial Intelligence and Machine Learning),dte_branch_list
+CSECS,COMPUTER SCIENCE AND ENGINEERING(CYBER SECURITY),Computer Science and Engineering (Cyber Security),dte_branch_list
+CSEDS,COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE),Computer Science and Engineering (Data Science),dte_branch_list
+CSEITCS,COMPUTER SCIENCE AND ENGINEERING(INTERNET OF THINGS AND CYBER SECURITY INCLUDING BLOCK CHAIN TECHNOLOGY),Computer Science and Engineering (Internet of Things and Cyber Security Including Block Chain Technology),dte_branch_list
+CSEIOT,COMPUTER SCIENCE AND ENGINEERING(IOT),Computer Science and Engineering (IoT),dte_branch_list
+CSEIL,Computer Science and Engineering-Indian language (Hindi),Computer Science and Engineering (Indian Language - Hindi),dte_branch_list
+CSIT,Computer Science and Information Technology,Computer Science and Information Technology,dte_branch_list
+CST,Computer Science and Technology,Computer Science and Technology,dte_branch_list
+CYSEC,CYBER SECURITY,Cyber Security,dte_branch_list
+DTECH,Dairy Technology,Dairy Technology,dte_branch_list
+DS,DATA SCIENCE,Data Science,dte_branch_list
+EV,ELECTRIC VEHICLES,Electric Vehicles,dte_branch_list
+ELECT ELEX,Electrical & Electronics Engineering,Electrical & Electronics Engineering,dte_branch_list
+EACE,ELECTRICAL AND COMPUTER ENGINEERING,Electrical and Computer Engineering,dte_branch_list
+EE,Electrical Engineering,Electrical Engineering,dte_branch_list
+EL,Electronics,Electronics,dte_branch_list
+EI,Electronics & Instrumentation,Electronics & Instrumentation,dte_branch_list
+ET,Electronics & Telecommunication,Electronics & Telecommunication,dte_branch_list
+ECACT,Electronics and Communication (Advanced Communication Technology),Electronics and Communication (Advanced Communication Technology),dte_branch_list
+EC,Electronics and Communication Engineering,Electronics and Communication Engineering,dte_branch_list
+ECS,ELECTRONICS AND COMPUTER SCIENCE,Electronics and Computer Science,dte_branch_list
+Electronics and Telecommunications,Electronics and Telecommunications,Electronics and Telecommunications,dte_branch_list
+EEVDT,ELECTRONICS ENGINEERING (VLSI DESIGN AND TECHNOLOGY),Electronics Engineering (VLSI Design and Technology),dte_branch_list
+FTS,Fire Tech & Safety,Fire Technology & Safety,dte_branch_list
+IP,Industrial & Production Engineering,Industrial & Production Engineering,dte_branch_list
+IT,Information Technology,Information Technology,dte_branch_list
+ITAIAR,INFORMATION TECHNOLOGY(ARTIFICIAL INTELLIGENCE AND ROBOTICS),Information Technology (Artificial Intelligence and Robotics),dte_branch_list
+INOT,INTERNET OF THINGS(IOT),Internet of Things (IoT),dte_branch_list
+MAC,MATHEMATICS AND COMPUTING,Mathematics and Computing,dte_branch_list
+MECH,Mechanical Engineering,Mechanical Engineering,dte_branch_list
+MTENG,MECHATRONICS ENGINEERING,Mechatronics Engineering,dte_branch_list
+MINING,MINING Eng,Mining Engineering,dte_branch_list
+PCT,Petrochemical Technology,Petrochemical Technology,dte_branch_list
+AIR,ROBOTICS AND ARTIFICIAL INTELLIGENCE,Robotics and Artificial Intelligence,dte_branch_list
+AGRITECH,AGRI. TECH.,Agricultural Technology,rule_book_2026
+EEIOT,ELECTRICAL ENGINEERING (INTERNET OF THINGS),Electrical Engineering (Internet of Things),rule_book_2026
+ITIOT,INFORMATION TECHNOLOGY (INTERNET OF THINGS(IOT)),Information Technology (Internet of Things),rule_book_2026
+MMP,MINING AND MINERAL PROCESSING,Mining and Mineral Processing,rule_book_2026
+BEIL,,,unknown
+CMPS,,,unknown
+EAPE,,,unknown
+LG,,,unknown

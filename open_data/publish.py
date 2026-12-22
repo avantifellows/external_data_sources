@@ -454,6 +454,20 @@ STAT_DATASETS = [
         ("nicorcr/clean/nicorcr_fact_cutoffs.parquet", "nicorcr/extracted/hbtu_cutoffs_2024_2026.csv", "HBTU 2024-2026 — Opening and closing ranks by round, branch, quota and category", "2024-2026"),
      ]},
 
+    {"id": "mpdte", "category": "admissions",
+     "title": "Madhya Pradesh B.Tech admissions (DTE, 2024-2026)",
+     "blurb": "Opening and closing ranks for every round of DTE Madhya Pradesh's B.E./B.Tech counselling — first round, upgrade and second round on JEE Main ranks, the qualifying round on Class 12 marks, and the internal branch change — per institute, branch, category and domicile: DTE's PDFs as published, and the table parsed from them.",
+     "source": {"label": "dte.mponline.gov.in", "url": "https://dte.mponline.gov.in/Portal/Services/OnlineCounselling/NW/Utilities/Citizen/CutOffList.aspx"},
+     "files": [
+        (f"mpdte/raw/BE_{c}_{y}.pdf", f"MP DTE {y} — B.Tech {r}, opening and closing ranks, as published", "raw", y)
+        for y in (2026, 2025, 2024)
+        for c, r in (("RF", "first round"), ("FU", "first round upgrade"), ("SR", "second round"),
+                     ("TR", "qualifying round"), ("SL", "internal branch change"))
+     ],
+     "parquet_as_extracted": [
+        ("mpdte/clean/mpdte_fact_cutoffs.parquet", "mpdte/extracted/mpdte_cutoffs_2024_2026.csv", "MP DTE 2024-2026 — B.Tech opening and closing ranks by round, institute, branch, category and domicile", "2024-2026"),
+     ]},
+
     {"id": "iiser", "category": "admissions",
      "title": "IISER 2025 admissions (IAT)",
      "blurb": "Round-wise closing ranks for BS-MS, BS and B.Tech at the seven IISERs: the admissions site's closing-rank page and the extracted table.",
