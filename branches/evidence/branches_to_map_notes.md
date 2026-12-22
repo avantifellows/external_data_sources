@@ -35,6 +35,7 @@ Notes:
 | IPM | ipm_fact_cutoffs (IPMAT Indore, IPMAT Rohtak, JIPMAT) | programme ('IPM', 'BMS') | institute_name |
 | CAT | cat_fact_cutoffs | programme ('MBA', 'MBA-ABM', 'MBA-SM') | institute_name |
 | MP-DTE | mpdte_fact_cutoffs | branch (name from DTE's code list) | institute |
+| GGSIPU | ipucet_fact_cutoffs | programme | institute |
 
 COAP's `department` (null on a quarter of rows) and `specialisation` (null
 on 97%) only helped decide code-only names ('AE', 'MI1', 'CA1Y').

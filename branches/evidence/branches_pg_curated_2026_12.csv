@@ -879,3 +879,37 @@ MP-DTE,Information Technology (Artificial Intelligence and Robotics),CSIT,117.0,
 MP-DTE,Information Technology (Internet of Things),CSIT,35.0,1.0,"Madhav Institute of Technology and Science, Gwalior (Deemed University)",
 MP-DTE,Mining and Mineral Processing,MININGENG,4.0,1.0,"Lakshmi Narain College of Technology, Jabalpur",
 MP-DTE,Petrochemical Technology,CHEMENG,65.0,1.0,"University Institute of Technology RGPV, Bhopal","Petro Chemical Engineering is a CHEMENG alias; PETROLENG is petroleum (upstream), not petrochemicals"
+GGSIPU,B. Tech. (Computer Science & Applied Mathematics),CSIT,45.0,3.0,Delhi Technical Campus; Vivekananda Institute of Professional Studies; Vivekananda Institute of Professional Studies - Technical Campus,as 'COMPUTER SCIENCE AND APPLIED MATHEMATICS' elsewhere
+GGSIPU,B. Tech. (Computer Science),CSIT,39.0,1.0,Dr. Akhilesh Das Gupta Institute of Professional Studies (formerly ADGITM),
+GGSIPU,B. Tech. (Energy),ENERGYENG,27.0,1.0,"University School of Chemical Technology (USCT), GGSIPU",
+GGSIPU,B. Tech./M. Tech. (Dual Degree in Chemical Engineering),CHEMENG,65.0,1.0,"University School of Chemical Technology (USCT), GGSIPU",
+GGSIPU,B. Tech./M. Tech.(DD) (CSE),CSIT,95.0,1.0,"University School of Information, Communication & Technology (USICT), GGSIPU",
+GGSIPU,B. Tech./M. Tech.(DD) (ECE),ELEC,84.0,1.0,"University School of Information, Communication & Technology (USICT), GGSIPU",
+GGSIPU,B. Tech./M. Tech.(DD) (IT),CSIT,85.0,1.0,"University School of Information, Communication & Technology (USICT), GGSIPU",
+GGSIPU,B. Tech/M. Tech.(DD) (CSE-AI),AIML,76.0,1.0,"University School of Information, Communication & Technology (USICT), GGSIPU","CSE with AI specialisation -> AIML, as elsewhere"
+GGSIPU,B. Tech/M. Tech.(DD) (CSE-DS),AIML,69.0,1.0,"University School of Information, Communication & Technology (USICT), GGSIPU","CSE (Data Science) -> AIML, as CSAB-NEUT's string"
+GGSIPU,B.Tech (AI&ML),AIML,17.0,2.0,MBS College of Engineering; Tribhuvan College,
+GGSIPU,B.Tech (CS),CSIT,22.0,1.0,Dr. Akhilesh Das Gupta Institute of Professional Studies (formerly ADGITM),
+GGSIPU,B.Tech (Computer Science & Business Systems),CSIT,19.0,1.0,Bharati Vidyapeeth's College of Engineering,
+GGSIPU,B.Tech (Energy Engineering),ENERGYENG,26.0,1.0,"University School of Chemical Technology (USCT), GGSIPU",
+GGSIPU,B.Tech (Industrial Chemistry),INDCHEM,25.0,1.0,"University School of Basic & Applied Sciences (USBAS), GGSIPU",
+GGSIPU,B.Tech CSE (AI & DS),AIML,36.0,2.0,Bharati Vidyapeeth's College of Engineering; Shri Balwant Institute of Technology (Jain minority),
+GGSIPU,B.Tech. (3D Modelling & Animation),DESIGN,3.0,1.0,Echelon Institute of Technology,as 'Animation and VFX' elsewhere
+GGSIPU,B.Tech. (Architecture & interior Decoration),DESIGN,2.0,1.0,Echelon Institute of Technology,doubt: a B.Tech in interior decoration; DESIGN (interior design) rather than ARCH
+GGSIPU,B.Tech. (Mechatronics),MECHENG,6.0,1.0,Echelon Institute of Technology,
+GGSIPU,B.Tech. (Nanoscience & Technology),MEMS,2.0,1.0,Echelon Institute of Technology,doubt: nanotechnology strings elsewhere sit on MEMS
+GGSIPU,B.Tech. (Robotics & Artificial Intelligence),AIML,15.0,1.0,Echelon Institute of Technology,doubt: ROBOENG also fits; 'Robotics and Artificial Intelligence' maps to AIML elsewhere
+GGSIPU,B.Tech. CSE (IOT) & CS including Blockchain Technology,CSIT,16.0,1.0,Echelon Institute of Technology,
+GGSIPU,B.Tech./M. Tech. (DD) (AI-DS),AIML,79.0,1.0,"University School of Automation & Robotics (USAR), GGSIPU East Delhi Campus",
+GGSIPU,B.Tech./M. Tech. (DD) (AI-ML),AIML,79.0,1.0,"University School of Automation & Robotics (USAR), GGSIPU East Delhi Campus",
+GGSIPU,B.Tech./M. Tech. (DD) (AR),ROBOENG,69.0,1.0,"University School of Automation & Robotics (USAR), GGSIPU East Delhi Campus",USAR's Automation & Robotics
+GGSIPU,B.Tech./M. Tech. (DD) (IIOT),INDENG,69.0,1.0,"University School of Automation & Robotics (USAR), GGSIPU East Delhi Campus","Industrial IoT -> INDENG, as elsewhere"
+GGSIPU,CSE (Cyber Security),CSIT,79.0,5.0,Delhi Technical Campus; Echelon Institute of Technology; HMR Institute of Technology & Management; Vivekananda Institute of Professional Studies; Vivekananda Institute of Professional Studies - Technical Campus,
+GGSIPU,CSE (Data Science),AIML,32.0,1.0,Guru Tegh Bahadur 4th Centenary Engineering College,
+GGSIPU,CSE-AI,AIML,36.0,2.0,HMR Institute of Technology & Management; Maharaja Agrasen Institute of Technology,
+GGSIPU,CSE-AIML,AIML,264.0,10.0,Bharati Vidyapeeth's College of Engineering; Delhi Technical Campus; Echelon Institute of Technology; Guru Tegh Bahadur 4th Centenary Engineering College; Guru Tegh Bahadur Institute of Technology (Sikh minority); HMR Institute of Technology & Management; JIMS Engineering Management Technical Campus; Maharaja Agrasen Institute of Technology; Shri Balwant Institute of Technology (Jain minority); Trinity Institute of Innovations in Professional Studies,
+GGSIPU,CSE-DS,AIML,140.0,6.0,Bhagwan Parshuram Institute of Technology; Delhi Technical Campus; Echelon Institute of Technology; Guru Tegh Bahadur Institute of Technology (Sikh minority); HMR Institute of Technology & Management; Maharaja Agrasen Institute of Technology,
+GGSIPU,Electronics & Comm.- Advance Comm. Technology,ELEC,17.0,1.0,Maharaja Agrasen Institute of Technology,
+GGSIPU,Electronics Engg.- VLSI Design & Technology,ELEC,65.0,3.0,Maharaja Agrasen Institute of Technology; Vivekananda Institute of Professional Studies; Vivekananda Institute of Professional Studies - Technical Campus,
+GGSIPU,Information Technology and Engineering,CSIT,15.0,1.0,Maharaja Agrasen Institute of Technology,
+GGSIPU,Artificial Intelligence & Data Science,AIML,175.0,7.0,Delhi Technical Campus; Dr. Akhilesh Das Gupta Institute of Professional Studies (formerly ADGITM); Echelon Institute of Technology; HMR Institute of Technology & Management; JIMS Engineering Management Technical Campus; Vivekananda Institute of Professional Studies; Vivekananda Institute of Professional Studies - Technical Campus,same string as CCMT's (AIML)
