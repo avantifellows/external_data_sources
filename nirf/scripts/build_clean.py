@@ -207,6 +207,11 @@ def _build_dcs(table: Table) -> pd.DataFrame:
         # Thousand Eighty five)"; 2022-23 and 2023-24 read 8.65 and 9.2 lakh
         ("IR-E-U-0525", 2026, "Engineering", "UG-4Y", "2024-25",
          "median_salary"): 1006085,
+        # Rustamji Institute of Technology (BSF), Tekanpur, NIRF 2026
+        # Engineering (website copy), UG-4Y graduating 2024-25: "4500000(Four
+        # Lakhs fifty thousand only)"; 2022-23 and 2023-24 read 5 and 4 lakh
+        ("IR-E-C-36033", 2026, "Engineering", "UG-4Y", "2024-25",
+         "median_salary"): 450000,
     }
     for (iid, ed, disc, level, grad, col), value in KNOWN_AMOUNT_MISPRINTS.items():
         if col not in df or "graduating_academic_year" not in df:

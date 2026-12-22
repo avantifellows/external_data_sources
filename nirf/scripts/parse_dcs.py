@@ -220,8 +220,18 @@ def parse_pdf(path: Path, edition: int, disc: str,
                 ay_grad, to_int(grad), to_int(placed),
                 to_int(salary), to_int(higher)])
 
+    disc_seen = None
     for page in pdf.pages:
         text = page.extract_text() or ""
+        # a website copy can append another discipline's submission (GEC
+        # Bilaspur: Engineering then Innovation, whose intake and strength
+        # tables differ slightly) — stop where the next form starts
+        dm = re.search(r"Data Capturing System:\s*([A-Za-z ]+?)\s*$", text, re.M)
+        if dm:
+            if disc_seen is None:
+                disc_seen = dm.group(1).strip().upper()
+            elif dm.group(1).strip().upper() != disc_seen:
+                break
         # placement section headers, in page order
         # 2023 editions print "Higher Studies" in title case — match
         # case-insensitively or a whole edition parses level-less.
