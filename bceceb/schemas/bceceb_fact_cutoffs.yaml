@@ -1,0 +1,45 @@
+# bceceb_fact_cutoffs
+#
+# Source: BCECEB (Bihar Combined Entrance Competitive Examination Board)
+# opening / closing rank PDFs, bceceboard.bihar.gov.in/pdf_Web/ — UGEAC
+# (B.Tech on JEE Main) 2024-2026, BCECE PCM leftover B.Tech 2025-2026,
+# BCECE Joint (nursing, pharmacy, paramedical, agriculture half) 2026,
+# BCECE Agriculture 2025-2026. One row per PDF row.
+#   raw:   gs://avantifellows-external-data/bceceb/raw/pdf/<file>.pdf
+#          gs://avantifellows-external-data/bceceb/raw/docs/ (prospectuses, seat matrices)
+#   clean: gs://avantifellows-external-data/bceceb/clean/bceceb_fact_cutoffs.parquet
+#   BQ:    avantifellows.external_data_sources.bceceb_fact_cutoffs
+#
+# Two scales per file (rank_list: common UR-column rank vs category rank)
+# and five merit lists (rank_basis). Never compare across either, never
+# convert. Admission is for Bihar residents only (UGEAC prospectus §5.5);
+# see README.
+
+description: BCECEB opening / closing rank per counselling x year x round x institute x course x seat type (General / Female) x category, as printed.
+rows: 23680
+grain: (source_file, row_no). Cell key (source_file, institute_raw, course_raw, seat_type, category_raw) is unique except 8 rows printed twice (printed_twice).
+
+columns:
+  - {name: year, type: INTEGER, mode: REQUIRED, description: "Counselling year (2024, 2025, 2026)."}
+  - {name: counselling, type: STRING, mode: REQUIRED, description: "'UGEAC' (B.Tech on JEE Main), 'BCECE-PCM' (leftover B.Tech seats, BCECE exam), 'BCECE-JOINT' (nursing, pharmacy, paramedical degrees, half the agriculture seats), 'BCECE-AGRI' (other half of agriculture seats)."}
+  - {name: round_no, type: INTEGER, mode: REQUIRED, description: "1, 2, 3 (3 = mop-up)."}
+  - {name: round, type: STRING, mode: REQUIRED, description: "'Round 1' | 'Rounds 1+2 (combined)' (opening = lowest, closing = highest over both rounds; checked) | 'Round 2' (round 2 alone: BCECE-PCM 2026 only, though its title says combined) | 'Mop-up round'."}
+  - {name: round_title, type: STRING, mode: REQUIRED, description: "The PDF's title as printed."}
+  - {name: source_file, type: STRING, mode: REQUIRED, description: "PDF file name under bceceboard.bihar.gov.in/pdf_Web/."}
+  - {name: page, type: INTEGER, mode: REQUIRED, description: "Page of the PDF the row is on."}
+  - {name: row_no, type: INTEGER, mode: REQUIRED, description: "Row's position in the PDF (1-based)."}
+  - {name: institute_raw, type: STRING, mode: REQUIRED, description: "Institute as printed ('B.C.E. BHAGALPUR', 'M..C.E. MOTIHARI')."}
+  - {name: institute, type: STRING, mode: REQUIRED, description: "Display name from codemaps/institutes.csv ('Bhagalpur College of Engineering, Bhagalpur'); one per institute across years and spellings."}
+  - {name: district, type: STRING, mode: NULLABLE, description: "District (AISHE spelling)."}
+  - {name: aishe_code, type: STRING, mode: NULLABLE, description: "AISHE code (C-xxxxx), checked against aishe_dim_colleges by name and district; joins overall_college_mapping. NULL for 4 institutes not in AISHE."}
+  - {name: course_raw, type: STRING, mode: REQUIRED, description: "Course / branch as printed ('COMPUTER SC. & ENGINEERING', 'B.Sc. Nursing')."}
+  - {name: course, type: STRING, mode: REQUIRED, description: "course_raw with the one name UGEAC 2024 R1 cuts short restored. Joins exam_branch_mapping (exam = 'BCECEB') on branch_raw."}
+  - {name: seat_type, type: STRING, mode: NULLABLE, description: "'General' or 'Female' (the one-third horizontal seats for women resident in Bihar). NULL for BCECE-AGRI, whose files have no seat-type column."}
+  - {name: category_raw, type: STRING, mode: REQUIRED, description: "As printed: UR, SC, ST, EBC, BC, RCG, EWS, DQ, SMQ, or E-<category> (E-UR, E-SC, E-ST, E-EBC, E-BC, E-RCG)."}
+  - {name: category, type: STRING, mode: REQUIRED, description: "category_raw without the E- prefix. UR unreserved; EBC extremely backward class; BC backward class; RCG reserved-category girls (3%); EWS; DQ disabled quota (5%); SMQ service men's quota."}
+  - {name: tfw, type: BOOLEAN, mode: REQUIRED, description: "E- rows: the 5% supernumerary tuition-fee-waiver seats for economically backward students (family income < Rs 8 lakh), split by category."}
+  - {name: rank_list, type: STRING, mode: REQUIRED, description: "'common' = ranks printed in the UR columns (whole merit list; UR / E-UR rows, and UGEAC 2025 R1's RCG rows + 1 EWS row) | 'category' = ranks printed in the CAT columns (position within that category's list; DQ / SMQ their own lists). Never compare the two."}
+  - {name: rank_basis, type: STRING, mode: REQUIRED, description: "Whose merit list: 'UGEAC state merit rank' (JEE Main re-ranked among UGEAC applicants — not a JEE rank) | 'BCECE PCM group rank' | 'BCECE PCB group rank' | 'BCECE joint PCM/PCB merit rank' | 'BCECE Agriculture group rank'."}
+  - {name: opening_rank, type: INTEGER, mode: REQUIRED, description: "Opening (best) rank allotted, on rank_list x rank_basis."}
+  - {name: closing_rank, type: INTEGER, mode: REQUIRED, description: "Closing (last) rank allotted."}
+  - {name: printed_twice, type: BOOLEAN, mode: REQUIRED, description: "UGEAC 2026 R1 prints 4 cells twice with different ranks (8 rows); both kept."}
