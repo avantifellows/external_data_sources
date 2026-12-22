@@ -1,0 +1,37 @@
+# csabneut_fact_cutoffs
+#
+# Source: CSAB-NEUT opening / closing rank reports on NIC's Online Counselling
+# System, linked from https://csab.nic.in/csab-neut/ (one HTML report per year,
+# every round). Engineering & Architecture only; pharmacy (allotted on Class XII
+# %, positions 1-20) is not loaded. 2026: no OR-CR report published.
+#   raw:   gs://avantifellows-external-data/csabneut/raw/csabneut_engg_arch_<year>.html
+#   clean: gs://avantifellows-external-data/csabneut/clean/csabneut_fact_cutoffs.parquet
+#   BQ:    avantifellows.external_data_sources.csabneut_fact_cutoffs
+#
+# These are the Government of India's reserved seats for residents of the 8
+# North-Eastern states and 5 UTs in state / aided engineering colleges across
+# India (Jadavpur, PSG, Walchand, CET Trivandrum …) plus NERIST Itanagar. Each
+# seat belongs to one home_state: a student can only compete for their own
+# state's / UT's rows.
+
+description: CSAB-NEUT opening / closing JEE Main rank per year x round x institute x programme x home state (the state / UT the seat is reserved for) x category x seat gender, 2024-2025.
+rows: 1194
+grain: (year, round, institute, programme, home_state, category_raw, seat_gender)
+
+columns:
+  - {name: year, type: INTEGER, mode: REQUIRED, description: "Counselling year (2024, 2025)."}
+  - {name: round, type: STRING, mode: REQUIRED, description: "'Round 1' (2024 report: only round 1), 'Round 1' / 'Round 2' (2025)."}
+  - {name: round_no, type: INTEGER, mode: REQUIRED, description: "1 or 2."}
+  - {name: institute, type: STRING, mode: REQUIRED, description: "As printed; spelling changes between years (e.g. Cummins College 'Shree Shikshan Sanstha’s' vs 'Stree Shikshan Samstha’s')."}
+  - {name: programme, type: STRING, mode: REQUIRED, description: "As printed ('Computer Science / Technology/ Engineering', 'Mechanical Engineeering' …); joins exam_branch_mapping (exam = 'CSAB-NEUT') on branch_raw."}
+  - {name: programme_level, type: STRING, mode: REQUIRED, description: "'B.E./B.Tech' or 'B.Arch' (programmes named 'Architecture …')."}
+  - {name: home_state, type: STRING, mode: REQUIRED, description: "The state / UT whose residents the seat is reserved for (the report's Quota, '&' for 'And'). 'North East (any NE state, NERIST pool)' = NERIST Itanagar's seats for PRC holders of any of the 8 NE states. THE key fact for a student."}
+  - {name: home_state_type, type: STRING, mode: REQUIRED, description: "'North-Eastern state', 'Union Territory', or 'North-Eastern states (NERIST PRC pool)'."}
+  - {name: quota_raw, type: STRING, mode: REQUIRED, description: "Quota as printed ('Andaman And Nicobar Islands', 'North East' …)."}
+  - {name: category_raw, type: STRING, mode: REQUIRED, description: "As printed. Each state's own scheme (Arunachal 'Category-1' open 20% / 'Category-2' APST 80%; Mizoram 'ST - Permanent Resident of Mizoram'; Meghalaya 'ST (Khasi & Jaintia)' / 'ST (Garo)'; A&N 'Category-2' … 'Cat - III (A+B)'; Nagaland 'CATEGORY-1 (ST)'; brochure §12). Not comparable across states; no parent category is derived."}
+  - {name: seat_gender, type: STRING, mode: REQUIRED, description: "'Gender-neutral' or 'Female-only' (Cummins College for Women)."}
+  - {name: opening_rank, type: INTEGER, mode: REQUIRED, description: "Best rank allotted; scale in rank_basis."}
+  - {name: closing_rank, type: INTEGER, mode: REQUIRED, description: "Last rank allotted; scale in rank_basis."}
+  - {name: opening_rank_approx, type: BOOLEAN, mode: REQUIRED, description: "TRUE when NIC printed the rank in scientific notation ('1.35094e+006'; 2025, ranks >= 1,000,000): stored rounded, true rank within ±5."}
+  - {name: closing_rank_approx, type: BOOLEAN, mode: REQUIRED, description: "As opening_rank_approx."}
+  - {name: rank_basis, type: STRING, mode: REQUIRED, description: "'JEE Main Paper 1 CRL rank' (B.E./B.Tech), 'JEE Main Paper 2 (B.Arch) CRL rank', or 'UT merit list position (2024; not JEE CRL)' — the 2024 report prints Andaman & Nicobar, Dadra & Nagar Haveli and Daman & Diu ranks as each UT's own merit position (1-119). Filter before comparing."}
