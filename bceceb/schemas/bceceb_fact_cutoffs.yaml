@@ -32,8 +32,8 @@ columns:
   - {name: institute, type: STRING, mode: REQUIRED, description: "Display name from codemaps/institutes.csv ('Bhagalpur College of Engineering, Bhagalpur'); one per institute across years and spellings."}
   - {name: district, type: STRING, mode: NULLABLE, description: "District (AISHE spelling)."}
   - {name: aishe_code, type: STRING, mode: NULLABLE, description: "AISHE code (C-xxxxx), checked against aishe_dim_colleges by name and district; joins overall_college_mapping. NULL for 4 institutes not in AISHE."}
-  - {name: course_raw, type: STRING, mode: REQUIRED, description: "Course / branch as printed ('COMPUTER SC. & ENGINEERING', 'B.Sc. Nursing'). Joins exam_branch_mapping (exam = 'BCECEB')."}
-  - {name: course, type: STRING, mode: REQUIRED, description: "course_raw with the one name UGEAC 2024 R1 cuts short restored."}
+  - {name: course_raw, type: STRING, mode: REQUIRED, description: "Course / branch as printed ('COMPUTER SC. & ENGINEERING', 'B.Sc. Nursing')."}
+  - {name: course, type: STRING, mode: REQUIRED, description: "course_raw with the one name UGEAC 2024 R1 cuts short restored. Joins exam_branch_mapping (exam = 'BCECEB') on branch_raw."}
   - {name: seat_type, type: STRING, mode: NULLABLE, description: "'General' or 'Female' (the one-third horizontal seats for women resident in Bihar). NULL for BCECE-AGRI, whose files have no seat-type column."}
   - {name: category_raw, type: STRING, mode: REQUIRED, description: "As printed: UR, SC, ST, EBC, BC, RCG, EWS, DQ, SMQ, or E-<category> (E-UR, E-SC, E-ST, E-EBC, E-BC, E-RCG)."}
   - {name: category, type: STRING, mode: REQUIRED, description: "category_raw without the E- prefix. UR unreserved; EBC extremely backward class; BC backward class; RCG reserved-category girls (3%); EWS; DQ disabled quota (5%); SMQ service men's quota."}
