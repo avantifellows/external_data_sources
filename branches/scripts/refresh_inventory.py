@@ -14,6 +14,7 @@ Each string is classified the way the earlier rows were:
   same string mapped for another exam  another exam already maps it
   curated mapping (Dec 2026)           none of these: the parent comes from
                                        evidence/branches_pg_curated_2026_12.csv
+                                       (PG / IIM strings, and MP-DTE's)
 A curated string missing from that CSV is listed and the script exits 1,
 so a new programme can't slip in unmapped.
 
@@ -42,6 +43,9 @@ SOURCES = {
     "COAP": ("coap_fact_cutoffs", "program_name", "institute_name"),
     "IPM": ("ipm_fact_cutoffs", "programme", "institute_name"),
     "CAT": ("cat_fact_cutoffs", "programme", "institute_name"),
+    # Dec 2026: MP DTE B.Tech; `branch` is the name from DTE's own code list
+    # (NULL for four retired codes, which stay unmapped)
+    "MP-DTE": ("mpdte_fact_cutoffs", "branch", "institute"),
 }
 
 

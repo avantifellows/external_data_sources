@@ -1,0 +1,50 @@
+# mpdte_fact_cutoffs
+#
+# Source: DTE Madhya Pradesh (dte.mponline.gov.in) "Cut-Off List", B.Tech,
+# five PDFs a year: RF first round, FU first round upgrade, SR second round,
+# TR qualifying round, SL internal branch change. 2024-2026.
+#   raw:   gs://avantifellows-external-data/mpdte/raw/BE_<RF|FU|SR|TR|SL>_<year>.pdf
+#   clean: gs://avantifellows-external-data/mpdte/clean/mpdte_fact_cutoffs.parquet
+#   BQ:    avantifellows.external_data_sources.mpdte_fact_cutoffs
+#
+# Seat rules per DTE's 2026-27 admission rule book (B.E.): §7.1 seat types
+# (government / aided / university institutes: 5% All India, rest MP domicile;
+# private: general pool, whose UR seats are open to every state), §2.20-2.23
+# category / class / seat codes, §14.1 merit basis (JEE Main common merit list,
+# else the qualifying exam).
+
+description: DTE Madhya Pradesh B.E./B.Tech opening / closing rank per year x round x institute x branch x fee-waiver seat x candidate category x allotted category x domicile, 2024-2026.
+rows: 23401
+grain: (year, round_code, institute_raw, branch_code, tfw, exam, eligible_category_raw, category_raw, domicile_raw, remarks, note)
+
+columns:
+  - {name: year, type: INTEGER, mode: REQUIRED, description: "Counselling year (2024-2026)."}
+  - {name: round_code, type: STRING, mode: REQUIRED, description: "DTE's file code: RF, FU, SR, TR, SL."}
+  - {name: round, type: STRING, mode: REQUIRED, description: "'First Round', 'First Round Upgrade', 'Second Round', 'Qualifying Round' (TR: leftover seats filled on Class 12 marks), 'Internal Branch Change' (SL: already-admitted students sliding to another branch of their own institute)."}
+  - {name: round_order, type: INTEGER, mode: REQUIRED, description: "1-5 in that order."}
+  - {name: institute_raw, type: STRING, mode: REQUIRED, description: "As printed, line wraps joined ('Acropolis Institute of Technology & Research, Indore (2005)'). Some names change across years (Vikram University -> Samrat Vikramaditya Vishwavidyalaya, 2026)."}
+  - {name: institute, type: STRING, mode: REQUIRED, description: "institute_raw without the trailing '(year)'."}
+  - {name: established_year, type: INTEGER, mode: NULLABLE, description: "The '(year)' DTE prints after most names."}
+  - {name: institute_type_raw, type: STRING, mode: REQUIRED, description: "As printed: GOVT, AIDED, S.F.I., private / Private."}
+  - {name: institute_type, type: STRING, mode: REQUIRED, description: "'Government' (GOVT: DTE's 'government autonomous' engineering colleges), 'Government aided' (AIDED: SGSITS, MITS, SATI), 'University / self-financing' (S.F.I.: university-run institutes such as UIT-RGPV and IET-DAVV, plus BSF's Rustamji Institute), 'Private'."}
+  - {name: branch_code, type: STRING, mode: REQUIRED, description: "DTE's branch code as printed ('CSE', 'CSEIML', 'ELECT ELEX')."}
+  - {name: branch, type: STRING, mode: NULLABLE, description: "Branch name from DTE's own code list (codemaps/branch_codes.csv). NULL for four 2024-25 codes DTE's list no longer carries (BEIL, CMPS, EAPE, LG). Joins exam_branch_mapping (exam = 'MP-DTE') on branch_raw."}
+  - {name: tfw, type: BOOLEAN, mode: REQUIRED, description: "Tuition-fee-waiver seat (FW = Y; its category is always FW/OP)."}
+  - {name: exam, type: STRING, mode: REQUIRED, description: "'ENTRANCE' (JEE Main) or 'QUALIFYING' (Class 12 marks). Printed in SL; TR is QUALIFYING, RF/FU/SR ENTRANCE."}
+  - {name: eligible_category_raw, type: STRING, mode: NULLABLE, description: "The allotted candidates' own category, printed only in 2025's SR, TR and SL ('OBC/X/M'; M = male, F = female). NULL elsewhere."}
+  - {name: category_raw, type: STRING, mode: REQUIRED, description: "Allotted (seat) category as printed: category / class / seat ('UR/X/OP', 'OBC/X/F', 'UR/S/OP'), 'EWS', 'FW/OP', 'JKM', 'JKR', 'NTPC'; 2026 SL adds ' (After Conversion)'."}
+  - {name: parent_category, type: STRING, mode: REQUIRED, description: "GEN (UR), OBC, SC, ST, EWS, TFW (fee waiver), JKM (J&K migrants), JKR (J&K residents), NTPC (NTPC employees' wards, UIT-RGPV Shivpuri)."}
+  - {name: sub_category, type: STRING, mode: NULLABLE, description: "The class: NULL (X, nil), 'Sainik (defence)' (S), 'Freedom fighter dependant' (FF), 'Divyangjan' (D; H in 2024), 'NCC', 'Technical stream' (TS)."}
+  - {name: seat_gender, type: STRING, mode: REQUIRED, description: "'Female' (F seats) or 'Open' (OP, and categories printed without a seat split)."}
+  - {name: after_conversion, type: BOOLEAN, mode: REQUIRED, description: "2026 SL rows printed '(After Conversion)': seats converted from another category."}
+  - {name: domicile_raw, type: STRING, mode: REQUIRED, description: "As printed: Y, AI, N, or blank (private institutes)."}
+  - {name: quota, type: STRING, mode: REQUIRED, description: "'MP domicile' (Y), 'All India' (AI: the 5% All-India seats at government / aided / university institutes, always UR/X/OP), 'Special (J&K / NTPC)' (N), 'General pool (private)' (blank: private institutes; UR seats open to every state, reserved categories and EWS are MP's)."}
+  - {name: rank_basis, type: STRING, mode: REQUIRED, description: "'JEE Main CRL rank' (RF, FU, SR, SL entrance rows), 'DTE qualifying-exam merit rank' (TR: DTE's list on Class 12 marks, 1-~16,000), 'DTE internal-sliding list position' (SL qualifying rows: a position on the sliding list, 1-~520). Never compare across bases."}
+  - {name: opening_rank, type: FLOAT, mode: REQUIRED, description: "On the rank_basis scale. Two 2024 rows carry a decimal (183524.1), printed so."}
+  - {name: closing_rank, type: FLOAT, mode: REQUIRED, description: "On the rank_basis scale."}
+  - {name: score_basis, type: STRING, mode: NULLABLE, description: "Where 2026 prints a score: 'Qualifying-exam percentage' (TR, SL qualifying) or 'JEE Main percentile' (SL entrance). NULL elsewhere."}
+  - {name: opening_score, type: FLOAT, mode: NULLABLE, description: "Score of the opening-rank candidate."}
+  - {name: closing_score, type: FLOAT, mode: NULLABLE, description: "Score of the closing-rank candidate."}
+  - {name: total_allotted, type: INTEGER, mode: REQUIRED, description: "Candidates allotted to this cell in this round."}
+  - {name: note, type: STRING, mode: NULLABLE, description: "The 'national player' column, blank but for one row a year: 'MERIT AFTER 10% WEIGHTAGE'."}
+  - {name: remarks, type: STRING, mode: NULLABLE, description: "SL 2024-25: 'CHANGE' / 'NO CHANGE'."}

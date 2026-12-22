@@ -3,7 +3,7 @@
 The branch taxonomy (the curated branch sheet) and the mapping that resolves
 every branch/programme string in our 29 cutoff sources to it. This is the
 join that lets "CSE" mean one thing across JoSAA, KCET, WBJEE, OJEE,
-MHT-CET, the EAPCETs, GUJCET, TNEA, KEAM, CLAT, NEET, JAC Chandigarh, AIIMS B.Sc. Nursing, ICAR-UG, UPTAC, HBTU, DU, BHU, Allahabad, CUSB, JNU and Jamia (CUET), BITSAT, the fees sheet and, since Dec 2026, the PG / IIM tables (CCMT, COAP, IPM, CAT) —
+MHT-CET, the EAPCETs, GUJCET, TNEA, KEAM, CLAT, NEET, JAC Chandigarh, AIIMS B.Sc. Nursing, ICAR-UG, UPTAC, HBTU, DU, BHU, Allahabad, CUSB, JNU and Jamia (CUET), BITSAT, the fees sheet and, since Dec 2026, the PG / IIM tables (CCMT, COAP, IPM, CAT) and MP DTE B.Tech —
 and the staging form of AFDB's `branch` dimension.
 
 ## Tables
@@ -12,7 +12,7 @@ and the staging form of AFDB's `branch` dimension.
   verbatim: 108 parent branches (`is_parent`, `primary_branch_id` NULL)
   plus alias rows carrying raw spellings seen in sources. `vertical`
   groups parents (Engineering / Medical / …).
-- **`external_data_sources.exam_branch_mapping`** (3,460 rows) — one row
+- **`external_data_sources.exam_branch_mapping`** (3,521 rows) — one row
   per (exam, raw branch string): the string as printed, its cleaned form,
   and the PARENT `branch_id` it resolves to, with row/college counts as
   weight. 100% coverage — the build asserts it. `mapped_via` says whether
@@ -44,6 +44,15 @@ all on existing parents — are `evidence/branches_pg_curated_2026_12.csv`,
 keyed by (exam, branch_raw), with a `doubt` note on the ~90 judgment
 calls. A new programme string in those tables makes the script stop until
 it has a row there. Then run `build_and_load.py`.
+
+**MP DTE (Dec 2026).** The same script refreshes `MP-DTE` from
+`mpdte_fact_cutoffs.branch` (the name from DTE's own branch-code list; join
+on that column, not `branch_code`): 61 strings — 30 taxonomy aliases, 17 the
+same string as another exam, 14 curated in the same CSV (Hindi-medium CSE /
+Civil onto CSIT / CIVILENG, IT specialisations onto CSIT, Electronics and
+Telecommunication onto ELEC, Fire Technology & Safety onto SAFETYENG,
+Petrochemical Technology onto CHEMENG). Four retired DTE codes with no name
+(76 rows) have no string and no mapping.
 
 **UG re-points (Dec 2026).** Some UG strings sat on a provisional parent
 because the taxonomy had no branch for them until Oct 2026.

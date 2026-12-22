@@ -865,3 +865,17 @@ IPM,IPM,MBA,,,"IIM Indore, Rohtak, Ranchi, Bodh Gaya, Jammu (IPMAT / JIPMAT)",
 IPM,BMS,MBA,,,IIM Sirmaur,
 CAT,MBA-ABM,AGRIBUSMGT,,,IIM Ahmedabad,"IIM Ahmedabad's agri-business MBA; AGRIBUSMGT is exact but sits in the Agriculture vertical, MBA would keep it with the other IIM programmes"
 CAT,MBA-SM,MBA,,,IIM Lucknow,
+MP-DTE,Civil Engineering (Indian Language - Hindi),CIVILENG,27.0,1.0,"Shri G.S. Institute of Technology & Science, Indore (M.P.)",
+MP-DTE,Computer Science & Engineering (Regional Course - Hindi),CSIT,15.0,1.0,"IPS Academy, Institute of Engineering and Science, Indore",
+MP-DTE,Computer Science and Engineering (Block Chain),CSIT,106.0,1.0,"Samrat Ashok Technological Institute, Vidisha",
+MP-DTE,Computer Science and Engineering (Indian Language - Hindi),CSIT,66.0,2.0,"Acropolis Institute of Technology & Research, Indore; Shri Dadaji Institute of Technology & Science, Khandwa",
+MP-DTE,Electric Vehicles,ELEC,6.0,1.0,"Srajan Institute of Tech., Management & Science, Ratlam","EV programmes elsewhere (Electric Vehicle Technology, Power Electronics & Electric Vehicle) map to ELEC"
+MP-DTE,Electrical Engineering (Internet of Things),ELEC,25.0,1.0,"Madhav Institute of Technology and Science, Gwalior (Deemed University)",
+MP-DTE,Electronics,ELEC,153.0,2.0,"Institute of Engineering Jiwaji University, Gwalior; Madhav Institute of Technology and Science, Gwalior (Deemed University)",
+MP-DTE,Electronics & Telecommunication,ELEC,139.0,1.0,"Institute of Engineering and Technology, DAVV, Indore",
+MP-DTE,Electronics and Telecommunications,ELEC,286.0,2.0,"Madhav Institute of Technology and Science, Gwalior (Deemed University); Shri G.S. Institute of Technology & Science, Indore (M.P.)",
+MP-DTE,Fire Technology & Safety,SAFETYENG,70.0,4.0,"Aditya College of Technology & Science, Satna; IPS Academy, Institute of Engineering and Science, Indore; Shiv Kumar Singh Institute of Technology & Science, Indore; Vikrant Institute of Technology & Management Indore",
+MP-DTE,Information Technology (Artificial Intelligence and Robotics),CSIT,117.0,1.0,"Madhav Institute of Technology and Science, Gwalior (Deemed University)",an IT specialisation; AIML or ROBOENG also defensible
+MP-DTE,Information Technology (Internet of Things),CSIT,35.0,1.0,"Madhav Institute of Technology and Science, Gwalior (Deemed University)",
+MP-DTE,Mining and Mineral Processing,MININGENG,4.0,1.0,"Lakshmi Narain College of Technology, Jabalpur",
+MP-DTE,Petrochemical Technology,CHEMENG,65.0,1.0,"University Institute of Technology RGPV, Bhopal","Petro Chemical Engineering is a CHEMENG alias; PETROLENG is petroleum (upstream), not petrochemicals"
