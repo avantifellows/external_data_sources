@@ -1,9 +1,9 @@
 # branches/
 
 The branch taxonomy (the curated branch sheet) and the mapping that resolves
-every branch/programme string in our 32 cutoff sources to it. This is the
+every branch/programme string in our 33 cutoff sources to it. This is the
 join that lets "CSE" mean one thing across JoSAA, KCET, WBJEE, OJEE,
-MHT-CET, the EAPCETs, GUJCET, TNEA, KEAM, CLAT, NEET, JAC Chandigarh, AIIMS B.Sc. Nursing, ICAR-UG, UPTAC, HBTU, GGSIPU (Delhi), CSAB-NEUT, DU, BHU, Allahabad, CUSB, JNU and Jamia (CUET), BITSAT, the fees sheet and, since Dec 2026, the PG / IIM tables (CCMT, COAP, IPM, CAT) and MP DTE B.Tech —
+MHT-CET, the EAPCETs, GUJCET, TNEA, KEAM, CLAT, NEET, JAC Chandigarh, AIIMS B.Sc. Nursing, ICAR-UG, UPTAC, HBTU, GGSIPU (Delhi), CSAB-NEUT, DU, BHU, Allahabad, CUSB, JNU and Jamia (CUET), BITSAT, the fees sheet and, since Dec 2026, the PG / IIM tables (CCMT, COAP, IPM, CAT), MP DTE B.Tech and Bihar's BCECEB —
 and the staging form of AFDB's `branch` dimension.
 
 ## Tables
@@ -65,6 +65,14 @@ parent-name or same-string match got a row in
 parent-name or same-string match got a row in
 `evidence/branches_pg_curated_2026_12.csv` (status "curated mapping (Dec
 2026)"), with any doubt in `doubt`.
+
+**BCECEB (Dec 2026)** is refreshed the same way (`course` of
+`bceceb_fact_cutoffs`: UGEAC / BCECE B.Tech, nursing, pharmacy,
+paramedical, agriculture): 57 strings, 13 matched by the taxonomy or
+another exam, 44 mapped by hand in `branches_pg_curated_2026_12.csv`
+(occupational therapy and optometry -> PARAMED, poultry -> VET, leather ->
+OTHER as for TNEA / WBJEE / HBTU, Civil with Computer Application -> CSIT
+as for KCET / KEAM / MHT-CET / MP-DTE; each judgment call has a `doubt`).
 
 **UG re-points (Dec 2026).** Some UG strings sat on a provisional parent
 because the taxonomy had no branch for them until Oct 2026.

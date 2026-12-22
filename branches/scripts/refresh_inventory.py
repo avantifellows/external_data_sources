@@ -14,7 +14,7 @@ Each string is classified the way the earlier rows were:
   same string mapped for another exam  another exam already maps it
   curated mapping (Dec 2026)           none of these: the parent comes from
                                        evidence/branches_pg_curated_2026_12.csv
-                                       (PG / IIM strings, MP-DTE's, GGSIPU's and CSAB-NEUT's)
+                                       (PG / IIM strings; MP-DTE's, GGSIPU's, CSAB-NEUT's and BCECEB's)
 A curated string missing from that CSV is listed and the script exits 1,
 so a new programme can't slip in unmapped.
 
@@ -50,6 +50,9 @@ SOURCES = {
     "GGSIPU": ("ipucet_fact_cutoffs", "programme", "institute"),
     # Dec 2026: CSAB-NEUT B.E./B.Tech + B.Arch; programme as the fact table holds it
     "CSAB-NEUT": ("csabneut_fact_cutoffs", "programme", "institute"),
+    # Dec 2026: Bihar BCECEB (UGEAC B.Tech, BCECE PCM / Joint / Agriculture);
+    # `course` = the printed course with one truncated 2024 name restored
+    "BCECEB": ("bceceb_fact_cutoffs", "course", "institute"),
 }
 
 

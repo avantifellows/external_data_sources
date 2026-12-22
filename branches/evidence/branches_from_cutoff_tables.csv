@@ -3610,3 +3610,60 @@ CSAB-NEUT,Production Engineering / Technology,Production Engineering / Technolog
 CSAB-NEUT,Rubber Technology,Rubber Technology,3,1,same string mapped for another exam,POLYMERTECH,,
 CSAB-NEUT,Textile Engineering,Textile Engineering,1,1,taxonomy parent by name,TEXTILE,,
 CSAB-NEUT,Textile Engineering/ Technology,Textile Engineering/ Technology,9,4,already in branch sheet,TEXTILE007,,
+BCECEB,3-D ANIMATION & GRAPHICS,3-D ANIMATION & GRAPHICS,106,1,curated mapping (Dec 2026),,,same parent as GGSIPU 3D Modelling & Animation and JoSAA Animation and VFX
+BCECEB,AERONAUTICAL ENGG,AERONAUTICAL ENGG,213,2,curated mapping (Dec 2026),,,
+BCECEB,AGRICULTURE ENGINEERING,AGRICULTURE ENGINEERING,32,1,same string mapped for another exam,AGRIENG,,
+BCECEB,ARTIFICIAL INTELLIGENCE & MACHINE LEARNING,ARTIFICIAL INTELLIGENCE & MACHINE LEARNING,245,2,same string mapped for another exam,AIML,,
+BCECEB,Agri Engg.,Agri Engg.,9,1,curated mapping (Dec 2026),,,
+BCECEB,Agri Sc.,Agri Sc.,228,5,curated mapping (Dec 2026),,,B.Sc. (Hons.) Agriculture
+BCECEB,B. O.T. TECH.,B. O.T. TECH.,32,1,curated mapping (Dec 2026),,,"occupational therapy degree; no occupational-therapy parent, PHYSIO is the nearest alternative"
+BCECEB,B. OPTOMETRY,B. OPTOMETRY,32,1,curated mapping (Dec 2026),,,no optometry parent
+BCECEB,B.M. LAB TECH,B.M. LAB TECH,32,1,curated mapping (Dec 2026),,,
+BCECEB,B.Ph.T.,B.Ph.T.,25,1,curated mapping (Dec 2026),,,Bachelor of Physiotherapy
+BCECEB,B.Pharma,B.Pharma,74,2,curated mapping (Dec 2026),,,
+BCECEB,B.R.I.TECH.,B.R.I.TECH.,29,1,curated mapping (Dec 2026),,,B.Sc. Radiology & Imaging Technology
+BCECEB,B.SC (Horticulture),B.SC (Horticulture),43,1,curated mapping (Dec 2026),,,
+BCECEB,B.SC IN POULTRY PRODUCTION,B.SC IN POULTRY PRODUCTION,21,1,curated mapping (Dec 2026),,,animal husbandry degree; AGRI is the alternative
+BCECEB,B.Sc. Nursing,B.Sc. Nursing,291,9,curated mapping (Dec 2026),,,
+BCECEB,B.Th.O.,B.Th.O.,35,1,curated mapping (Dec 2026),,,"Bachelor of Occupational Therapy; no occupational-therapy parent, PHYSIO is the nearest alternative"
+BCECEB,BIOINFORMATICS (BI),BIOINFORMATICS (BI),27,1,curated mapping (Dec 2026),,,same parent as UPTAC / GUJCET Bioinformatics
+BCECEB,BIOMEDICAL ROBOTIC ENGG,BIOMEDICAL ROBOTIC ENGG,129,1,curated mapping (Dec 2026),,,same parent as KCET Biomedical and Robotic Engineering
+BCECEB,Bio-Tech,Bio-Tech,49,1,curated mapping (Dec 2026),,,
+BCECEB,CHEMICAL ENGG,CHEMICAL ENGG,184,2,curated mapping (Dec 2026),,,
+BCECEB,CHEMICAL ENGINEERING (PLASTIC AND POLYMER),CHEMICAL ENGINEERING (PLASTIC AND POLYMER),80,1,curated mapping (Dec 2026),,,CHEMENG is the alternative (degree is Chemical Engineering)
+BCECEB,CHEMICAL TECHNOLOGY (LEATHER TECH),CHEMICAL TECHNOLOGY (LEATHER TECH),102,1,curated mapping (Dec 2026),,,"Leather Technology is OTHER for TNEA, WBJEE, HBTU, CSAB-NEUT"
+BCECEB,CIVIL ENGG WITH COMPUTER APPLICATION,CIVIL ENGG WITH COMPUTER APPLICATION,353,4,curated mapping (Dec 2026),,,"kept consistent with KCET / KEAM / MHT-CET / MP-DTE, which map this string to CSIT; arguably CIVILENG"
+BCECEB,CIVIL ENGINEERING,CIVIL ENGINEERING,4092,38,already in branch sheet,CIVILENG014,,
+BCECEB,COMPUTER SC AND ENGG (DATA SCIENCE),COMPUTER SC AND ENGG (DATA SCIENCE),80,1,curated mapping (Dec 2026),,,AIML parent covers Data Science
+BCECEB,COMPUTER SC. & ENGINEERING,COMPUTER SC. & ENGINEERING,3451,29,curated mapping (Dec 2026),,,
+BCECEB,COMPUTER SCIENCE & ENGG (ARTIFICAL INTELLIGENCE & MACHINE LEARNING),COMPUTER SCIENCE & ENGG (ARTIFICAL INTELLIGENCE & MACHINE LEARNING),671,6,curated mapping (Dec 2026),,,misspelt as printed
+BCECEB,COMPUTER SCIENCE & ENGG (ARTIFICAL INTELLIGENCE),COMPUTER SCIENCE & ENGG (ARTIFICAL INTELLIGENCE),698,6,curated mapping (Dec 2026),,,misspelt as printed
+BCECEB,COMPUTER SCIENCE & ENGG (CYBER SECURITY),COMPUTER SCIENCE & ENGG (CYBER SECURITY),552,5,curated mapping (Dec 2026),,,
+BCECEB,COMPUTER SCIENCE & ENGG (DATA SCIENCE),COMPUTER SCIENCE & ENGG (DATA SCIENCE),789,8,curated mapping (Dec 2026),,,AIML parent covers Data Science
+BCECEB,COMPUTER SCIENCE & ENGG (INTERNET OF THINGS & CYBER SECURITY INCLUDING BLOCK CHAIN ARTIFICAL INTELLIGENCE TECHNOLOGY),COMPUTER SCIENCE & ENGG (INTERNET OF THINGS & CYBER SECURITY INCLUDING BLOCK CHAIN ARTIFICAL INTELLIGENCE TECHNOLOGY),104,1,curated mapping (Dec 2026),,,same parent as GUJCET / JoSAA IoT & Cyber Security incl. Block Chain
+BCECEB,COMPUTER SCIENCE & ENGG (INTERNET OF THINGS),COMPUTER SCIENCE & ENGG (INTERNET OF THINGS),671,7,curated mapping (Dec 2026),,,
+BCECEB,COMPUTER SCIENCE & ENGG (NETWORKS),COMPUTER SCIENCE & ENGG (NETWORKS),104,1,curated mapping (Dec 2026),,,
+BCECEB,COMPUTER SCIENCE AND TECHNOLOGY,COMPUTER SCIENCE AND TECHNOLOGY,91,1,already in branch sheet,CSIT063,,
+BCECEB,DAIRY TECH (OPEN),DAIRY TECH (OPEN),59,1,curated mapping (Dec 2026),,,SGIDT Patna B.Tech Dairy Technology
+BCECEB,DAIRY TECH SELF FINANCE,DAIRY TECH SELF FINANCE,23,1,curated mapping (Dec 2026),,,"SGIDT Patna B.Tech Dairy Technology, self-financed seats"
+BCECEB,ELECTRICAL & ELECTRONICS ENGINEERING,ELECTRICAL & ELECTRONICS ENGINEERING,1146,10,same string mapped for another exam,ELEC,,
+BCECEB,ELECTRICAL ENGINEERING,ELECTRICAL ENGINEERING,2376,28,already in branch sheet,ELEC001,,
+BCECEB,ELECTRO & COMMUNICATION ENGINEERING,ELECTRO & COMMUNICATION ENGINEERING,1791,20,curated mapping (Dec 2026),,,
+BCECEB,ELECTRO AND COMMUNICATION ENGINEERING (ACT),ELECTRO AND COMMUNICATION ENGINEERING (ACT),92,1,curated mapping (Dec 2026),,,ACT likely Advanced Communication Technology
+BCECEB,ELECTRONICS AND INSTRUMENTATION ENGG,ELECTRONICS AND INSTRUMENTATION ENGG,39,1,curated mapping (Dec 2026),,,same parent as AP-EAPCET / KCET / TNEA Electronics and Instrumentation
+BCECEB,ELECTRONICS ENGG. (VLSI DESIGN & TECHNOLOGY),ELECTRONICS ENGG. (VLSI DESIGN & TECHNOLOGY),338,5,curated mapping (Dec 2026),,,
+BCECEB,FIRE TECHNOLOGY & SAFETY,FIRE TECHNOLOGY & SAFETY,169,2,curated mapping (Dec 2026),,,same string and parent as MP-DTE Fire Technology & Safety
+BCECEB,FOOD PROCESSING & PRESERVATION,FOOD PROCESSING & PRESERVATION,77,2,curated mapping (Dec 2026),,,
+BCECEB,FOOD TECHNOLOGY,FOOD TECHNOLOGY,23,1,already in branch sheet,FOODENG005,,
+BCECEB,FOOD TECHNOLOGY AND MANAGEMENT,FOOD TECHNOLOGY AND MANAGEMENT,61,1,already in branch sheet,FOODENG007,,
+BCECEB,Forestry & Environmental Sciences,Forestry & Environmental Sciences,43,1,curated mapping (Dec 2026),,,
+BCECEB,I.T.,I.T.,169,2,curated mapping (Dec 2026),,,
+BCECEB,INSTRUMENTATION ENGINEERING,INSTRUMENTATION ENGINEERING,4,1,already in branch sheet,INSTRENG003,,
+BCECEB,MECHANICAL AND SMART MANUFACTURING,MECHANICAL AND SMART MANUFACTURING,46,1,same string mapped for another exam,MECHENG,,
+BCECEB,MECHANICAL ENGINEERING,MECHANICAL ENGINEERING,2765,39,already in branch sheet,MECHENG018,,
+BCECEB,MECHATRONICS ENGG,MECHATRONICS ENGG,110,3,curated mapping (Dec 2026),,,
+BCECEB,MINING ENGG,MINING ENGG,84,1,curated mapping (Dec 2026),,,
+BCECEB,Mathematics and Computing,Mathematics and Computing,447,10,already in branch sheet,MNC014,,
+BCECEB,PETROCHEMICAL ENGINEERING,PETROCHEMICAL ENGINEERING,66,1,curated mapping (Dec 2026),,,same parent as MP-DTE Petrochemical Technology; PETROLENG is upstream petroleum
+BCECEB,ROBOTICS AND AUTOMATION,ROBOTICS AND AUTOMATION,74,1,already in branch sheet,ROBOENG006,,
+BCECEB,WASTE MANAGEMENT,WASTE MANAGEMENT,4,1,curated mapping (Dec 2026),,,same parent as CCMT Waste Management
