@@ -176,8 +176,11 @@ def accept(url: str, pdf: bytes, state: str, found_by: str, manifest: list[dict]
 
 def _links(base: str, html: bytes):
     for href, text in re.findall(rb'<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', html, re.I | re.S):
-        yield (urllib.parse.urljoin(base, href.decode("latin1").strip()),
-               re.sub(rb"<[^>]+>", b" ", text).decode("latin1"))
+        try:
+            url = urllib.parse.urljoin(base, href.decode("latin1").strip())
+        except ValueError:  # a malformed href ("//[envira-gallery id=…]") would end the crawl
+            continue
+        yield url, re.sub(rb"<[^>]+>", b" ", text).decode("latin1")
 
 
 def crawl(site: str) -> list[str]:

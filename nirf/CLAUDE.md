@@ -143,10 +143,10 @@ repo's `docs/schemas/external/nirf_*.yaml`.
 | `nirf_fact_master` | 90,707 | (institute, year, category, type, academic_year, metric) |
 | `nirf_fact_strength` | 186,012 | (institute, year, category, programme, metric) |
 | `nirf_fact_aggregate` | 31,717 | (institute, year, category, academic_year, type) |
-| `nirf_fact_dcs_placements` | 29,505 | (edition, discipline, institute, program level, graduating AY) |
-| `nirf_fact_dcs_intake` | 31,029 | (edition, discipline, institute, program level, AY) |
-| `nirf_fact_dcs_strength` | 9,334 | (edition, discipline, institute, program level) |
-| `nirf_fact_dcs_institution` | 3,599 | (edition, discipline, institute) |
+| `nirf_fact_dcs_placements` | 31,674 | (edition, discipline, institute, program level, graduating AY) |
+| `nirf_fact_dcs_intake` | 32,628 | (edition, discipline, institute, program level, AY) |
+| `nirf_fact_dcs_strength` | 10,035 | (edition, discipline, institute, program level) |
+| `nirf_fact_dcs_institution` | 4,268 | (edition, discipline, institute) |
 | `nirf_dim_participants` | 32,811 | (year, discipline, name, city) |
 
 Every grain is unique — `build_clean.py` enforces it and fails otherwise.

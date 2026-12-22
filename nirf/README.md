@@ -47,10 +47,10 @@ objects and the BQ tables are byte-identical.
 | `nirf_fact_master`    | 90,707  | (institute, year, category, type, academic_year, metric) | `raw/nirf_master.parquet`, deduped |
 | `nirf_fact_strength`  | 186,012 | (institute, year, category, programme, metric) | `raw/nirf_strength.parquet`, deduped |
 | `nirf_fact_aggregate` | 31,717  | (institute, year, category, academic_year, type) | **derived** — pivot of clean master + ranked rankings rows |
-| `nirf_fact_dcs_placements`  | 31,449 | (edition, discipline, institute, program level, graduating AY) | DCS PDFs; `superseded` marks older-edition restatements |
-| `nirf_fact_dcs_intake`      | 32,391 | (edition, discipline, institute, program level, AY) | DCS PDFs (sanctioned intake), `superseded` flag |
-| `nirf_fact_dcs_strength`    | 9,960  | (edition, discipline, institute, program level) | DCS PDFs (actual strength + demographics) |
-| `nirf_fact_dcs_institution` | 4,225  | (edition, discipline, institute) | DCS PDFs (PhD pursuing, faculty count) |
+| `nirf_fact_dcs_placements`  | 31,674 | (edition, discipline, institute, program level, graduating AY) | DCS PDFs; `superseded` marks older-edition restatements |
+| `nirf_fact_dcs_intake`      | 32,628 | (edition, discipline, institute, program level, AY) | DCS PDFs (sanctioned intake), `superseded` flag |
+| `nirf_fact_dcs_strength`    | 10,035 | (edition, discipline, institute, program level) | DCS PDFs (actual strength + demographics) |
+| `nirf_fact_dcs_institution` | 4,268  | (edition, discipline, institute) | DCS PDFs (PhD pursuing, faculty count) |
 | `nirf_dim_participants`     | 38,089 | (year, discipline, name, city) | "ALL participants" pages (Engineering, Medical, College, Law, Management) — names only, NIRF publishes no ids for them |
 
 Every table's grain is unique — `build_clean.py` enforces it and fails if not.
@@ -199,7 +199,7 @@ B-schools). Each list is one entry in
     the edition is the latest graduating year's end + 1 (`edition_inferred` in
     the manifest). A 2026 website copy can predate NIRF's own publication.
   - **Not taken**: scanned PDFs without a text layer (MITS Gwalior 2026),
-    sites that serve HTML to every script (SGSITS) or only a JavaScript shell
+    sites that serve HTML to every script or only a JavaScript shell
     (ACCET Karaikudi) — those need a person —
     and the 2019 layout with bracketed years (UIT-RGPV; grads to 2017-18).
   - **Adding a state is incremental**: `parse_dcs.py website` parses only the
@@ -210,7 +210,33 @@ B-schools). Each list is one entry in
     website URLs re-fetched and checked (`found_by = prototype`) — it had kept
     only figures, not PDFs; plus the NIRF 2025 Engineering 151-300 band colleges
     of Andhra Pradesh, Uttar Pradesh, Uttarakhand, Madhya Pradesh, Odisha and
-    Chhattisgarh, found by search (`found_by = search`). 275 PDFs.
+    Chhattisgarh, found by search (`found_by = search`); plus (Dec 2026) the
+    government and government-aided Engineering participants of NIRF 2025
+    below its published 300 in Bihar, Madhya Pradesh, Jharkhand, Rajasthan,
+    Haryana, Uttarakhand, Chhattisgarh, Delhi and Punjab (43 PDFs, 2024-2026
+    editions, 29 institutes). 318 PDFs.
+  - **State government colleges not taken** (Dec 2026): Bhagalpur CE, Gaya
+    CE, RRSD CE Begusarai, BP Mandal CE Madhepura, LN Mithila University,
+    Kurukshetra University (UIET) and Rajasthan Technical University sit
+    behind a Cloudflare bot check that blocks every script, and no archived
+    copy exists — a person has to download them (KUK's are at
+    kuk.ac.in/wp-content/uploads/2025/02/NIRF-2025-UIET-Kurukshetra-University.pdf
+    and …/2026/04/Engineering-nirf-26-submitted-data.pdf). Posted nothing:
+    Katihar EC, Dumka, Ramgarh and Chaibasa ECs (Jharkhand PPP), SBSSU
+    Gurdaspur, CSVTU, Punjabi University (Engineering), Agriculture University
+    Jodhpur (Agriculture only). Jabalpur EC posts only up to 2023 (and that
+    link is dead); GEC Jhalawar only its 2025 Overall; BPSMV only an
+    all-categories PDF whose page 1 is an index; MITS Gwalior's 2026 copy is
+    scanned (its 2024 copy is the latest taken).
+  - **A Wayback Machine copy is taken when the institute's own URL is gone**
+    (SGSITS rebuilt its site in 2026 and dropped its NIRF files; HAU moved its
+    files): the manifest URL is the `web.archive.org/web/<ts>id_/…` raw copy,
+    page 1 is checked like any other, and the note names the original URL.
+  - **A website PDF can hold two submissions back to back** (GEC Bilaspur:
+    Engineering then Innovation; KBP CoE Satara: Engineering then Overall).
+    `parse_dcs.py` stops at the first page whose "Data Capturing System:"
+    names another discipline; before Dec 2026 the second form's strength rows
+    were summed into the first (KBP's 2025 PG-2Y strength was doubled).
   - **Band colleges not taken** (2025 band, those six states): Aditya
     University, QIS Ongole, SVCE Tirupati (no 2025 submission posted), IES
     Bhopal (site gone); Galgotias CET and IIIT Naya Raipur (scanned, no text
