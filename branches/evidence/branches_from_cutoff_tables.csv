@@ -3520,3 +3520,50 @@ MP-DTE,Mining Engineering,Mining Engineering,126,8,already in branch sheet,MININ
 MP-DTE,Mining and Mineral Processing,Mining and Mineral Processing,4,1,curated mapping (Dec 2026),,,
 MP-DTE,Petrochemical Technology,Petrochemical Technology,65,1,curated mapping (Dec 2026),,,"Petro Chemical Engineering is a CHEMENG alias; PETROLENG is petroleum (upstream), not petrochemicals"
 MP-DTE,Robotics and Artificial Intelligence,Robotics and Artificial Intelligence,108,3,already in branch sheet,AIML025,,
+GGSIPU,Artificial Intelligence & Data Science,Artificial Intelligence & Data Science,175,7,curated mapping (Dec 2026),,,same string as CCMT's (AIML)
+GGSIPU,Artificial Intelligence & Machine Learning,Artificial Intelligence & Machine Learning,209,9,same string mapped for another exam,AIML,,
+GGSIPU,B. Tech. (Computer Science & Applied Mathematics),B. Tech. (Computer Science & Applied Mathematics),45,3,curated mapping (Dec 2026),,,as 'COMPUTER SCIENCE AND APPLIED MATHEMATICS' elsewhere
+GGSIPU,B. Tech. (Computer Science),B. Tech. (Computer Science),39,1,curated mapping (Dec 2026),,,
+GGSIPU,B. Tech. (Energy),B. Tech. (Energy),27,1,curated mapping (Dec 2026),,,
+GGSIPU,B. Tech./M. Tech. (Dual Degree in Chemical Engineering),B. Tech./M. Tech. (Dual Degree in Chemical Engineering),65,1,curated mapping (Dec 2026),,,
+GGSIPU,B. Tech./M. Tech.(DD) (CSE),B. Tech./M. Tech.(DD) (CSE),95,1,curated mapping (Dec 2026),,,
+GGSIPU,B. Tech./M. Tech.(DD) (ECE),B. Tech./M. Tech.(DD) (ECE),84,1,curated mapping (Dec 2026),,,
+GGSIPU,B. Tech./M. Tech.(DD) (IT),B. Tech./M. Tech.(DD) (IT),85,1,curated mapping (Dec 2026),,,
+GGSIPU,B. Tech/M. Tech.(DD) (CSE-AI),B. Tech/M. Tech.(DD) (CSE-AI),76,1,curated mapping (Dec 2026),,,"CSE with AI specialisation -> AIML, as elsewhere"
+GGSIPU,B. Tech/M. Tech.(DD) (CSE-DS),B. Tech/M. Tech.(DD) (CSE-DS),69,1,curated mapping (Dec 2026),,,"CSE (Data Science) -> AIML, as CSAB-NEUT's string"
+GGSIPU,B.Tech (AI&ML),B.Tech (AI&ML),17,2,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech (CS),B.Tech (CS),22,1,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech (Computer Science & Business Systems),B.Tech (Computer Science & Business Systems),19,1,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech (Energy Engineering),B.Tech (Energy Engineering),26,1,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech (Industrial Chemistry),B.Tech (Industrial Chemistry),25,1,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech CSE (AI & DS),B.Tech CSE (AI & DS),36,2,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech. (3D Modelling & Animation),B.Tech. (3D Modelling & Animation),3,1,curated mapping (Dec 2026),,,as 'Animation and VFX' elsewhere
+GGSIPU,B.Tech. (Architecture & interior Decoration),B.Tech. (Architecture & interior Decoration),2,1,curated mapping (Dec 2026),,,doubt: a B.Tech in interior decoration; DESIGN (interior design) rather than ARCH
+GGSIPU,B.Tech. (Mechatronics),B.Tech. (Mechatronics),6,1,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech. (Nanoscience & Technology),B.Tech. (Nanoscience & Technology),2,1,curated mapping (Dec 2026),,,doubt: nanotechnology strings elsewhere sit on MEMS
+GGSIPU,B.Tech. (Robotics & Artificial Intelligence),B.Tech. (Robotics & Artificial Intelligence),15,1,curated mapping (Dec 2026),,,doubt: ROBOENG also fits; 'Robotics and Artificial Intelligence' maps to AIML elsewhere
+GGSIPU,B.Tech. CSE (IOT) & CS including Blockchain Technology,B.Tech. CSE (IOT) & CS including Blockchain Technology,16,1,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech./M. Tech. (DD) (AI-DS),B.Tech./M. Tech. (DD) (AI-DS),79,1,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech./M. Tech. (DD) (AI-ML),B.Tech./M. Tech. (DD) (AI-ML),79,1,curated mapping (Dec 2026),,,
+GGSIPU,B.Tech./M. Tech. (DD) (AR),B.Tech./M. Tech. (DD) (AR),69,1,curated mapping (Dec 2026),,,USAR's Automation & Robotics
+GGSIPU,B.Tech./M. Tech. (DD) (IIOT),B.Tech./M. Tech. (DD) (IIOT),69,1,curated mapping (Dec 2026),,,"Industrial IoT -> INDENG, as elsewhere"
+GGSIPU,CSE (Cyber Security),CSE (Cyber Security),79,5,curated mapping (Dec 2026),,,
+GGSIPU,CSE (Data Science),CSE (Data Science),32,1,curated mapping (Dec 2026),,,
+GGSIPU,CSE-AI,CSE-AI,36,2,curated mapping (Dec 2026),,,
+GGSIPU,CSE-AIML,CSE-AIML,264,10,curated mapping (Dec 2026),,,
+GGSIPU,CSE-DS,CSE-DS,140,6,curated mapping (Dec 2026),,,
+GGSIPU,Civil Engineering,Civil Engineering,48,3,already in branch sheet,CIVILENG014,,
+GGSIPU,Computer Science & Engineering,Computer Science & Engineering,895,20,same string mapped for another exam,CSIT,,
+GGSIPU,Computer Science & Technology,Computer Science & Technology,156,6,same string mapped for another exam,CSIT,,
+GGSIPU,Computer Science and Technology,Computer Science and Technology,22,1,already in branch sheet,CSIT063,,
+GGSIPU,Electrical & Electronics Engineering,Electrical & Electronics Engineering,145,5,same string mapped for another exam,ELEC,,
+GGSIPU,Electrical Engineering,Electrical Engineering,12,1,already in branch sheet,ELEC001,,
+GGSIPU,Electronics & Comm.- Advance Comm. Technology,Electronics & Comm.- Advance Comm. Technology,17,1,curated mapping (Dec 2026),,,
+GGSIPU,Electronics & Communication Engineering,Electronics & Communication Engineering,392,11,same string mapped for another exam,ELEC,,
+GGSIPU,Electronics Engg.- VLSI Design & Technology,Electronics Engg.- VLSI Design & Technology,65,3,curated mapping (Dec 2026),,,
+GGSIPU,Industrial Internet of Things,Industrial Internet of Things,26,2,already in branch sheet,INDENG001,,
+GGSIPU,Information Technology,Information Technology,470,12,already in branch sheet,CSIT001,,
+GGSIPU,Information Technology and Engineering,Information Technology and Engineering,15,1,curated mapping (Dec 2026),,,
+GGSIPU,Instrumentation & Control Engineering,Instrumentation & Control Engineering,14,1,same string mapped for another exam,INSTRENG,,
+GGSIPU,Mechanical Engineering,Mechanical Engineering,110,5,already in branch sheet,MECHENG018,,
+GGSIPU,Mechatronics,Mechatronics,2,1,same string mapped for another exam,MECHENG,,

@@ -1,9 +1,9 @@
 # branches/
 
 The branch taxonomy (the curated branch sheet) and the mapping that resolves
-every branch/programme string in our 29 cutoff sources to it. This is the
+every branch/programme string in our 31 cutoff sources to it. This is the
 join that lets "CSE" mean one thing across JoSAA, KCET, WBJEE, OJEE,
-MHT-CET, the EAPCETs, GUJCET, TNEA, KEAM, CLAT, NEET, JAC Chandigarh, AIIMS B.Sc. Nursing, ICAR-UG, UPTAC, HBTU, DU, BHU, Allahabad, CUSB, JNU and Jamia (CUET), BITSAT, the fees sheet and, since Dec 2026, the PG / IIM tables (CCMT, COAP, IPM, CAT) and MP DTE B.Tech —
+MHT-CET, the EAPCETs, GUJCET, TNEA, KEAM, CLAT, NEET, JAC Chandigarh, AIIMS B.Sc. Nursing, ICAR-UG, UPTAC, HBTU, GGSIPU (Delhi), DU, BHU, Allahabad, CUSB, JNU and Jamia (CUET), BITSAT, the fees sheet and, since Dec 2026, the PG / IIM tables (CCMT, COAP, IPM, CAT) and MP DTE B.Tech —
 and the staging form of AFDB's `branch` dimension.
 
 ## Tables
@@ -12,7 +12,7 @@ and the staging form of AFDB's `branch` dimension.
   verbatim: 108 parent branches (`is_parent`, `primary_branch_id` NULL)
   plus alias rows carrying raw spellings seen in sources. `vertical`
   groups parents (Engineering / Medical / …).
-- **`external_data_sources.exam_branch_mapping`** (3,521 rows) — one row
+- **`external_data_sources.exam_branch_mapping`** (3,568 rows) — one row
   per (exam, raw branch string): the string as printed, its cleaned form,
   and the PARENT `branch_id` it resolves to, with row/college counts as
   weight. 100% coverage — the build asserts it. `mapped_via` says whether
@@ -53,6 +53,12 @@ Civil onto CSIT / CIVILENG, IT specialisations onto CSIT, Electronics and
 Telecommunication onto ELEC, Fire Technology & Safety onto SAFETYENG,
 Petrochemical Technology onto CHEMENG). Four retired DTE codes with no name
 (76 rows) have no string and no mapping.
+
+**GGSIPU (Dec 2026).** Its 47 programme strings are in the inventory via
+`refresh_inventory.py` (SOURCES has the GGSIPU fact table). The 34 with no alias,
+parent-name or same-string match got a row in
+`evidence/branches_pg_curated_2026_12.csv` (status "curated mapping (Dec
+2026)"), with any doubt in `doubt`.
 
 **UG re-points (Dec 2026).** Some UG strings sat on a provisional parent
 because the taxonomy had no branch for them until Oct 2026.
